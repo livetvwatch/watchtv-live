@@ -1,17 +1,23 @@
-name: WatchTV Auto Release
+name: WatchTV Auto Release & Deploy
 
 on:
   push:
+    branches:
+      - main
     tags:
-      - 'v*' # Trigger on version tags like v1.0.0, v1.0.1, etc.
-  workflow_dispatch: # Allows manual trigger from GitHub Actions tab
+      - 'v*'
+  workflow_dispatch:
 
 permissions:
   contents: write
 
+concurrency:
+  group: watchtv-release-${{ github.ref }}
+  cancel-in-progress: true
+
 jobs:
-  build_and_release:
-    name: Build & Release WatchTV App
+  build_release_and_deploy:
+    name: Build, Release & Deploy WatchTV
     runs-on: ubuntu-latest
 
     steps:
@@ -49,9 +55,20 @@ jobs:
       - name: Package Web Release
         run: (cd build/web && zip -r ../web-release.zip .)
 
+      - name: Update latest tag for main push
+        if: "!startsWith(github.ref, 'refs/tags/')"
+        run: |
+          git config user.name "github-actions[bot]"
+          git config user.email "41898282+github-actions[bot]@users.noreply.github.com"
+          git tag -f latest
+          git push origin latest --force
+
       - name: Create GitHub Release & Upload Assets
         uses: softprops/action-gh-release@v2
         with:
+          tag_name: ${{ startsWith(github.ref, 'refs/tags/') && github.ref_name || 'latest' }}
+          name: ${{ startsWith(github.ref, 'refs/tags/') && github.ref_name || format('WatchTV Live (Latest · Build #{0})', github.run_number) }}
+          make_latest: "true"
           files: |
             build/app/outputs/flutter-apk/watchtv_official.apk
             build/web-release.zip
@@ -60,3 +77,24 @@ jobs:
           generate_release_notes: true
         env:
           GITHUB_TOKEN: ${{ secrets.GITHUB_TOKEN }}
+
+      - name: Check Cloudflare credentials
+        id: cf_check
+        env:
+          CLOUDFLARE_API_TOKEN: ${{ secrets.CLOUDFLARE_API_TOKEN }}
+          CLOUDFLARE_ACCOUNT_ID: ${{ secrets.CLOUDFLARE_ACCOUNT_ID }}
+        run: |
+          if [ -n "$CLOUDFLARE_API_TOKEN" ] && [ -n "$CLOUDFLARE_ACCOUNT_ID" ]; then
+            echo "enabled=true" >> "$GITHUB_OUTPUT"
+          else
+            echo "enabled=false" >> "$GITHUB_OUTPUT"
+            echo "::warning::Add CLOUDFLARE_API_TOKEN and CLOUDFLARE_ACCOUNT_ID repository secrets to enable Cloudflare deployment."
+          fi
+
+      - name: Deploy Web to Cloudflare Workers
+        if: steps.cf_check.outputs.enabled == 'true'
+        uses: cloudflare/wrangler-action@v3
+        with:
+          apiToken: ${{ secrets.CLOUDFLARE_API_TOKEN }}
+          accountId: ${{ secrets.CLOUDFLARE_ACCOUNT_ID }}
+          command: deploy
