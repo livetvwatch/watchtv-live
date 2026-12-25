@@ -1,3 +1,4 @@
+import 'dart:async';
 import 'package:material_ui/material_ui.dart';
 import 'package:flutter/foundation.dart';
 import 'package:flutter/services.dart';
@@ -6,6 +7,7 @@ import 'package:webview_flutter/webview_flutter.dart';
 import '../controllers/app_controller.dart';
 import '../models/channel.dart';
 import '../utils/app_helpers.dart';
+import '../utils/fullscreen_helper.dart';
 import '../widgets/channel_card.dart';
 import '../widgets/featured_carousel.dart';
 import '../widgets/glass.dart';
@@ -52,10 +54,21 @@ class _HomeScreenState extends State<HomeScreen> {
   bool? _homeLastIsPlaying;
   bool _homeLastHasError = false;
   final Set<String> _triedSourceIds = {};
+  final GlobalKey _homeVideoKey = GlobalKey();
+  StreamSubscription<void>? _fullscreenSub;
 
   @override
   void initState() {
     super.initState();
+    if (kIsWeb) {
+      _fullscreenSub = AppFullscreen.listenFullscreenChange((isFull) {
+        if (mounted && _homeIsFullscreen != isFull) {
+          setState(() {
+            _homeIsFullscreen = isFull;
+          });
+        }
+      });
+    }
     WidgetsBinding.instance.addPostFrameCallback((_) {
       if (!mounted) return;
       final startup =
@@ -68,6 +81,10 @@ class _HomeScreenState extends State<HomeScreen> {
 
   @override
   void dispose() {
+    _fullscreenSub?.cancel();
+    if (kIsWeb && _homeIsFullscreen) {
+      AppFullscreen.toggle(false);
+    }
     _searchCtrl.dispose();
     _searchFocus.dispose();
     _scrollCtrl.dispose();
@@ -287,21 +304,48 @@ class _HomeScreenState extends State<HomeScreen> {
   bool _homeIsFullscreen = false;
 
   Future<void> _toggleHomeFullscreen() async {
+    final v = _homeVideo;
+    final wasPlaying = v != null && v.value.isInitialized && v.value.isPlaying;
     final next = !_homeIsFullscreen;
     setState(() => _homeIsFullscreen = next);
-    if (next) {
-      await SystemChrome.setEnabledSystemUIMode(SystemUiMode.immersiveSticky);
-      await SystemChrome.setPreferredOrientations([
-        DeviceOrientation.landscapeLeft,
-        DeviceOrientation.landscapeRight,
-        DeviceOrientation.portraitUp,
-      ]);
+
+    if (kIsWeb) {
+      await AppFullscreen.toggle(next);
     } else {
-      await SystemChrome.setEnabledSystemUIMode(SystemUiMode.edgeToEdge);
-      await SystemChrome.setPreferredOrientations([
-        DeviceOrientation.portraitUp,
-        DeviceOrientation.portraitDown,
-      ]);
+      if (next) {
+        await SystemChrome.setEnabledSystemUIMode(SystemUiMode.immersiveSticky);
+        await SystemChrome.setPreferredOrientations([
+          DeviceOrientation.landscapeLeft,
+          DeviceOrientation.landscapeRight,
+          DeviceOrientation.portraitUp,
+        ]);
+      } else {
+        await SystemChrome.setEnabledSystemUIMode(SystemUiMode.edgeToEdge);
+        await SystemChrome.setPreferredOrientations([
+          DeviceOrientation.portraitUp,
+          DeviceOrientation.portraitDown,
+        ]);
+      }
+    }
+
+    if (wasPlaying && mounted && _homeVideo == v) {
+      // Wait for the fullscreen/inline rebuild to finish; browsers pause
+      // <video> elements when they are reparented in the DOM on web.
+      await WidgetsBinding.instance.endOfFrame;
+      if (!mounted || _homeVideo != v) return;
+      try {
+        await v.play();
+      } catch (_) {}
+      if (kIsWeb) {
+        await Future<void>.delayed(const Duration(milliseconds: 250));
+        if (!mounted || _homeVideo != v) return;
+        if (!v.value.isPlaying && !v.value.hasError) {
+          try {
+            await v.play();
+          } catch (_) {}
+        }
+      }
+      if (mounted && _homeVideo == v) setState(() {});
     }
   }
 
@@ -419,6 +463,16 @@ class _HomeScreenState extends State<HomeScreen> {
   }
 
   void _retryHomeStream() {
+    final ch = _homePlayingChannel;
+    if (ch == null) return;
+    final playable = ch.playableSources;
+    if (_ctrl.autoFailover &&
+        playable.isNotEmpty &&
+        playable.every((s) => _triedSourceIds.contains(s.id))) {
+      _triedSourceIds.clear();
+      _initHomeStream(playable.first);
+      return;
+    }
     _reconnectHomeStream();
   }
 
@@ -618,7 +672,14 @@ class _HomeScreenState extends State<HomeScreen> {
         final isBn = _ctrl.isBangla;
 
         if (_homeIsFullscreen && _homePlayingChannel != null) {
-          return Scaffold(
+          return PopScope(
+            canPop: false,
+            onPopInvokedWithResult: (didPop, _) {
+              if (!didPop) {
+                _toggleHomeFullscreen();
+              }
+            },
+            child: Scaffold(
             backgroundColor: Colors.black,
             body: SafeArea(
               child: Stack(
@@ -652,8 +713,14 @@ class _HomeScreenState extends State<HomeScreen> {
                                     ? Center(
                                         child: AspectRatio(
                                           aspectRatio:
-                                              _homeVideo!.value.aspectRatio,
-                                          child: VideoPlayer(_homeVideo!),
+                                              _homeVideo!.value.aspectRatio > 0
+                                                  ? _homeVideo!
+                                                      .value.aspectRatio
+                                                  : 16 / 9,
+                                          child: VideoPlayer(
+                                            _homeVideo!,
+                                            key: _homeVideoKey,
+                                          ),
                                         ),
                                       )
                                     : const Center(
@@ -694,11 +761,6 @@ class _HomeScreenState extends State<HomeScreen> {
                                   fontSize: 17,
                                   fontWeight: FontWeight.w800),
                             ),
-                          ),
-                          IconButton(
-                            icon: const Icon(Icons.fullscreen_exit_rounded,
-                                color: Colors.white, size: 28),
-                            onPressed: _toggleHomeFullscreen,
                           ),
                         ],
                       ),
@@ -775,8 +837,9 @@ class _HomeScreenState extends State<HomeScreen> {
                 ],
               ),
             ),
-          );
-        }
+          ),
+        );
+      }
 
         final items = _filteredChannels();
         final screenSize = MediaQuery.of(context).size;
@@ -1059,19 +1122,16 @@ class _HomeScreenState extends State<HomeScreen> {
                                                   : _homeVideo != null &&
                                                           _homeVideo!.value
                                                               .isInitialized
-                                                      ? FittedBox(
-                                                          fit: BoxFit.cover,
-                                                          child: SizedBox(
-                                                            width: _homeVideo!
-                                                                .value
-                                                                .size
-                                                                .width,
-                                                            height: _homeVideo!
-                                                                .value
-                                                                .size
-                                                                .height,
+                                                      ? Center(
+                                                          child: AspectRatio(
+                                                            aspectRatio:
+                                                                _homeVideo!.value.aspectRatio > 0
+                                                                    ? _homeVideo!.value.aspectRatio
+                                                                    : 16 / 9,
                                                             child: VideoPlayer(
-                                                                _homeVideo!),
+                                                              _homeVideo!,
+                                                              key: _homeVideoKey,
+                                                            ),
                                                           ),
                                                         )
                                                       : const Center(

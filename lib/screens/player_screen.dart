@@ -1,5 +1,6 @@
 import 'dart:async';
 import 'package:material_ui/material_ui.dart';
+import 'package:flutter/foundation.dart';
 import 'package:flutter/services.dart';
 import 'package:url_launcher/url_launcher.dart';
 import 'package:video_player/video_player.dart';
@@ -8,6 +9,7 @@ import 'package:webview_flutter/webview_flutter.dart';
 import '../controllers/app_controller.dart';
 import '../models/channel.dart';
 import '../utils/app_helpers.dart';
+import '../utils/fullscreen_helper.dart';
 import '../widgets/channel_card.dart';
 import '../widgets/glass.dart';
 import '../widgets/epg_sheet.dart';
@@ -59,28 +61,43 @@ class _PlayerScreenState extends State<PlayerScreen> {
   Timer? _sleepTimer;
   Timer? _ytTimeoutTimer;
   int? _sleepMinutesLeft;
+  StreamSubscription<void>? _fullscreenSub;
 
   @override
   void initState() {
     super.initState();
     _aspectMode = widget.controller.defaultAspect;
     WakelockPlus.enable();
+    if (kIsWeb) {
+      _fullscreenSub = AppFullscreen.listenFullscreenChange((isFull) {
+        if (mounted && _isLandscape != isFull) {
+          setState(() {
+            _isLandscape = isFull;
+          });
+        }
+      });
+    }
     _loadChannel(widget.initialChannel);
   }
 
   @override
   void dispose() {
+    _fullscreenSub?.cancel();
     _hideTimer?.cancel();
     _hudTimer?.cancel();
     _sleepTimer?.cancel();
     _ytTimeoutTimer?.cancel();
     _disposeVideo();
     WakelockPlus.disable();
-    SystemChrome.setEnabledSystemUIMode(SystemUiMode.edgeToEdge);
-    SystemChrome.setPreferredOrientations([
-      DeviceOrientation.portraitUp,
-      DeviceOrientation.portraitDown,
-    ]);
+    if (kIsWeb) {
+      AppFullscreen.toggle(false);
+    } else {
+      SystemChrome.setEnabledSystemUIMode(SystemUiMode.edgeToEdge);
+      SystemChrome.setPreferredOrientations([
+        DeviceOrientation.portraitUp,
+        DeviceOrientation.portraitDown,
+      ]);
+    }
     super.dispose();
   }
 
@@ -446,18 +463,22 @@ class _PlayerScreenState extends State<PlayerScreen> {
   Future<void> _toggleFullscreen() async {
     final next = !_isLandscape;
     setState(() => _isLandscape = next);
-    if (next) {
-      await SystemChrome.setEnabledSystemUIMode(SystemUiMode.immersiveSticky);
-      await SystemChrome.setPreferredOrientations([
-        DeviceOrientation.landscapeLeft,
-        DeviceOrientation.landscapeRight,
-      ]);
+    if (kIsWeb) {
+      await AppFullscreen.toggle(next);
     } else {
-      await SystemChrome.setEnabledSystemUIMode(SystemUiMode.edgeToEdge);
-      await SystemChrome.setPreferredOrientations([
-        DeviceOrientation.portraitUp,
-        DeviceOrientation.portraitDown,
-      ]);
+      if (next) {
+        await SystemChrome.setEnabledSystemUIMode(SystemUiMode.immersiveSticky);
+        await SystemChrome.setPreferredOrientations([
+          DeviceOrientation.landscapeLeft,
+          DeviceOrientation.landscapeRight,
+        ]);
+      } else {
+        await SystemChrome.setEnabledSystemUIMode(SystemUiMode.edgeToEdge);
+        await SystemChrome.setPreferredOrientations([
+          DeviceOrientation.portraitUp,
+          DeviceOrientation.portraitDown,
+        ]);
+      }
     }
   }
 
