@@ -1,0 +1,1967 @@
+import 'package:material_ui/material_ui.dart';
+import 'package:flutter/foundation.dart';
+import 'package:flutter/services.dart';
+import 'package:video_player/video_player.dart';
+import 'package:webview_flutter/webview_flutter.dart';
+import '../controllers/app_controller.dart';
+import '../models/channel.dart';
+import '../utils/app_helpers.dart';
+import '../widgets/channel_card.dart';
+import '../widgets/featured_carousel.dart';
+import '../widgets/glass.dart';
+import 'guide_screen.dart';
+import 'settings_screen.dart';
+import 'splash_screen.dart';
+
+class HomeScreen extends StatefulWidget {
+  final AppController controller;
+  final Channel? initialAutoPlayChannel;
+
+  const HomeScreen({
+    super.key,
+    required this.controller,
+    this.initialAutoPlayChannel,
+  });
+
+  @override
+  State<HomeScreen> createState() => _HomeScreenState();
+}
+
+class _HomeScreenState extends State<HomeScreen> {
+  final _searchCtrl = TextEditingController();
+  final _searchFocus = FocusNode();
+  final _scrollCtrl = ScrollController();
+
+  CategoryId _category = CategoryId.all;
+  String _countryFilter = 'ALL';
+  int _tabIndex = 0;
+
+  VideoPlayerController? _homeVideo;
+  WebViewController? _homeYtController;
+  Channel? _homePlayingChannel;
+  List<Channel> _homePlaylist = [];
+  bool _homeIsYouTubeMode = false;
+  bool _homeIsLoading = false;
+  bool _homeHasError = false;
+  String _homeErrorMessage = '';
+  bool _homeIsMuted = kIsWeb;
+  double _homeVolume = 1.0;
+  StreamSource? _homeActiveSource;
+  int _homeInitToken = 0;
+  bool _homeReconnecting = false;
+  bool? _homeLastIsPlaying;
+  bool _homeLastHasError = false;
+  final Set<String> _triedSourceIds = {};
+
+  @override
+  void initState() {
+    super.initState();
+    WidgetsBinding.instance.addPostFrameCallback((_) {
+      if (!mounted) return;
+      final startup =
+          widget.initialAutoPlayChannel ?? _ctrl.defaultStartupChannel;
+      if (startup != null && _homePlayingChannel == null) {
+        _playOnHomeScreen(startup, _ctrl.allChannels);
+      }
+    });
+  }
+
+  @override
+  void dispose() {
+    _searchCtrl.dispose();
+    _searchFocus.dispose();
+    _scrollCtrl.dispose();
+    _disposeHomeVideo();
+    super.dispose();
+  }
+
+  AppController get _ctrl => widget.controller;
+
+  bool get _isBn => _ctrl.isBangla;
+
+  Future<void> _disposeHomeVideo() async {
+    final old = _homeVideo;
+    _homeVideo = null;
+    _homeLastIsPlaying = null;
+    _homeLastHasError = false;
+    if (old != null) {
+      old.removeListener(_onHomeVideoUpdate);
+      await old.dispose();
+    }
+  }
+
+  void _onHomeVideoUpdate() {
+    final v = _homeVideo;
+    if (!mounted || v == null) return;
+    final playing = v.value.isPlaying;
+    final hasError = v.value.hasError;
+    if (hasError && !_homeLastHasError) {
+      _homeLastHasError = true;
+      _homeLastIsPlaying = playing;
+      setState(() {
+        _homeIsLoading = false;
+        _homeHasError = true;
+        _homeErrorMessage = _isBn
+            ? 'স্ট্রিম বন্ধ হয়ে গেছে। আবার চালু করতে প্লে চাপুন।'
+            : 'Stream stopped. Tap play to reconnect.';
+      });
+      return;
+    }
+    if (hasError) return;
+    _homeLastHasError = false;
+    if (_homeLastIsPlaying != playing) {
+      _homeLastIsPlaying = playing;
+      setState(() {});
+    }
+  }
+
+  void _playOnHomeScreen(Channel channel, List<Channel> playlist) {
+    widget.controller.markWatched(channel.id);
+    _homePlaylist = playlist;
+    _homeActiveSource = null;
+    _homeLastIsPlaying = null;
+    _homeLastHasError = false;
+    _homeReconnecting = false;
+    _triedSourceIds.clear();
+    setState(() {
+      _homePlayingChannel = channel;
+      _homeIsLoading = true;
+      _homeHasError = false;
+      _homeErrorMessage = '';
+      _homeIsYouTubeMode = false;
+      _homeYtController = null;
+    });
+
+    final playable = channel.playableSources;
+    final ytSources = channel.sources.where((s) => s.isYouTube).toList();
+
+    if (playable.isNotEmpty) {
+      _initHomeStream(playable.first);
+    } else if (ytSources.isNotEmpty) {
+      _initHomeYouTube(ytSources.first);
+    } else {
+      _disposeHomeVideo();
+      setState(() {
+        _homeIsLoading = false;
+        _homeHasError = true;
+        _homeErrorMessage =
+            _isBn ? 'এই চ্যানেলের কোনো লিঙ্ক নেই' : 'No stream available';
+      });
+    }
+  }
+
+  Future<void> _initHomeStream(StreamSource source) async {
+    _homeActiveSource = source;
+    final token = ++_homeInitToken;
+    if (mounted) {
+      setState(() {
+        _homeIsLoading = true;
+        _homeHasError = false;
+        _homeErrorMessage = '';
+        _homeLastHasError = false;
+      });
+    }
+    await _disposeHomeVideo();
+    if (!mounted || token != _homeInitToken) return;
+
+    _triedSourceIds.add(source.id);
+    await _tryInitHomeStream(source, token);
+
+    if (_homeHasError && _ctrl.autoFailover) {
+      final playable = _homePlayingChannel?.playableSources ?? [];
+      for (final s in playable) {
+        if (_triedSourceIds.contains(s.id)) continue;
+        _triedSourceIds.add(s.id);
+        if (!mounted || _homeInitToken != token) return;
+        setState(() {
+          _homeActiveSource = s;
+          _homeErrorMessage = _isBn
+              ? 'অটো পরের সোর্স চেষ্টা হচ্ছে...'
+              : 'Auto trying next source...';
+        });
+        await _tryInitHomeStream(s, token);
+        if (!_homeHasError) break;
+      }
+    }
+  }
+
+  Future<void> _tryInitHomeStream(StreamSource source, int token) async {
+    final url = source.url?.trim();
+    if (url == null || url.isEmpty) {
+      if (mounted && _homeInitToken == token) {
+        setState(() {
+          _homeIsLoading = false;
+          _homeHasError = true;
+          _homeErrorMessage = _isBn ? 'স্ট্রিম চালু করা যায়নি' : 'Failed to connect stream';
+        });
+      }
+      return;
+    }
+
+    final uri = Uri.parse(url);
+    final headers = <String, String>{
+      'User-Agent':
+          'Mozilla/5.0 (Linux; Android 14) AppleWebKit/537.36 (KHTML, like Gecko) Chrome/126.0.0.0 Mobile Safari/537.36',
+      'Accept': '*/*',
+    };
+    final video = VideoPlayerController.networkUrl(uri, httpHeaders: headers);
+    _homeVideo = video;
+    _homeLastIsPlaying = null;
+    video.addListener(_onHomeVideoUpdate);
+    try {
+      await video.initialize().timeout(const Duration(seconds: 12));
+      if (!mounted || _homeInitToken != token || _homeVideo != video) return;
+      await video.setVolume(_homeIsMuted ? 0 : _homeVolume);
+      await video.play();
+      if (!mounted || _homeInitToken != token || _homeVideo != video) return;
+      if (mounted) {
+        setState(() {
+          _homeIsLoading = false;
+          _homeHasError = false;
+          _homeErrorMessage = '';
+        });
+      }
+    } catch (_) {
+      if (!mounted || _homeInitToken != token || _homeVideo != video) return;
+      if (mounted) {
+        setState(() {
+          _homeIsLoading = false;
+          _homeHasError = true;
+          _homeErrorMessage = _isBn ? 'স্ট্রিম চালু করা যায়নি' : 'Failed to connect stream';
+        });
+      }
+    }
+  }
+
+  Future<void> _initHomeYouTube(StreamSource source) async {
+    _homeActiveSource = null;
+    final token = ++_homeInitToken;
+    await _disposeHomeVideo();
+    if (!mounted || token != _homeInitToken) return;
+    final vid = source.resolvedYouTubeId;
+    if (vid == null || vid.isEmpty) {
+      setState(() {
+        _homeIsLoading = false;
+        _homeHasError = true;
+        _homeErrorMessage = 'Invalid YouTube ID';
+      });
+      return;
+    }
+    final ytCtrl = WebViewController()
+      ..setJavaScriptMode(JavaScriptMode.unrestricted)
+      ..setBackgroundColor(Colors.black)
+      ..loadHtmlString('''
+        <!DOCTYPE html>
+        <html>
+          <head>
+            <meta name="viewport" content="width=device-width, initial-scale=1.0">
+            <style>
+              html, body { margin: 0; padding: 0; width: 100%; height: 100%; background: #000; overflow: hidden; }
+              #player { position: fixed; inset: 0; width: 100%; height: 100%; pointer-events: none; }
+            </style>
+          </head>
+          <body>
+            <div id="player"></div>
+            <script src="https://www.youtube.com/iframe_api"></script>
+            <script>
+              var player;
+              function onYouTubeIframeAPIReady() {
+                player = new YT.Player('player', {
+                  videoId: '$vid',
+                  playerVars: { autoplay: 1, controls: 0, fs: 0, rel: 0, modestbranding: 1 },
+                  events: { onReady: function(e) { e.target.playVideo(); } }
+                });
+              }
+            </script>
+          </body>
+        </html>
+      ''', baseUrl: 'https://www.youtube.com');
+
+    setState(() {
+      _homeIsYouTubeMode = true;
+      _homeYtController = ytCtrl;
+      _homeIsLoading = false;
+    });
+  }
+
+  bool _homeIsFullscreen = false;
+
+  Future<void> _toggleHomeFullscreen() async {
+    final next = !_homeIsFullscreen;
+    setState(() => _homeIsFullscreen = next);
+    if (next) {
+      await SystemChrome.setEnabledSystemUIMode(SystemUiMode.immersiveSticky);
+      await SystemChrome.setPreferredOrientations([
+        DeviceOrientation.landscapeLeft,
+        DeviceOrientation.landscapeRight,
+        DeviceOrientation.portraitUp,
+      ]);
+    } else {
+      await SystemChrome.setEnabledSystemUIMode(SystemUiMode.edgeToEdge);
+      await SystemChrome.setPreferredOrientations([
+        DeviceOrientation.portraitUp,
+        DeviceOrientation.portraitDown,
+      ]);
+    }
+  }
+
+  Future<void> _toggleHomePlayPause() async {
+    if (_homeIsYouTubeMode) return;
+    final v = _homeVideo;
+    if (_homeHasError || (v != null && v.value.hasError)) {
+      await _reconnectHomeStream();
+      return;
+    }
+    if (v == null || !v.value.isInitialized) return;
+    if (v.value.isPlaying) {
+      await v.pause();
+      if (mounted && _homeVideo == v) setState(() {});
+      return;
+    }
+    await _resumeHomeVideo(v);
+  }
+
+  Future<void> _resumeHomeVideo(VideoPlayerController v) async {
+    final before = v.value.position;
+    try {
+      await v.play();
+    } catch (_) {
+      if (mounted && _homeVideo == v) await _reconnectHomeStream();
+      return;
+    }
+    if (!mounted || _homeVideo != v) return;
+    setState(() {});
+
+    // Live HLS streams can accept play() after a pause yet never advance
+    // because the live window moved on. Give the platform a moment to start
+    // advancing; if it stays stalled while not buffering, reconnect the
+    // current source from the live edge.
+    var stalledTicks = 0;
+    var resumed = false;
+    for (var i = 0; i < 24; i++) {
+      await Future<void>.delayed(const Duration(milliseconds: 200));
+      if (!mounted || _homeVideo != v) return;
+      final value = v.value;
+      if (value.hasError) break;
+      if (!value.isPlaying) return;
+      if (value.position != before) {
+        resumed = true;
+        break;
+      }
+      if (!value.isBuffering) {
+        stalledTicks++;
+        if (stalledTicks >= 6) break;
+      } else {
+        stalledTicks = 0;
+      }
+    }
+    if (resumed || !mounted || _homeVideo != v) return;
+    final value = v.value;
+    if (value.hasError) {
+      await _reconnectHomeStream();
+      return;
+    }
+    if (!value.isPlaying || value.position != before) return;
+    await _reconnectHomeStream();
+  }
+
+  Future<void> _reconnectHomeStream() async {
+    if (_homeReconnecting) return;
+    final ch = _homePlayingChannel;
+    if (ch == null) return;
+    final source = _homeActiveSource;
+    if (_homeIsYouTubeMode || source == null) {
+      _playOnHomeScreen(ch, _homePlaylist);
+      return;
+    }
+    _homeReconnecting = true;
+    try {
+      // If auto-failover is enabled, try next source; otherwise retry same source
+      final autoFailover = _ctrl.autoFailover;
+      if (autoFailover) {
+        final playable = ch.playableSources;
+        // Try next available source
+        for (var i = 0; i < playable.length; i++) {
+          final s = playable[i];
+          if (_triedSourceIds.contains(s.id)) continue;
+          _triedSourceIds.add(s.id);
+          setState(() {
+            _homeActiveSource = s;
+            _homeErrorMessage = _isBn
+                ? 'অটো পরের সোর্স চেষ্টা হচ্ছে...'
+                : 'Auto trying next source...';
+          });
+          await _tryInitHomeStream(s, _homeInitToken);
+          return;
+        }
+        // No more sources
+        setState(() {
+          _homeIsLoading = false;
+          _homeHasError = true;
+          _homeErrorMessage = _isBn
+              ? 'সব সোর্স চেষ্টা করা হয়েছে, বর্তমানে চালু হয়নি।'
+              : 'All available sources failed. Channel may be offline.';
+        });
+      } else {
+        // No auto-failover: retry the same source
+        await _initHomeStream(source);
+      }
+    } finally {
+      _homeReconnecting = false;
+    }
+  }
+
+  void _toggleHomeMute() {
+    setState(() {
+      _homeIsMuted = !_homeIsMuted;
+      _homeVideo?.setVolume(_homeIsMuted ? 0 : _homeVolume);
+    });
+  }
+
+  void _retryHomeStream() {
+    _reconnectHomeStream();
+  }
+
+  void _jumpToCategory(CategoryId cat) {
+    setState(() {
+      _tabIndex = 0;
+      _category = cat;
+      _countryFilter = 'ALL';
+      _searchCtrl.clear();
+    });
+    if (_scrollCtrl.hasClients) {
+      _scrollCtrl.animateTo(
+        0,
+        duration: const Duration(milliseconds: 280),
+        curve: Curves.easeOutCubic,
+      );
+    }
+  }
+
+  void _resetFilters() {
+    setState(() {
+      _category = CategoryId.all;
+      _countryFilter = 'ALL';
+      _searchCtrl.clear();
+    });
+  }
+
+  List<Channel> _filteredChannels() {
+    final q = _searchCtrl.text.trim().toLowerCase();
+    return _ctrl.allChannels.where((ch) {
+      if (_tabIndex == 2 && !_ctrl.isFavorite(ch.id)) return false;
+      if (_tabIndex == 0) {
+        if (_countryFilter != 'ALL' &&
+            ch.country.toUpperCase() != _countryFilter) {
+          return false;
+        }
+        if (_category != CategoryId.all) {
+          if (_category == CategoryId.favorites) {
+            if (!_ctrl.isFavorite(ch.id)) return false;
+          } else if (ch.category != _category) {
+            return false;
+          }
+        }
+      }
+      if (q.isEmpty) return true;
+      return ch.name.toLowerCase().contains(q) ||
+          ch.nameBn.toLowerCase().contains(q) ||
+          ch.country.toLowerCase().contains(q) ||
+          ch.tags.any((t) => t.toLowerCase().contains(q));
+    }).toList();
+  }
+
+  List<Channel> _categoryRail(CategoryId cat) =>
+      _ctrl.allChannels.where((ch) => ch.category == cat).take(10).toList();
+
+  Widget _buildCategoryChip(CategoryId cat, bool isBn) {
+    final selected = _category == cat;
+    return ChoiceChip(
+      avatar: Icon(
+        cat.icon,
+        size: 16,
+        color: selected ? Colors.white : Colors.white70,
+      ),
+      label: Text(cat.label(isBn)),
+      selected: selected,
+      onSelected: (_) => setState(() => _category = cat),
+      selectedColor: AppColors.accent.withValues(alpha: 0.92),
+      backgroundColor: Colors.white.withValues(alpha: 0.08),
+      disabledColor: Colors.white.withValues(alpha: 0.05),
+      showCheckmark: false,
+      elevation: 0,
+      pressElevation: 0,
+      shadowColor: Colors.transparent,
+      surfaceTintColor: Colors.transparent,
+      labelStyle: TextStyle(
+        color: selected ? Colors.white : Colors.white70,
+        fontSize: 12.5,
+        fontWeight: FontWeight.w600,
+      ),
+      side: BorderSide(
+        color: selected
+            ? Colors.white.withValues(alpha: 0.38)
+            : Colors.white.withValues(alpha: 0.16),
+      ),
+      shape: RoundedRectangleBorder(
+        borderRadius: BorderRadius.circular(14),
+      ),
+    );
+  }
+
+  Widget _buildCountryChip(String code, bool isBn) {
+    final active = _countryFilter == code;
+    return InkWell(
+      borderRadius: BorderRadius.circular(10),
+      onTap: () => setState(() => _countryFilter = code),
+      child: Container(
+        height: 32,
+        padding: const EdgeInsets.symmetric(horizontal: 12),
+        alignment: Alignment.center,
+        decoration: BoxDecoration(
+          color: active ? null : Colors.white.withValues(alpha: 0.08),
+          gradient: active
+              ? LinearGradient(
+                  begin: Alignment.topLeft,
+                  end: Alignment.bottomRight,
+                  colors: [
+                    AppColors.accent.withValues(alpha: 0.92),
+                    AppColors.accent.withValues(alpha: 0.60),
+                  ],
+                )
+              : null,
+          borderRadius: BorderRadius.circular(10),
+          border: Border.all(
+            color: active
+                ? Colors.white.withValues(alpha: 0.38)
+                : Colors.white.withValues(alpha: 0.16),
+          ),
+          boxShadow: active
+              ? [
+                  BoxShadow(
+                    color: AppColors.accent.withValues(alpha: 0.35),
+                    blurRadius: 14,
+                    offset: const Offset(0, 4),
+                  ),
+                ]
+              : null,
+        ),
+        child: Text(
+          code == 'ALL' ? (isBn ? 'সব দেশ' : 'All Regions') : code,
+          style: TextStyle(
+            color: active ? Colors.white : Colors.white60,
+            fontSize: 11.5,
+            fontWeight: FontWeight.w600,
+          ),
+        ),
+      ),
+    );
+  }
+
+  Widget _buildSearchField(bool isBn) {
+    return SizedBox(
+      height: 40,
+      child: TextField(
+        controller: _searchCtrl,
+        focusNode: _searchFocus,
+        onChanged: (_) => setState(() {}),
+        style: const TextStyle(color: Colors.white, fontSize: 13.5),
+        textAlignVertical: TextAlignVertical.center,
+        decoration: InputDecoration(
+          hintText: _tabIndex == 2
+              ? (isBn ? 'প্রিয় চ্যানেল খুঁজুন...' : 'Search favorites...')
+              : (isBn ? 'চ্যানেল খুঁজুন...' : 'Search channels...'),
+          hintStyle: const TextStyle(color: Colors.white38, fontSize: 13.5),
+          prefixIcon: const Icon(
+            Icons.search_rounded,
+            color: Colors.white54,
+            size: 19,
+          ),
+          prefixIconConstraints:
+              const BoxConstraints(minWidth: 36, minHeight: 36),
+          suffixIcon: _searchCtrl.text.isEmpty
+              ? null
+              : IconButton(
+                  padding: EdgeInsets.zero,
+                  iconSize: 18,
+                  onPressed: () {
+                    _searchCtrl.clear();
+                    setState(() {});
+                  },
+                  icon: const Icon(Icons.close_rounded, color: Colors.white54),
+                ),
+          filled: true,
+          fillColor: Colors.white.withValues(alpha: 0.08),
+          isDense: true,
+          enabledBorder: OutlineInputBorder(
+            borderRadius: BorderRadius.circular(14),
+            borderSide: BorderSide(
+              color: Colors.white.withValues(alpha: 0.16),
+            ),
+          ),
+          focusedBorder: OutlineInputBorder(
+            borderRadius: BorderRadius.circular(14),
+            borderSide: const BorderSide(color: AppColors.accent, width: 1.4),
+          ),
+          contentPadding:
+              const EdgeInsets.symmetric(vertical: 0, horizontal: 10),
+        ),
+      ),
+    );
+  }
+
+  @override
+  Widget build(BuildContext context) {
+    return ListenableBuilder(
+      listenable: _ctrl,
+      builder: (context, _) {
+        final isBn = _ctrl.isBangla;
+
+        if (_homeIsFullscreen && _homePlayingChannel != null) {
+          return Scaffold(
+            backgroundColor: Colors.black,
+            body: SafeArea(
+              child: Stack(
+                children: [
+                  Positioned.fill(
+                    child: _homeIsLoading
+                        ? const Center(
+                            child: CircularProgressIndicator(
+                                color: AppColors.accent))
+                        : _homeHasError
+                            ? Center(
+                                child: Column(
+                                  mainAxisSize: MainAxisSize.min,
+                                  children: [
+                                    Text(_homeErrorMessage,
+                                        style: const TextStyle(
+                                            color: Colors.white70)),
+                                    const SizedBox(height: 10),
+                                    ElevatedButton(
+                                        onPressed: _retryHomeStream,
+                                        child: Text(isBn
+                                            ? 'পুনরায় চেষ্টা করুন'
+                                            : 'Retry')),
+                                  ],
+                                ),
+                              )
+                            : _homeIsYouTubeMode && _homeYtController != null
+                                ? WebViewWidget(controller: _homeYtController!)
+                                : _homeVideo != null &&
+                                        _homeVideo!.value.isInitialized
+                                    ? Center(
+                                        child: AspectRatio(
+                                          aspectRatio:
+                                              _homeVideo!.value.aspectRatio,
+                                          child: VideoPlayer(_homeVideo!),
+                                        ),
+                                      )
+                                    : const Center(
+                                        child: CircularProgressIndicator(
+                                            color: AppColors.accent)),
+                  ),
+                  Positioned(
+                    top: 0,
+                    left: 0,
+                    right: 0,
+                    child: Container(
+                      padding: const EdgeInsets.symmetric(
+                          horizontal: 16, vertical: 10),
+                      decoration: BoxDecoration(
+                        gradient: LinearGradient(
+                          begin: Alignment.topCenter,
+                          end: Alignment.bottomCenter,
+                          colors: [
+                            Colors.black.withValues(alpha: 0.85),
+                            Colors.transparent
+                          ],
+                        ),
+                      ),
+                      child: Row(
+                        children: [
+                          ChannelLogo(
+                            logoUrl: _homePlayingChannel!.logo,
+                            name: _homePlayingChannel!.name,
+                            accentColor: _homePlayingChannel!.parsedColor,
+                            size: 36,
+                          ),
+                          const SizedBox(width: 12),
+                          Expanded(
+                            child: Text(
+                              _homePlayingChannel!.displayName(isBn),
+                              style: const TextStyle(
+                                  color: Colors.white,
+                                  fontSize: 17,
+                                  fontWeight: FontWeight.w800),
+                            ),
+                          ),
+                          IconButton(
+                            icon: const Icon(Icons.fullscreen_exit_rounded,
+                                color: Colors.white, size: 28),
+                            onPressed: _toggleHomeFullscreen,
+                          ),
+                        ],
+                      ),
+                    ),
+                  ),
+                  Positioned(
+                    bottom: 0,
+                    left: 0,
+                    right: 0,
+                    child: Container(
+                      padding: const EdgeInsets.symmetric(
+                          horizontal: 16, vertical: 12),
+                      decoration: BoxDecoration(
+                        gradient: LinearGradient(
+                          begin: Alignment.bottomCenter,
+                          end: Alignment.topCenter,
+                          colors: [
+                            Colors.black.withValues(alpha: 0.85),
+                            Colors.transparent
+                          ],
+                        ),
+                      ),
+                      child: Row(
+                        children: [
+                          IconButton(
+                            iconSize: 32,
+                            color: Colors.white,
+                            onPressed: _toggleHomePlayPause,
+                            icon: Icon(
+                              _homeVideo != null && _homeVideo!.value.isPlaying
+                                  ? Icons.pause_circle_filled_rounded
+                                  : Icons.play_circle_filled_rounded,
+                              color: AppColors.accent,
+                            ),
+                          ),
+                          const Spacer(),
+                          IconButton(
+                            iconSize: 24,
+                            color: Colors.white,
+                            onPressed: _toggleHomeMute,
+                            icon: Icon(_homeIsMuted
+                                ? Icons.volume_off_rounded
+                                : Icons.volume_up_rounded),
+                          ),
+                          SizedBox(
+                            width: 110,
+                            height: 30,
+                            child: Slider(
+                              value: _homeIsMuted ? 0.0 : _homeVolume,
+                              min: 0.0,
+                              max: 1.0,
+                              activeColor: AppColors.accent,
+                              inactiveColor: Colors.white24,
+                              onChanged: (val) {
+                                setState(() {
+                                  _homeVolume = val;
+                                  _homeIsMuted = val == 0.0;
+                                });
+                                _homeVideo?.setVolume(val);
+                              },
+                            ),
+                          ),
+                          const SizedBox(width: 8),
+                          IconButton(
+                            icon: const Icon(Icons.fullscreen_exit_rounded,
+                                color: Colors.white, size: 28),
+                            tooltip: 'Exit Full Screen',
+                            onPressed: _toggleHomeFullscreen,
+                          ),
+                        ],
+                      ),
+                    ),
+                  ),
+                ],
+              ),
+            ),
+          );
+        }
+
+        final items = _filteredChannels();
+        final screenSize = MediaQuery.of(context).size;
+        final screenWidth = screenSize.width;
+        final screenHeight = screenSize.height;
+        final isDesktop = screenWidth >= AppBreakpoints.desktop;
+        final contentWidth =
+            screenWidth.clamp(0.0, AppBreakpoints.maxContentWidth).toDouble();
+        final gutter = isDesktop ? AppBreakpoints.desktopGutter : 16.0;
+        final crossAxisCount = isDesktop
+            ? ((contentWidth - gutter * 2 + 14) / 200)
+                .floor()
+                .clamp(4, 7)
+                .toInt()
+            : 4;
+        final gridAspectRatio =
+            isDesktop ? 1.12 : (screenWidth >= 600 ? 1.05 : 0.98);
+        // Inline player spans the full content width on desktop and the full
+        // screen width on mobile/tablet. Height follows 16:9, capped on
+        // desktop so the pinned player still leaves room for browsing.
+        final maxInlinePlayerHeight =
+            (screenHeight * 0.68).clamp(160.0, 2000.0);
+        final inlinePlayerHeight = isDesktop
+            ? (contentWidth * 9 / 16)
+                .clamp(160.0, maxInlinePlayerHeight)
+                .toDouble()
+            : screenWidth * 9 / 16;
+        final listSidePad = isDesktop
+            ? ((contentWidth - 960) / 2)
+                .clamp(gutter, contentWidth / 2)
+                .toDouble()
+            : 16.0;
+        final countries = _ctrl.availableCountries;
+        final recent = _ctrl.recentChannels;
+        final isBrowsingHome = _tabIndex == 0 &&
+            _searchCtrl.text.trim().isEmpty &&
+            _category == CategoryId.all &&
+            _countryFilter == 'ALL';
+
+        final sportsRail = _categoryRail(CategoryId.sports);
+        final newsRail = _categoryRail(CategoryId.news);
+        final entertainmentRail = _categoryRail(CategoryId.entertainment);
+
+        final Widget feedContent = SafeArea(
+          bottom: false,
+          child: RefreshIndicator(
+            color: AppColors.accent,
+            onRefresh: _ctrl.refreshPlaylist,
+            child: Center(
+              child: ConstrainedBox(
+                constraints: BoxConstraints(
+                  maxWidth: isDesktop
+                      ? AppBreakpoints.maxContentWidth
+                      : double.infinity,
+                ),
+                child: CustomScrollView(
+                  controller: _scrollCtrl,
+                  slivers: [
+                    SliverAppBar(
+                      floating: true,
+                      pinned: false,
+                      snap: true,
+                      scrolledUnderElevation: 0,
+                      backgroundColor: Colors.transparent,
+                      surfaceTintColor: Colors.transparent,
+                      elevation: 0,
+                      flexibleSpace: const GlassBarBackground(),
+                      centerTitle: false,
+                      titleSpacing: gutter,
+                      title: Row(
+                        children: [
+                          if (_tabIndex == 2)
+                            const Icon(Icons.favorite_rounded,
+                                color: AppColors.accent, size: 26)
+                          else
+                            const WatchTvBrandMark(size: 32),
+                          const SizedBox(width: 10),
+                          Text(
+                            _tabIndex == 2
+                                ? (isBn ? 'প্রিয় চ্যানেল' : 'Favorites')
+                                : 'WatchTV',
+                            style: const TextStyle(
+                              color: Colors.white,
+                              fontSize: 20,
+                              fontWeight: FontWeight.w800,
+                              letterSpacing: -0.5,
+                            ),
+                          ),
+                          if (_tabIndex == 2 && items.isNotEmpty) ...[
+                            const SizedBox(width: 10),
+                            Container(
+                              padding: const EdgeInsets.symmetric(
+                                  horizontal: 8, vertical: 2),
+                              decoration: BoxDecoration(
+                                color: AppColors.surfaceElevated,
+                                borderRadius: BorderRadius.circular(8),
+                                border: Border.all(color: AppColors.border),
+                              ),
+                              child: Text(
+                                '${items.length}',
+                                style: const TextStyle(
+                                  color: Colors.white70,
+                                  fontSize: 11.5,
+                                  fontWeight: FontWeight.w600,
+                                ),
+                              ),
+                            ),
+                          ],
+                          if (isDesktop) ...[
+                            const SizedBox(width: 28),
+                            Expanded(
+                              child: Align(
+                                alignment: Alignment.centerLeft,
+                                child: ConstrainedBox(
+                                  constraints:
+                                      const BoxConstraints(maxWidth: 440),
+                                  child: _buildSearchField(isBn),
+                                ),
+                              ),
+                            ),
+                          ],
+                        ],
+                      ),
+                      actions: [
+                        IconButton(
+                          tooltip:
+                              _ctrl.useListView ? 'Grid view' : 'List view',
+                          onPressed: _ctrl.toggleListView,
+                          icon: Icon(
+                            _ctrl.useListView
+                                ? Icons.grid_view_rounded
+                                : Icons.view_agenda_outlined,
+                            color: Colors.white70,
+                          ),
+                        ),
+                        TextButton(
+                          onPressed: _ctrl.toggleLanguage,
+                          child: Text(
+                            isBn ? 'EN' : 'বাংলা',
+                            style: const TextStyle(
+                                color: Colors.white,
+                                fontWeight: FontWeight.w600),
+                          ),
+                        ),
+                        IconButton(
+                          tooltip: isBn ? 'রিফ্রেশ' : 'Sync Playlist',
+                          onPressed: _ctrl.syncing
+                              ? null
+                              : () async {
+                                  final count = await _ctrl.refreshPlaylist();
+                                  if (!context.mounted) return;
+                                  ScaffoldMessenger.of(context).showSnackBar(
+                                    SnackBar(
+                                      content: Text(
+                                        isBn
+                                            ? '$count টি চ্যানেল আপডেট হয়েছে।'
+                                            : 'Synced $count channels.',
+                                      ),
+                                    ),
+                                  );
+                                },
+                          icon: _ctrl.syncing
+                              ? const SizedBox(
+                                  width: 18,
+                                  height: 18,
+                                  child: CircularProgressIndicator(
+                                    strokeWidth: 2,
+                                    color: AppColors.accent,
+                                  ),
+                                )
+                              : const Icon(Icons.refresh_rounded,
+                                  color: Colors.white70),
+                        ),
+                      ],
+                    ),
+                    if (_homePlayingChannel != null)
+                      SliverPersistentHeader(
+                        pinned: !isDesktop,
+                        delegate: _InlinePlayerHeaderDelegate(
+                          child: GlassBarBackground(
+                            blur: 0,
+                            tint: const Color(0xDE070B14),
+                            child: Padding(
+                              padding: const EdgeInsets.fromLTRB(0, 4, 0, 12),
+                              child: Container(
+                                height: inlinePlayerHeight,
+                                decoration: BoxDecoration(
+                                  color: Colors.black,
+                                  borderRadius:
+                                      BorderRadius.circular(isDesktop ? 20 : 0),
+                                  border: Border.all(
+                                    color: Colors.white.withValues(alpha: 0.18),
+                                    width: 1,
+                                  ),
+                                  boxShadow: [
+                                    BoxShadow(
+                                      color:
+                                          Colors.black.withValues(alpha: 0.55),
+                                      blurRadius: 24,
+                                      offset: const Offset(0, 10),
+                                    ),
+                                    BoxShadow(
+                                      color: AppColors.accent
+                                          .withValues(alpha: 0.18),
+                                      blurRadius: 28,
+                                      offset: const Offset(0, 8),
+                                    ),
+                                  ],
+                                ),
+                                clipBehavior: Clip.antiAlias,
+                                child: Stack(
+                                  children: [
+                                    Positioned.fill(
+                                      child: _homeIsLoading
+                                          ? const Center(
+                                              child: CircularProgressIndicator(
+                                                  color: AppColors.accent))
+                                          : _homeHasError
+                                              ? Center(
+                                                  child: Padding(
+                                                    padding:
+                                                        const EdgeInsets.all(
+                                                            16),
+                                                    child: Column(
+                                                      mainAxisSize:
+                                                          MainAxisSize.min,
+                                                      children: [
+                                                        Text(
+                                                          _homeErrorMessage,
+                                                          textAlign:
+                                                              TextAlign.center,
+                                                          style:
+                                                              const TextStyle(
+                                                                  color: Colors
+                                                                      .white70,
+                                                                  fontSize: 13),
+                                                        ),
+                                                        const SizedBox(
+                                                            height: 10),
+                                                        ElevatedButton.icon(
+                                                          style: ElevatedButton
+                                                              .styleFrom(
+                                                            backgroundColor:
+                                                                AppColors
+                                                                    .accent,
+                                                            foregroundColor:
+                                                                Colors.white,
+                                                            padding:
+                                                                const EdgeInsets
+                                                                    .symmetric(
+                                                                    horizontal:
+                                                                        16,
+                                                                    vertical:
+                                                                        8),
+                                                            shape: RoundedRectangleBorder(
+                                                                borderRadius:
+                                                                    BorderRadius
+                                                                        .circular(
+                                                                            10)),
+                                                          ),
+                                                          onPressed:
+                                                              _retryHomeStream,
+                                                          icon: const Icon(
+                                                              Icons
+                                                                  .refresh_rounded,
+                                                              size: 16),
+                                                          label: Text(_isBn
+                                                              ? 'পুনরায় চেষ্টা করুন'
+                                                              : 'Retry'),
+                                                        ),
+                                                      ],
+                                                    ),
+                                                  ),
+                                                )
+                                              : _homeIsYouTubeMode &&
+                                                      _homeYtController != null
+                                                  ? WebViewWidget(
+                                                      controller:
+                                                          _homeYtController!)
+                                                  : _homeVideo != null &&
+                                                          _homeVideo!.value
+                                                              .isInitialized
+                                                      ? FittedBox(
+                                                          fit: BoxFit.cover,
+                                                          child: SizedBox(
+                                                            width: _homeVideo!
+                                                                .value
+                                                                .size
+                                                                .width,
+                                                            height: _homeVideo!
+                                                                .value
+                                                                .size
+                                                                .height,
+                                                            child: VideoPlayer(
+                                                                _homeVideo!),
+                                                          ),
+                                                        )
+                                                      : const Center(
+                                                          child:
+                                                              CircularProgressIndicator(
+                                                                  color: AppColors
+                                                                      .accent)),
+                                    ),
+                                    // Top bar overlay
+                                    Positioned(
+                                      top: 0,
+                                      left: 0,
+                                      right: 0,
+                                      child: Container(
+                                        padding: const EdgeInsets.symmetric(
+                                            horizontal: 12, vertical: 8),
+                                        decoration: BoxDecoration(
+                                          gradient: LinearGradient(
+                                            begin: Alignment.topCenter,
+                                            end: Alignment.bottomCenter,
+                                            colors: [
+                                              Colors.black
+                                                  .withValues(alpha: 0.85),
+                                              Colors.transparent
+                                            ],
+                                          ),
+                                        ),
+                                        child: Row(
+                                          children: [
+                                            ChannelLogo(
+                                              logoUrl:
+                                                  _homePlayingChannel!.logo,
+                                              name: _homePlayingChannel!.name,
+                                              accentColor: _homePlayingChannel!
+                                                  .parsedColor,
+                                              size: 32,
+                                            ),
+                                            const SizedBox(width: 10),
+                                            Expanded(
+                                              child: Column(
+                                                crossAxisAlignment:
+                                                    CrossAxisAlignment.start,
+                                                children: [
+                                                  Text(
+                                                    _homePlayingChannel!
+                                                        .displayName(_isBn),
+                                                    maxLines: 1,
+                                                    overflow:
+                                                        TextOverflow.ellipsis,
+                                                    style: const TextStyle(
+                                                      color: Colors.white,
+                                                      fontWeight:
+                                                          FontWeight.w700,
+                                                      fontSize: 15,
+                                                    ),
+                                                  ),
+                                                  if (_homePlayingChannel!
+                                                          .currentProgram !=
+                                                      null)
+                                                    Text(
+                                                      _homePlayingChannel!
+                                                          .currentProgram!
+                                                          .displayTitle(_isBn),
+                                                      maxLines: 1,
+                                                      overflow:
+                                                          TextOverflow.ellipsis,
+                                                      style: TextStyle(
+                                                        color: Colors.white
+                                                            .withValues(
+                                                                alpha: 0.7),
+                                                        fontSize: 11,
+                                                      ),
+                                                    ),
+                                                ],
+                                              ),
+                                            ),
+                                            Container(
+                                              padding:
+                                                  const EdgeInsets.symmetric(
+                                                      horizontal: 8,
+                                                      vertical: 3),
+                                              decoration: BoxDecoration(
+                                                color: Colors.red
+                                                    .withValues(alpha: 0.85),
+                                                borderRadius:
+                                                    BorderRadius.circular(6),
+                                              ),
+                                              child: const Text(
+                                                'LIVE',
+                                                style: TextStyle(
+                                                  color: Colors.white,
+                                                  fontSize: 10,
+                                                  fontWeight: FontWeight.w900,
+                                                  letterSpacing: 0.5,
+                                                ),
+                                              ),
+                                            ),
+                                          ],
+                                        ),
+                                      ),
+                                    ),
+                                    // Bottom control overlay bar
+                                    Positioned(
+                                      bottom: 0,
+                                      left: 0,
+                                      right: 0,
+                                      child: Container(
+                                        padding: const EdgeInsets.symmetric(
+                                            horizontal: 12, vertical: 6),
+                                        decoration: BoxDecoration(
+                                          gradient: LinearGradient(
+                                            begin: Alignment.bottomCenter,
+                                            end: Alignment.topCenter,
+                                            colors: [
+                                              Colors.black
+                                                  .withValues(alpha: 0.85),
+                                              Colors.transparent
+                                            ],
+                                          ),
+                                        ),
+                                        child: Row(
+                                          children: [
+                                            // Bottom-Left: Only pause/play button (no next/previous)
+                                            IconButton(
+                                              tooltip: _homeVideo != null &&
+                                                      _homeVideo!
+                                                          .value.isPlaying
+                                                  ? 'Pause'
+                                                  : 'Play',
+                                              iconSize: 28,
+                                              color: Colors.white,
+                                              onPressed: _toggleHomePlayPause,
+                                              icon: Icon(
+                                                _homeVideo != null &&
+                                                        _homeVideo!
+                                                            .value.isPlaying
+                                                    ? Icons
+                                                        .pause_circle_filled_rounded
+                                                    : Icons
+                                                        .play_circle_filled_rounded,
+                                                color: AppColors.accent,
+                                              ),
+                                            ),
+                                            const Spacer(),
+                                            // Bottom-Right: Volume bar (slider) and Fullscreen button
+                                            Row(
+                                              mainAxisSize: MainAxisSize.min,
+                                              children: [
+                                                IconButton(
+                                                  tooltip: _homeIsMuted
+                                                      ? 'Unmute'
+                                                      : 'Mute',
+                                                  iconSize: 20,
+                                                  color: Colors.white70,
+                                                  onPressed: _toggleHomeMute,
+                                                  icon: Icon(
+                                                    _homeIsMuted
+                                                        ? Icons
+                                                            .volume_off_rounded
+                                                        : Icons
+                                                            .volume_up_rounded,
+                                                  ),
+                                                ),
+                                                SizedBox(
+                                                  width: 80,
+                                                  height: 24,
+                                                  child: SliderTheme(
+                                                    data: SliderThemeData(
+                                                      trackHeight: 3,
+                                                      thumbShape:
+                                                          const RoundSliderThumbShape(
+                                                              enabledThumbRadius:
+                                                                  5),
+                                                      activeTrackColor:
+                                                          AppColors.accent,
+                                                      inactiveTrackColor:
+                                                          Colors.white24,
+                                                      thumbColor: Colors.white,
+                                                    ),
+                                                    child: Slider(
+                                                      value: _homeIsMuted
+                                                          ? 0.0
+                                                          : _homeVolume,
+                                                      min: 0.0,
+                                                      max: 1.0,
+                                                      onChanged: (val) {
+                                                        setState(() {
+                                                          _homeVolume = val;
+                                                          _homeIsMuted =
+                                                              val == 0.0;
+                                                        });
+                                                        _homeVideo
+                                                            ?.setVolume(val);
+                                                      },
+                                                    ),
+                                                  ),
+                                                ),
+                                                const SizedBox(width: 4),
+                                                IconButton(
+                                                  icon: const Icon(
+                                                      Icons.fullscreen_rounded,
+                                                      color: Colors.white),
+                                                  tooltip: 'Full Screen',
+                                                  onPressed:
+                                                      _toggleHomeFullscreen,
+                                                ),
+                                              ],
+                                            ),
+                                          ],
+                                        ),
+                                      ),
+                                    ),
+                                  ],
+                                ),
+                              ),
+                            ),
+                          ),
+                          extent: inlinePlayerHeight + 16,
+                        ),
+                      ),
+                    if (!isDesktop)
+                      SliverToBoxAdapter(
+                        child: Padding(
+                          padding: EdgeInsets.fromLTRB(gutter, 4, gutter, 12),
+                          child: _buildSearchField(isBn),
+                        ),
+                      ),
+                    if (_tabIndex == 0)
+                      SliverToBoxAdapter(
+                        child: Padding(
+                          padding: EdgeInsets.fromLTRB(gutter, 8, gutter, 14),
+                          child: isDesktop
+                              ? Wrap(
+                                  spacing: 8,
+                                  runSpacing: 8,
+                                  children: [
+                                    for (final cat in CategoryId.values)
+                                      _buildCategoryChip(cat, isBn),
+                                  ],
+                                )
+                              : SizedBox(
+                                  height: 40,
+                                  child: ListView.separated(
+                                    scrollDirection: Axis.horizontal,
+                                    padding: const EdgeInsets.symmetric(
+                                        horizontal: 16),
+                                    itemCount: CategoryId.values.length,
+                                    separatorBuilder: (_, __) =>
+                                        const SizedBox(width: 8),
+                                    itemBuilder: (_, index) =>
+                                        _buildCategoryChip(
+                                            CategoryId.values[index], isBn),
+                                  ),
+                                ),
+                        ),
+                      ),
+                    if (isBrowsingHome) ...[
+                      if (isDesktop)
+                        SliverToBoxAdapter(
+                          child: Padding(
+                            padding: EdgeInsets.fromLTRB(gutter, 0, gutter, 24),
+                            child: Row(
+                              crossAxisAlignment: CrossAxisAlignment.start,
+                              children: [
+                                Expanded(
+                                  flex: 5,
+                                  child: FeaturedCarousel(
+                                    channels: _ctrl.featuredChannels,
+                                    isBangla: isBn,
+                                    isFavorite: _ctrl.isFavorite,
+                                    onPlay: (ch) => _playOnHomeScreen(
+                                        ch, _ctrl.allChannels),
+                                    onToggleFavorite: _ctrl.toggleFavorite,
+                                    desktop: true,
+                                  ),
+                                ),
+                                const SizedBox(width: 20),
+                                Expanded(
+                                  flex: 3,
+                                  child: _DesktopHeroPanel(
+                                    title: recent.isNotEmpty
+                                        ? (isBn
+                                            ? 'আবার দেখা শুরু করুন'
+                                            : 'Continue Watching')
+                                        : (isBn
+                                            ? 'জনপ্রিয় চ্যানেল'
+                                            : 'Top Picks'),
+                                    channels: (recent.isNotEmpty
+                                            ? recent
+                                            : _ctrl.featuredChannels)
+                                        .take(4)
+                                        .toList(),
+                                    isBangla: isBn,
+                                    onPlay: (ch) => _playOnHomeScreen(
+                                      ch,
+                                      recent.isNotEmpty
+                                          ? recent
+                                          : _ctrl.allChannels,
+                                    ),
+                                  ),
+                                ),
+                              ],
+                            ),
+                          ),
+                        )
+                      else
+                        SliverToBoxAdapter(
+                          child: Padding(
+                            padding: const EdgeInsets.only(bottom: 22),
+                            child: FeaturedCarousel(
+                              channels: _ctrl.featuredChannels,
+                              isBangla: isBn,
+                              isFavorite: _ctrl.isFavorite,
+                              onPlay: (ch) =>
+                                  _playOnHomeScreen(ch, _ctrl.allChannels),
+                              onToggleFavorite: _ctrl.toggleFavorite,
+                              desktop: false,
+                            ),
+                          ),
+                        ),
+                      if (recent.isNotEmpty && !isDesktop)
+                        SliverToBoxAdapter(
+                          child: _HorizontalChannelRail(
+                            isDesktop: isDesktop,
+                            gutter: gutter,
+                            title: isBn
+                                ? 'আবার দেখা শুরু করুন'
+                                : 'Continue Watching',
+                            channels: recent.take(10).toList(),
+                            isBangla: isBn,
+                            isFavorite: _ctrl.isFavorite,
+                            onPlay: (ch) => _playOnHomeScreen(ch, recent),
+                            onToggleFavorite: _ctrl.toggleFavorite,
+                          ),
+                        ),
+                      if (sportsRail.isNotEmpty)
+                        SliverToBoxAdapter(
+                          child: _HorizontalChannelRail(
+                            isDesktop: isDesktop,
+                            gutter: gutter,
+                            title: isBn ? 'লাইভ খেলাধুলা' : 'Live Sports',
+                            actionLabel: isBn ? 'সব দেখুন' : 'See all',
+                            onAction: () => _jumpToCategory(CategoryId.sports),
+                            channels: sportsRail,
+                            isBangla: isBn,
+                            isFavorite: _ctrl.isFavorite,
+                            onPlay: (ch) => _playOnHomeScreen(ch, sportsRail),
+                            onToggleFavorite: _ctrl.toggleFavorite,
+                          ),
+                        ),
+                      if (newsRail.isNotEmpty)
+                        SliverToBoxAdapter(
+                          child: _HorizontalChannelRail(
+                            isDesktop: isDesktop,
+                            gutter: gutter,
+                            title: isBn ? 'সংবাদ ও আপডেট' : 'Breaking News',
+                            actionLabel: isBn ? 'সব দেখুন' : 'See all',
+                            onAction: () => _jumpToCategory(CategoryId.news),
+                            channels: newsRail,
+                            isBangla: isBn,
+                            isFavorite: _ctrl.isFavorite,
+                            onPlay: (ch) => _playOnHomeScreen(ch, newsRail),
+                            onToggleFavorite: _ctrl.toggleFavorite,
+                          ),
+                        ),
+                      if (entertainmentRail.isNotEmpty)
+                        SliverToBoxAdapter(
+                          child: _HorizontalChannelRail(
+                            isDesktop: isDesktop,
+                            gutter: gutter,
+                            title: isBn ? 'বিনোদন ও নাটক' : 'Entertainment',
+                            actionLabel: isBn ? 'সব দেখুন' : 'See all',
+                            onAction: () =>
+                                _jumpToCategory(CategoryId.entertainment),
+                            channels: entertainmentRail,
+                            isBangla: isBn,
+                            isFavorite: _ctrl.isFavorite,
+                            onPlay: (ch) =>
+                                _playOnHomeScreen(ch, entertainmentRail),
+                            onToggleFavorite: _ctrl.toggleFavorite,
+                          ),
+                        ),
+                    ],
+                    if (_tabIndex == 0)
+                      SliverToBoxAdapter(
+                        child: Padding(
+                          padding: EdgeInsets.fromLTRB(gutter, 4, gutter, 12),
+                          child: Column(
+                            crossAxisAlignment: CrossAxisAlignment.start,
+                            children: [
+                              Row(
+                                children: [
+                                  Text(
+                                    isBrowsingHome
+                                        ? (isBn
+                                            ? 'সব চ্যানেল'
+                                            : 'Browse All Channels')
+                                        : _category.label(isBn),
+                                    style: const TextStyle(
+                                      color: Colors.white,
+                                      fontSize: 17,
+                                      fontWeight: FontWeight.w700,
+                                    ),
+                                  ),
+                                  const Spacer(),
+                                  Text(
+                                    '${items.length}',
+                                    style: TextStyle(
+                                      color:
+                                          Colors.white.withValues(alpha: 0.48),
+                                      fontSize: 13,
+                                      fontFeatures: const [
+                                        FontFeature.tabularFigures()
+                                      ],
+                                    ),
+                                  ),
+                                ],
+                              ),
+                              const SizedBox(height: 10),
+                              SizedBox(
+                                height: 32,
+                                child: ListView.separated(
+                                  scrollDirection: Axis.horizontal,
+                                  itemCount: countries.length,
+                                  separatorBuilder: (_, __) =>
+                                      SizedBox(width: isDesktop ? 8 : 6),
+                                  itemBuilder: (_, idx) =>
+                                      _buildCountryChip(countries[idx], isBn),
+                                ),
+                              ),
+                            ],
+                          ),
+                        ),
+                      ),
+                    if (items.isEmpty)
+                      SliverFillRemaining(
+                        hasScrollBody: false,
+                        child: Center(
+                          child: Padding(
+                            padding: const EdgeInsets.all(24),
+                            child: Column(
+                              mainAxisSize: MainAxisSize.min,
+                              children: [
+                                const Icon(Icons.tv_off_rounded,
+                                    color: Colors.white38, size: 42),
+                                const SizedBox(height: 10),
+                                Text(
+                                  _tabIndex == 2
+                                      ? (isBn
+                                          ? 'এখনো কোনো প্রিয় চ্যানেল নেই।'
+                                          : 'No favorite channels saved yet.')
+                                      : (isBn
+                                          ? 'এই ফিল্টারে কোনো চ্যানেল পাওয়া যায়নি।'
+                                          : 'No channels match your current filters.'),
+                                  textAlign: TextAlign.center,
+                                  style: const TextStyle(
+                                      color: Colors.white60, fontSize: 14),
+                                ),
+                                if (_tabIndex == 0) ...[
+                                  const SizedBox(height: 14),
+                                  OutlinedButton(
+                                    onPressed: _resetFilters,
+                                    style: OutlinedButton.styleFrom(
+                                      foregroundColor: Colors.white,
+                                      side: const BorderSide(
+                                          color: AppColors.border),
+                                    ),
+                                    child: Text(isBn
+                                        ? 'সব ফিল্টার রিসেট'
+                                        : 'Reset Filters'),
+                                  ),
+                                ],
+                              ],
+                            ),
+                          ),
+                        ),
+                      )
+                    else if (_ctrl.useListView)
+                      SliverPadding(
+                        padding: EdgeInsets.fromLTRB(
+                            listSidePad, 0, listSidePad, isDesktop ? 48 : 108),
+                        sliver: SliverList.separated(
+                          itemCount: items.length,
+                          separatorBuilder: (_, __) =>
+                              SizedBox(height: isDesktop ? 12 : 10),
+                          itemBuilder: (context, index) {
+                            final ch = items[index];
+                            return ChannelListTile(
+                              channel: ch,
+                              isBangla: isBn,
+                              isFavorite: _ctrl.isFavorite(ch.id),
+                              onTap: () => _playOnHomeScreen(ch, items),
+                              onToggleFavorite: () =>
+                                  _ctrl.toggleFavorite(ch.id),
+                            );
+                          },
+                        ),
+                      )
+                    else
+                      SliverPadding(
+                        padding: EdgeInsets.fromLTRB(
+                            gutter, 0, gutter, isDesktop ? 48 : 108),
+                        sliver: SliverGrid(
+                          delegate: SliverChildBuilderDelegate(
+                            (context, index) {
+                              final ch = items[index];
+                              return ChannelCard(
+                                channel: ch,
+                                isBangla: isBn,
+                                isFavorite: _ctrl.isFavorite(ch.id),
+                                onTap: () => _playOnHomeScreen(ch, items),
+                                onToggleFavorite: () =>
+                                    _ctrl.toggleFavorite(ch.id),
+                              );
+                            },
+                            childCount: items.length,
+                          ),
+                          gridDelegate:
+                              SliverGridDelegateWithFixedCrossAxisCount(
+                            crossAxisCount: crossAxisCount,
+                            mainAxisSpacing: isDesktop ? 14 : 12,
+                            crossAxisSpacing: isDesktop ? 14 : 12,
+                            childAspectRatio: gridAspectRatio,
+                          ),
+                        ),
+                      ),
+                  ],
+                ),
+              ),
+            ),
+          ),
+        );
+
+        final Widget mainContent = _ctrl.loading
+            ? const Center(
+                child: CircularProgressIndicator(color: AppColors.accent))
+            : _tabIndex == 1
+                ? GuideScreen(controller: _ctrl)
+                : _tabIndex == 3
+                    ? SettingsScreen(controller: _ctrl)
+                    : feedContent;
+
+        return Scaffold(
+          backgroundColor: AppColors.canvas,
+          appBar: (_tabIndex == 1 || _tabIndex == 3)
+              ? AppBar(
+                  backgroundColor: Colors.transparent,
+                  surfaceTintColor: Colors.transparent,
+                  elevation: 0,
+                  scrolledUnderElevation: 0,
+                  flexibleSpace: const GlassBarBackground(),
+                  titleSpacing: gutter,
+                  title: Text(
+                    _tabIndex == 1
+                        ? (isBn ? 'অনুষ্ঠান সূচি' : 'TV Guide')
+                        : (isBn ? 'সেটিংস' : 'Settings'),
+                    style: const TextStyle(
+                      color: Colors.white,
+                      fontWeight: FontWeight.w800,
+                      letterSpacing: -0.3,
+                    ),
+                  ),
+                  actions: [
+                    TextButton(
+                      onPressed: _ctrl.toggleLanguage,
+                      child: Text(
+                        isBn ? 'EN' : 'বাংলা',
+                        style: const TextStyle(
+                            color: Colors.white, fontWeight: FontWeight.w600),
+                      ),
+                    ),
+                    IconButton(
+                      tooltip: isBn ? 'রিফ্রেশ' : 'Sync Playlist',
+                      onPressed: _ctrl.syncing
+                          ? null
+                          : () async {
+                              final count = await _ctrl.refreshPlaylist();
+                              if (!context.mounted) return;
+                              ScaffoldMessenger.of(context).showSnackBar(
+                                SnackBar(
+                                  content: Text(
+                                    isBn
+                                        ? '$count টি চ্যানেল আপডেট হয়েছে।'
+                                        : 'Synced $count channels.',
+                                  ),
+                                ),
+                              );
+                            },
+                      icon: _ctrl.syncing
+                          ? const SizedBox(
+                              width: 18,
+                              height: 18,
+                              child: CircularProgressIndicator(
+                                strokeWidth: 2,
+                                color: AppColors.accent,
+                              ),
+                            )
+                          : const Icon(Icons.refresh_rounded,
+                              color: Colors.white70),
+                    ),
+                  ],
+                )
+              : null,
+          bottomNavigationBar: GlassBarBackground(
+            blur: 12,
+            border: Border(
+              top: BorderSide(
+                color: Colors.white.withValues(alpha: 0.12),
+              ),
+            ),
+            child: Center(
+              heightFactor: 1,
+              child: ConstrainedBox(
+                constraints: BoxConstraints(
+                  maxWidth: isDesktop ? 760 : double.infinity,
+                ),
+                child: NavigationBar(
+                  backgroundColor: Colors.transparent,
+                  surfaceTintColor: Colors.transparent,
+                  elevation: 0,
+                  height: 68,
+                  indicatorColor: AppColors.accent.withValues(alpha: 0.24),
+                  selectedIndex: _tabIndex,
+                  onDestinationSelected: (idx) =>
+                      setState(() => _tabIndex = idx),
+                  destinations: [
+                    NavigationDestination(
+                      icon: const Icon(Icons.home_outlined),
+                      selectedIcon: const Icon(Icons.home_rounded),
+                      label: isBn ? 'হোম' : 'Home',
+                    ),
+                    NavigationDestination(
+                      icon: const Icon(Icons.schedule_outlined),
+                      selectedIcon: const Icon(Icons.schedule_rounded),
+                      label: isBn ? 'সূচি' : 'Guide',
+                    ),
+                    NavigationDestination(
+                      icon: const Icon(Icons.favorite_border_rounded),
+                      selectedIcon: const Icon(Icons.favorite_rounded),
+                      label: isBn ? 'প্রিয়' : 'Favorites',
+                    ),
+                    NavigationDestination(
+                      icon: const Icon(Icons.settings_outlined),
+                      selectedIcon: const Icon(Icons.settings_rounded),
+                      label: isBn ? 'সেটিংস' : 'Settings',
+                    ),
+                  ],
+                ),
+              ),
+            ),
+          ),
+          body: mainContent,
+        );
+      },
+    );
+  }
+}
+
+class _InlinePlayerHeaderDelegate extends SliverPersistentHeaderDelegate {
+  final Widget child;
+  final double extent;
+
+  _InlinePlayerHeaderDelegate({required this.child, required this.extent});
+
+  @override
+  Widget build(
+      BuildContext context, double shrinkOffset, bool overlapsContent) {
+    return child;
+  }
+
+  @override
+  double get maxExtent => extent;
+
+  @override
+  double get minExtent => extent;
+
+  @override
+  bool shouldRebuild(covariant _InlinePlayerHeaderDelegate oldDelegate) {
+    return oldDelegate.child != child;
+  }
+}
+
+class _HorizontalChannelRail extends StatelessWidget {
+  final String title;
+  final String? actionLabel;
+  final VoidCallback? onAction;
+  final List<Channel> channels;
+  final bool isBangla;
+  final bool Function(String id) isFavorite;
+  final ValueChanged<Channel> onPlay;
+  final ValueChanged<String> onToggleFavorite;
+  final bool isDesktop;
+  final double gutter;
+
+  const _HorizontalChannelRail({
+    required this.title,
+    this.actionLabel,
+    this.onAction,
+    required this.channels,
+    required this.isBangla,
+    required this.isFavorite,
+    required this.onPlay,
+    required this.onToggleFavorite,
+    this.isDesktop = false,
+    this.gutter = 16,
+  });
+
+  @override
+  Widget build(BuildContext context) {
+    final cardWidth = isDesktop ? 176.0 : 158.0;
+    final railHeight = isDesktop ? 176.0 : 162.0;
+    return Padding(
+      padding: EdgeInsets.only(bottom: isDesktop ? 26 : 22),
+      child: Column(
+        crossAxisAlignment: CrossAxisAlignment.start,
+        children: [
+          Padding(
+            padding: EdgeInsets.symmetric(horizontal: gutter),
+            child: Row(
+              children: [
+                Text(
+                  title,
+                  style: TextStyle(
+                    color: Colors.white,
+                    fontSize: isDesktop ? 18.5 : 16.5,
+                    fontWeight: FontWeight.w700,
+                  ),
+                ),
+                const Spacer(),
+                if (actionLabel != null && onAction != null)
+                  TextButton(
+                    onPressed: onAction,
+                    style: TextButton.styleFrom(
+                      foregroundColor: const Color(0xFFFDA4AF),
+                      visualDensity: VisualDensity.compact,
+                    ),
+                    child: Text(
+                      actionLabel!,
+                      style: const TextStyle(
+                          fontSize: 12.5, fontWeight: FontWeight.w600),
+                    ),
+                  ),
+              ],
+            ),
+          ),
+          const SizedBox(height: 8),
+          SizedBox(
+            height: railHeight,
+            child: ListView.separated(
+              scrollDirection: Axis.horizontal,
+              padding: EdgeInsets.symmetric(horizontal: gutter),
+              itemCount: channels.length,
+              separatorBuilder: (_, __) => SizedBox(width: isDesktop ? 14 : 12),
+              itemBuilder: (context, index) {
+                final ch = channels[index];
+                return SizedBox(
+                  width: cardWidth,
+                  child: ChannelCard(
+                    channel: ch,
+                    isBangla: isBangla,
+                    isFavorite: isFavorite(ch.id),
+                    onTap: () => onPlay(ch),
+                    onToggleFavorite: () => onToggleFavorite(ch.id),
+                  ),
+                );
+              },
+            ),
+          ),
+        ],
+      ),
+    );
+  }
+}
+
+class _DesktopHeroPanel extends StatelessWidget {
+  final String title;
+  final List<Channel> channels;
+  final bool isBangla;
+  final ValueChanged<Channel> onPlay;
+
+  const _DesktopHeroPanel({
+    required this.title,
+    required this.channels,
+    required this.isBangla,
+    required this.onPlay,
+  });
+
+  @override
+  Widget build(BuildContext context) {
+    return GlassPanel(
+      height: 255,
+      borderRadius: 24,
+      blur: 12,
+      padding: const EdgeInsets.fromLTRB(16, 14, 12, 12),
+      child: Column(
+        crossAxisAlignment: CrossAxisAlignment.start,
+        children: [
+          Padding(
+            padding: const EdgeInsets.only(left: 4, bottom: 8),
+            child: Row(
+              children: [
+                const Icon(Icons.play_circle_outline_rounded,
+                    color: AppColors.accent, size: 18),
+                const SizedBox(width: 8),
+                Expanded(
+                  child: Text(
+                    title,
+                    maxLines: 1,
+                    overflow: TextOverflow.ellipsis,
+                    style: const TextStyle(
+                      color: Colors.white,
+                      fontSize: 14.5,
+                      fontWeight: FontWeight.w700,
+                    ),
+                  ),
+                ),
+              ],
+            ),
+          ),
+          Expanded(
+            child: channels.isEmpty
+                ? Center(
+                    child: Text(
+                      isBangla ? 'কোনো চ্যানেল নেই' : 'No channels yet',
+                      style: const TextStyle(
+                          color: Colors.white38, fontSize: 12.5),
+                    ),
+                  )
+                : ListView.separated(
+                    padding: EdgeInsets.zero,
+                    itemCount: channels.length,
+                    separatorBuilder: (_, __) => const SizedBox(height: 2),
+                    itemBuilder: (context, idx) {
+                      final ch = channels[idx];
+                      return InkWell(
+                        borderRadius: BorderRadius.circular(12),
+                        onTap: () => onPlay(ch),
+                        child: Padding(
+                          padding: const EdgeInsets.symmetric(
+                              horizontal: 4, vertical: 4),
+                          child: Row(
+                            children: [
+                              ChannelLogo(
+                                logoUrl: ch.logo,
+                                name: ch.name,
+                                accentColor: ch.parsedColor,
+                                size: 38,
+                              ),
+                              const SizedBox(width: 10),
+                              Expanded(
+                                child: Column(
+                                  crossAxisAlignment: CrossAxisAlignment.start,
+                                  children: [
+                                    Text(
+                                      ch.displayName(isBangla),
+                                      maxLines: 1,
+                                      overflow: TextOverflow.ellipsis,
+                                      style: const TextStyle(
+                                        color: Colors.white,
+                                        fontSize: 13,
+                                        fontWeight: FontWeight.w600,
+                                      ),
+                                    ),
+                                    const SizedBox(height: 1),
+                                    Text(
+                                      ch.currentProgram
+                                              ?.displayTitle(isBangla) ??
+                                          '${ch.country} · ${ch.category.label(isBangla)}',
+                                      maxLines: 1,
+                                      overflow: TextOverflow.ellipsis,
+                                      style: const TextStyle(
+                                        color: Colors.white54,
+                                        fontSize: 11.5,
+                                      ),
+                                    ),
+                                  ],
+                                ),
+                              ),
+                              const SizedBox(width: 6),
+                              const Icon(Icons.play_arrow_rounded,
+                                  color: AppColors.accent, size: 22),
+                            ],
+                          ),
+                        ),
+                      );
+                    },
+                  ),
+          ),
+        ],
+      ),
+    );
+  }
+}

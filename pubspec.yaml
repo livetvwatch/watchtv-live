@@ -1,0 +1,41 @@
+name: watchtv_live
+description: Live TV streaming Android app for WatchTV (livetvwatch/watchtv).
+publish_to: 'none'
+version: 1.0.0+1
+
+environment:
+  sdk: '>=3.4.0 <4.0.0'
+
+dependencies:
+  flutter:
+    sdk: flutter
+  cupertino_icons: ^2.0.0
+  video_player: ^2.9.2
+  http: ^1.2.2
+  shared_preferences: ^2.3.3
+  wakelock_plus: ^1.2.8
+  cached_network_image: ^4.1.2
+  flutter_svg: ^2.0.16
+  url_launcher: ^6.3.1
+  webview_flutter: ^4.10.0
+
+  material_ui: any
+dev_dependencies:
+  flutter_test:
+    sdk: flutter
+  flutter_lints: ^6.0.0
+  flutter_launcher_icons: ^0.14.1
+
+flutter_launcher_icons:
+  image_path: "macos/Runner/Assets.xcassets/AppIcon.appiconset/app_icon_1024.png"
+  android: true
+  web:
+    generate: true
+    image_path: "macos/Runner/Assets.xcassets/AppIcon.appiconset/app_icon_1024.png"
+    background_color: "#0A0F1A"
+    theme_color: "#E11D48"
+
+flutter:
+  uses-material-design: true
+  assets:
+    - assets/channels.json

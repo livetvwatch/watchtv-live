@@ -1,0 +1,119 @@
+import 'dart:async';
+
+import 'package:flutter_test/flutter_test.dart';
+import 'package:material_ui/material_ui.dart';
+import 'package:shared_preferences/shared_preferences.dart';
+import 'package:video_player_platform_interface/video_player_platform_interface.dart';
+
+import 'package:watchtv_live/controllers/app_controller.dart';
+import 'package:watchtv_live/screens/home_screen.dart';
+
+class FakeVideoPlayerPlatform extends VideoPlayerPlatform {
+  int _nextId = 1;
+  final Map<int, StreamController<VideoEvent>> _events = {};
+  final List<String> calls = [];
+  final List<int> playing = [];
+
+  @override
+  Future<void> init() async {}
+
+  @override
+  Future<int?> createWithOptions(VideoCreationOptions options) async {
+    calls.add('create:${options.dataSource.uri}');
+    final id = _nextId++;
+    final ctrl = StreamController<VideoEvent>();
+    _events[id] = ctrl;
+    Future<void>.microtask(() {
+      ctrl.add(VideoEvent(
+        eventType: VideoEventType.initialized,
+        duration: const Duration(hours: 2),
+        size: const Size(1280, 720),
+      ));
+    });
+    return id;
+  }
+
+  @override
+  Stream<VideoEvent> videoEventsFor(int playerId) => _events[playerId]!.stream;
+
+  @override
+  Future<void> dispose(int playerId) async {
+    calls.add('dispose:$playerId');
+    await _events[playerId]?.close();
+  }
+
+  @override
+  Future<void> play(int playerId) async {
+    calls.add('play:$playerId');
+    playing.add(playerId);
+  }
+
+  @override
+  Future<void> pause(int playerId) async {
+    calls.add('pause:$playerId');
+  }
+
+  @override
+  Future<void> setLooping(int playerId, bool looping) async {}
+
+  @override
+  Future<void> setVolume(int playerId, double volume) async {}
+
+  @override
+  Future<void> setPlaybackSpeed(int playerId, double speed) async {}
+
+  @override
+  Future<void> seekTo(int playerId, Duration position) async {}
+
+  @override
+  Future<Duration> getPosition(int playerId) async {
+    final n = calls.where((c) => c == 'play:$playerId').length;
+    return n > 0 ? const Duration(seconds: 1) : Duration.zero;
+  }
+
+  @override
+  Future<void> setMixWithOthers(bool mixWithOthers) async {}
+
+  @override
+  Future<void> setAllowBackgroundPlayback(bool allowBackgroundPlayback) async {}
+
+  @override
+  Future<void> setWebOptions(int playerId, VideoPlayerWebOptions options) async {}
+
+  @override
+  Widget buildViewWithOptions(VideoViewOptions options) =>
+      const SizedBox.expand();
+}
+
+void main() {
+  testWidgets('home autoplay calls play', (tester) async {
+    SharedPreferences.setMockInitialValues({});
+    final platform = FakeVideoPlayerPlatform();
+    VideoPlayerPlatform.instance = platform;
+
+    final controller = AppController();
+    await tester.runAsync(() => controller.bootstrap());
+
+    tester.view.physicalSize = const Size(430, 900);
+    tester.view.devicePixelRatio = 1.0;
+    addTearDown(tester.view.reset);
+
+    await tester.pumpWidget(
+      MaterialApp(
+        theme: ThemeData.dark(useMaterial3: true),
+        home: HomeScreen(controller: controller),
+      ),
+    );
+    await tester.pump();
+    await tester.pump(const Duration(milliseconds: 50));
+    await tester.pump(const Duration(milliseconds: 200));
+
+    // ignore: avoid_print
+    print('CALLS: ${platform.calls}');
+    expect(platform.calls.any((c) => c.startsWith('create:')), isTrue);
+    expect(platform.calls.any((c) => c.startsWith('play:')), isTrue);
+
+    await tester.pumpWidget(const SizedBox());
+    controller.dispose();
+  });
+}
