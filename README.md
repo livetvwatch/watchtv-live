@@ -89,6 +89,10 @@
    ```bash
    flutter build web --release
    ```
+6. **Cloudflare Pages**:
+  ```bash
+  npx wrangler pages deploy build/web --project-name=watchtv
+  ```
 
 ---
 
