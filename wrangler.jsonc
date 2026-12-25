@@ -1,0 +1,8 @@
+{
+  "name": "watchtv-live",
+  "compatibility_date": "2025-05-01",
+  "assets": {
+    "directory": "./build/web",
+    "not_found_handling": "single-page-application"
+  }
+}
