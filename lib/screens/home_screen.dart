@@ -3,6 +3,7 @@ import 'package:material_ui/material_ui.dart';
 import 'package:flutter/foundation.dart';
 import 'package:flutter/services.dart';
 import 'package:video_player/video_player.dart';
+import 'package:wakelock_plus/wakelock_plus.dart';
 import 'package:webview_flutter/webview_flutter.dart';
 import '../controllers/app_controller.dart';
 import '../models/channel.dart';
@@ -29,7 +30,7 @@ class HomeScreen extends StatefulWidget {
   State<HomeScreen> createState() => _HomeScreenState();
 }
 
-class _HomeScreenState extends State<HomeScreen> {
+class _HomeScreenState extends State<HomeScreen> with WidgetsBindingObserver {
   final _searchCtrl = TextEditingController();
   final _searchFocus = FocusNode();
   final _scrollCtrl = ScrollController();
@@ -53,6 +54,8 @@ class _HomeScreenState extends State<HomeScreen> {
   bool _homeReconnecting = false;
   bool? _homeLastIsPlaying;
   bool _homeLastHasError = false;
+  bool _homeShowControls = true;
+  Timer? _homeHideTimer;
   final Set<String> _triedSourceIds = {};
   final GlobalKey _homeVideoKey = GlobalKey();
   StreamSubscription<void>? _fullscreenSub;
@@ -60,6 +63,7 @@ class _HomeScreenState extends State<HomeScreen> {
   @override
   void initState() {
     super.initState();
+    WidgetsBinding.instance.addObserver(this);
     if (kIsWeb) {
       _fullscreenSub = AppFullscreen.listenFullscreenChange((isFull) {
         if (mounted && _homeIsFullscreen != isFull) {
@@ -80,8 +84,20 @@ class _HomeScreenState extends State<HomeScreen> {
   }
 
   @override
+  void didChangeAppLifecycleState(AppLifecycleState state) {
+    if (state == AppLifecycleState.resumed) {
+      if ((_homeVideo != null && _homeVideo!.value.isPlaying) ||
+          _homeIsYouTubeMode) {
+        _enableWakelock();
+      }
+    }
+  }
+
+  @override
   void dispose() {
+    WidgetsBinding.instance.removeObserver(this);
     _fullscreenSub?.cancel();
+    _homeHideTimer?.cancel();
     if (kIsWeb && _homeIsFullscreen) {
       AppFullscreen.toggle(false);
     }
@@ -89,7 +105,40 @@ class _HomeScreenState extends State<HomeScreen> {
     _searchFocus.dispose();
     _scrollCtrl.dispose();
     _disposeHomeVideo();
+    _disableWakelock();
     super.dispose();
+  }
+
+  Future<void> _enableWakelock() async {
+    try {
+      await WakelockPlus.enable();
+    } catch (e) {
+      debugPrint('Wakelock enable failed: $e');
+    }
+  }
+
+  Future<void> _disableWakelock() async {
+    try {
+      await WakelockPlus.disable();
+    } catch (e) {
+      debugPrint('Wakelock disable failed: $e');
+    }
+  }
+
+  void _scheduleHideHomeControls() {
+    _homeHideTimer?.cancel();
+    _homeHideTimer = Timer(const Duration(seconds: 4), () {
+      if (mounted && !_homeHasError && !_homeIsLoading) {
+        setState(() => _homeShowControls = false);
+      }
+    });
+  }
+
+  void _onHomeUserInteraction() {
+    if (!_homeShowControls) {
+      setState(() => _homeShowControls = true);
+    }
+    _scheduleHideHomeControls();
   }
 
   AppController get _ctrl => widget.controller;
@@ -209,7 +258,7 @@ class _HomeScreenState extends State<HomeScreen> {
         setState(() {
           _homeIsLoading = false;
           _homeHasError = true;
-          _homeErrorMessage = _isBn ? 'স্ট্রিম চালু করা যায়নি' : 'Failed to connect stream';
+          _homeErrorMessage = _isBn ? 'স্ট্রিম चालू করা যায়নি' : 'Failed to connect stream';
         });
       }
       return;
@@ -231,6 +280,7 @@ class _HomeScreenState extends State<HomeScreen> {
       await video.setVolume(_homeIsMuted ? 0 : _homeVolume);
       await video.play();
       if (!mounted || _homeInitToken != token || _homeVideo != video) return;
+      _enableWakelock();
       if (mounted) {
         setState(() {
           _homeIsLoading = false;
@@ -294,6 +344,7 @@ class _HomeScreenState extends State<HomeScreen> {
         </html>
       ''', baseUrl: 'https://www.youtube.com');
 
+    _enableWakelock();
     setState(() {
       _homeIsYouTubeMode = true;
       _homeYtController = ytCtrl;
@@ -309,23 +360,29 @@ class _HomeScreenState extends State<HomeScreen> {
     final next = !_homeIsFullscreen;
     setState(() => _homeIsFullscreen = next);
 
+    if (next) {
+      _homeShowControls = true;
+      _scheduleHideHomeControls();
+      _enableWakelock();
+    } else {
+      _homeHideTimer?.cancel();
+    }
+
     if (kIsWeb) {
       await AppFullscreen.toggle(next);
+    }
+    if (next) {
+      await SystemChrome.setEnabledSystemUIMode(SystemUiMode.immersiveSticky);
+      await SystemChrome.setPreferredOrientations([
+        DeviceOrientation.landscapeLeft,
+        DeviceOrientation.landscapeRight,
+      ]);
     } else {
-      if (next) {
-        await SystemChrome.setEnabledSystemUIMode(SystemUiMode.immersiveSticky);
-        await SystemChrome.setPreferredOrientations([
-          DeviceOrientation.landscapeLeft,
-          DeviceOrientation.landscapeRight,
-          DeviceOrientation.portraitUp,
-        ]);
-      } else {
-        await SystemChrome.setEnabledSystemUIMode(SystemUiMode.edgeToEdge);
-        await SystemChrome.setPreferredOrientations([
-          DeviceOrientation.portraitUp,
-          DeviceOrientation.portraitDown,
-        ]);
-      }
+      await SystemChrome.setEnabledSystemUIMode(SystemUiMode.edgeToEdge);
+      await SystemChrome.setPreferredOrientations([
+        DeviceOrientation.portraitUp,
+        DeviceOrientation.portraitDown,
+      ]);
     }
 
     if (wasPlaying && mounted && _homeVideo == v) {
@@ -680,166 +737,206 @@ class _HomeScreenState extends State<HomeScreen> {
               }
             },
             child: Scaffold(
-            backgroundColor: Colors.black,
-            body: SafeArea(
-              child: Stack(
-                children: [
-                  Positioned.fill(
-                    child: _homeIsLoading
-                        ? const Center(
-                            child: CircularProgressIndicator(
-                                color: AppColors.accent))
-                        : _homeHasError
-                            ? Center(
-                                child: Column(
-                                  mainAxisSize: MainAxisSize.min,
-                                  children: [
-                                    Text(_homeErrorMessage,
-                                        style: const TextStyle(
-                                            color: Colors.white70)),
-                                    const SizedBox(height: 10),
-                                    ElevatedButton(
-                                        onPressed: _retryHomeStream,
-                                        child: Text(isBn
-                                            ? 'পুনরায় চেষ্টা করুন'
-                                            : 'Retry')),
-                                  ],
-                                ),
-                              )
-                            : _homeIsYouTubeMode && _homeYtController != null
-                                ? WebViewWidget(controller: _homeYtController!)
-                                : _homeVideo != null &&
-                                        _homeVideo!.value.isInitialized
-                                    ? Center(
-                                        child: AspectRatio(
-                                          aspectRatio:
-                                              _homeVideo!.value.aspectRatio > 0
-                                                  ? _homeVideo!
-                                                      .value.aspectRatio
-                                                  : 16 / 9,
-                                          child: VideoPlayer(
-                                            _homeVideo!,
-                                            key: _homeVideoKey,
+              backgroundColor: Colors.black,
+              body: Listener(
+                  onPointerHover: (_) => _onHomeUserInteraction(),
+                  onPointerMove: (_) => _onHomeUserInteraction(),
+                  onPointerDown: (_) => _onHomeUserInteraction(),
+                  child: GestureDetector(
+                    onTap: () {
+                      setState(() => _homeShowControls = !_homeShowControls);
+                      if (_homeShowControls) {
+                        _scheduleHideHomeControls();
+                      } else {
+                        _homeHideTimer?.cancel();
+                      }
+                    },
+                    child: Stack(
+                      children: [
+                        Positioned.fill(
+                          child: _homeIsLoading
+                              ? const Center(
+                                  child: CircularProgressIndicator(
+                                      color: AppColors.accent))
+                              : _homeHasError
+                                  ? Center(
+                                      child: Column(
+                                        mainAxisSize: MainAxisSize.min,
+                                        children: [
+                                          Text(_homeErrorMessage,
+                                              style: const TextStyle(
+                                                  color: Colors.white70)),
+                                          const SizedBox(height: 10),
+                                          ElevatedButton(
+                                              onPressed: () {
+                                                _scheduleHideHomeControls();
+                                                _retryHomeStream();
+                                              },
+                                              child: Text(isBn
+                                                  ? 'পুনরায় চেষ্টা করুন'
+                                                  : 'Retry')),
+                                        ],
+                                      ),
+                                    )
+                                  : _homeIsYouTubeMode && _homeYtController != null
+                                      ? WebViewWidget(controller: _homeYtController!)
+                                      : _homeVideo != null &&
+                                              _homeVideo!.value.isInitialized
+                                          ? Center(
+                                              child: AspectRatio(
+                                                aspectRatio:
+                                                    _homeVideo!.value.aspectRatio > 0
+                                                        ? _homeVideo!
+                                                            .value.aspectRatio
+                                                        : 16 / 9,
+                                                child: VideoPlayer(
+                                                  _homeVideo!,
+                                                  key: _homeVideoKey,
+                                                ),
+                                              ),
+                                            )
+                                          : const Center(
+                                              child: CircularProgressIndicator(
+                                                  color: AppColors.accent)),
+                        ),
+                        AnimatedOpacity(
+                          opacity: _homeShowControls || _homeHasError ? 1 : 0,
+                          duration: const Duration(milliseconds: 180),
+                          child: IgnorePointer(
+                            ignoring: !_homeShowControls && !_homeHasError,
+                            child: Stack(
+                              children: [
+                                Positioned(
+                                  top: 0,
+                                  left: 0,
+                                  right: 0,
+                                  child: Container(
+                                    padding: const EdgeInsets.symmetric(
+                                        horizontal: 16, vertical: 10),
+                                    decoration: BoxDecoration(
+                                      gradient: LinearGradient(
+                                        begin: Alignment.topCenter,
+                                        end: Alignment.bottomCenter,
+                                        colors: [
+                                          Colors.black.withValues(alpha: 0.85),
+                                          Colors.transparent
+                                        ],
+                                      ),
+                                    ),
+                                    child: Row(
+                                      children: [
+                                        ChannelLogo(
+                                          logoUrl: _homePlayingChannel!.logo,
+                                          name: _homePlayingChannel!.name,
+                                          accentColor: _homePlayingChannel!.parsedColor,
+                                          size: 36,
+                                        ),
+                                        const SizedBox(width: 12),
+                                        Expanded(
+                                          child: Text(
+                                            _homePlayingChannel!.displayName(isBn),
+                                            style: const TextStyle(
+                                                color: Colors.white,
+                                                fontSize: 17,
+                                                fontWeight: FontWeight.w800),
                                           ),
                                         ),
-                                      )
-                                    : const Center(
-                                        child: CircularProgressIndicator(
-                                            color: AppColors.accent)),
-                  ),
-                  Positioned(
-                    top: 0,
-                    left: 0,
-                    right: 0,
-                    child: Container(
-                      padding: const EdgeInsets.symmetric(
-                          horizontal: 16, vertical: 10),
-                      decoration: BoxDecoration(
-                        gradient: LinearGradient(
-                          begin: Alignment.topCenter,
-                          end: Alignment.bottomCenter,
-                          colors: [
-                            Colors.black.withValues(alpha: 0.85),
-                            Colors.transparent
-                          ],
-                        ),
-                      ),
-                      child: Row(
-                        children: [
-                          ChannelLogo(
-                            logoUrl: _homePlayingChannel!.logo,
-                            name: _homePlayingChannel!.name,
-                            accentColor: _homePlayingChannel!.parsedColor,
-                            size: 36,
-                          ),
-                          const SizedBox(width: 12),
-                          Expanded(
-                            child: Text(
-                              _homePlayingChannel!.displayName(isBn),
-                              style: const TextStyle(
-                                  color: Colors.white,
-                                  fontSize: 17,
-                                  fontWeight: FontWeight.w800),
+                                        IconButton(
+                                          icon: const Icon(Icons.fullscreen_exit_rounded,
+                                              color: Colors.white, size: 28),
+                                          tooltip: 'Exit Full Screen',
+                                          onPressed: _toggleHomeFullscreen,
+                                        ),
+                                      ],
+                                    ),
+                                  ),
+                                ),
+                                Positioned(
+                                  bottom: 0,
+                                  left: 0,
+                                  right: 0,
+                                  child: Container(
+                                    padding: const EdgeInsets.symmetric(
+                                        horizontal: 16, vertical: 12),
+                                    decoration: BoxDecoration(
+                                      gradient: LinearGradient(
+                                        begin: Alignment.bottomCenter,
+                                        end: Alignment.topCenter,
+                                        colors: [
+                                          Colors.black.withValues(alpha: 0.85),
+                                          Colors.transparent
+                                        ],
+                                      ),
+                                    ),
+                                    child: Row(
+                                      children: [
+                                        IconButton(
+                                          iconSize: 32,
+                                          color: Colors.white,
+                                          onPressed: () {
+                                            _scheduleHideHomeControls();
+                                            _toggleHomePlayPause();
+                                          },
+                                          icon: Icon(
+                                            _homeVideo != null && _homeVideo!.value.isPlaying
+                                                ? Icons.pause_circle_filled_rounded
+                                                : Icons.play_circle_filled_rounded,
+                                            color: AppColors.accent,
+                                          ),
+                                        ),
+                                        const Spacer(),
+                                        IconButton(
+                                          iconSize: 24,
+                                          color: Colors.white,
+                                          onPressed: () {
+                                            _scheduleHideHomeControls();
+                                            _toggleHomeMute();
+                                          },
+                                          icon: Icon(_homeIsMuted
+                                              ? Icons.volume_off_rounded
+                                              : Icons.volume_up_rounded),
+                                        ),
+                                        SizedBox(
+                                          width: 110,
+                                          height: 30,
+                                          child: Slider(
+                                            value: _homeIsMuted ? 0.0 : _homeVolume,
+                                            min: 0.0,
+                                            max: 1.0,
+                                            activeColor: AppColors.accent,
+                                            inactiveColor: Colors.white24,
+                                            onChanged: (val) {
+                                              _scheduleHideHomeControls();
+                                              setState(() {
+                                                _homeVolume = val;
+                                                _homeIsMuted = val == 0.0;
+                                              });
+                                              _homeVideo?.setVolume(val);
+                                            },
+                                          ),
+                                        ),
+                                        const SizedBox(width: 8),
+                                        IconButton(
+                                          icon: const Icon(Icons.fullscreen_exit_rounded,
+                                              color: Colors.white, size: 28),
+                                          tooltip: 'Exit Full Screen',
+                                          onPressed: _toggleHomeFullscreen,
+                                        ),
+                                      ],
+                                    ),
+                                  ),
+                                ),
+                              ],
                             ),
                           ),
-                        ],
-                      ),
+                        ),
+                      ],
                     ),
                   ),
-                  Positioned(
-                    bottom: 0,
-                    left: 0,
-                    right: 0,
-                    child: Container(
-                      padding: const EdgeInsets.symmetric(
-                          horizontal: 16, vertical: 12),
-                      decoration: BoxDecoration(
-                        gradient: LinearGradient(
-                          begin: Alignment.bottomCenter,
-                          end: Alignment.topCenter,
-                          colors: [
-                            Colors.black.withValues(alpha: 0.85),
-                            Colors.transparent
-                          ],
-                        ),
-                      ),
-                      child: Row(
-                        children: [
-                          IconButton(
-                            iconSize: 32,
-                            color: Colors.white,
-                            onPressed: _toggleHomePlayPause,
-                            icon: Icon(
-                              _homeVideo != null && _homeVideo!.value.isPlaying
-                                  ? Icons.pause_circle_filled_rounded
-                                  : Icons.play_circle_filled_rounded,
-                              color: AppColors.accent,
-                            ),
-                          ),
-                          const Spacer(),
-                          IconButton(
-                            iconSize: 24,
-                            color: Colors.white,
-                            onPressed: _toggleHomeMute,
-                            icon: Icon(_homeIsMuted
-                                ? Icons.volume_off_rounded
-                                : Icons.volume_up_rounded),
-                          ),
-                          SizedBox(
-                            width: 110,
-                            height: 30,
-                            child: Slider(
-                              value: _homeIsMuted ? 0.0 : _homeVolume,
-                              min: 0.0,
-                              max: 1.0,
-                              activeColor: AppColors.accent,
-                              inactiveColor: Colors.white24,
-                              onChanged: (val) {
-                                setState(() {
-                                  _homeVolume = val;
-                                  _homeIsMuted = val == 0.0;
-                                });
-                                _homeVideo?.setVolume(val);
-                              },
-                            ),
-                          ),
-                          const SizedBox(width: 8),
-                          IconButton(
-                            icon: const Icon(Icons.fullscreen_exit_rounded,
-                                color: Colors.white, size: 28),
-                            tooltip: 'Exit Full Screen',
-                            onPressed: _toggleHomeFullscreen,
-                          ),
-                        ],
-                      ),
-                    ),
-                  ),
-                ],
-              ),
+                ),
             ),
-          ),
-        );
-      }
+          );
+        }
 
         final items = _filteredChannels();
         final screenSize = MediaQuery.of(context).size;

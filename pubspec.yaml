@@ -1,5 +1,5 @@
 name: watchtv_live
-description: Live TV streaming Android app for WatchTV (livetvwatch/watchtv).
+description: Live TV streaming Android app for WatchTV.
 publish_to: 'none'
 version: 1.0.0+1
 

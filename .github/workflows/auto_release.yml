@@ -1,3 +1,4 @@
+
 name: WatchTV Auto Release & Deploy
 
 on:
@@ -21,54 +22,82 @@ jobs:
     runs-on: ubuntu-latest
 
     steps:
+      # 1. Checkout repository
       - name: Checkout repository
         uses: actions/checkout@v4
+        with:
+          fetch-depth: 0
 
+      # 2. Setup Java
       - name: Set up Java
         uses: actions/setup-java@v4
         with:
           distribution: 'zulu'
           java-version: '21'
 
-      - name: Set up build SDK
+      # 3. Setup Flutter
+      - name: Set up Flutter SDK
         uses: subosito/flutter-action@v2
         with:
           flutter-version: '3.x'
           channel: 'stable'
           cache: true
 
+      # 4. Install dependencies
       - name: Install dependencies
         run: flutter pub get
 
+      # 5. Determine Release Version
+      - name: Determine Release Version
+        id: version
+        shell: bash
+        run: |
+          if [[ "$GITHUB_REF" == refs/tags/v* ]]; then
+            RELEASE_TAG="$GITHUB_REF_NAME"
+            BUILD_NUMBER="${GITHUB_RUN_NUMBER}"
+          else
+            RELEASE_TAG="build-${GITHUB_RUN_NUMBER}"
+            BUILD_NUMBER="${GITHUB_RUN_NUMBER}"
+          fi
+
+          echo "release_tag=$RELEASE_TAG" >> "$GITHUB_OUTPUT"
+          echo "build_number=$BUILD_NUMBER" >> "$GITHUB_OUTPUT"
+
+          echo "Release Tag: $RELEASE_TAG"
+          echo "Build Number: $BUILD_NUMBER"
+
+      # 6. Build Android APK
       - name: Build Android APK (Release)
         env:
           LINT_PRINT_STACKTRACE: "true"
           GRADLE_OPTS: "-Dorg.gradle.daemon=false"
-        run: flutter build apk --release
+        run: |
+          flutter build apk --release \
+            --build-number=${{ steps.version.outputs.build_number }}
 
+      # 7. Rename APK
       - name: Rename Android APK
-        run: mv build/app/outputs/flutter-apk/app-release.apk build/app/outputs/flutter-apk/watchtv_official.apk
+        run: |
+          mv build/app/outputs/flutter-apk/app-release.apk \
+             build/app/outputs/flutter-apk/watchtv_official.apk
 
+      # 8. Build Flutter Web
       - name: Build Web (Release)
         run: flutter build web --release
 
+      # 9. Package Web Release
       - name: Package Web Release
-        run: (cd build/web && zip -r ../web-release.zip .)
-
-      - name: Update latest tag for main push
-        if: "!startsWith(github.ref, 'refs/tags/')"
         run: |
-          git config user.name "github-actions[bot]"
-          git config user.email "41898282+github-actions[bot]@users.noreply.github.com"
-          git tag -f latest
-          git push origin latest --force
+          cd build/web
+          zip -r ../web-release.zip .
 
+      # 10. Create GitHub Release
       - name: Create GitHub Release & Upload Assets
         uses: softprops/action-gh-release@v2
         with:
-          tag_name: "${{ startsWith(github.ref, 'refs/tags/') && github.ref_name || 'latest' }}"
-          name: "${{ startsWith(github.ref, 'refs/tags/') && github.ref_name || format('WatchTV Live (Latest · Build {0})', github.run_number) }}"
-          make_latest: "true"
+          tag_name: ${{ steps.version.outputs.release_tag }}
+          name: WatchTV ${{ steps.version.outputs.release_tag }}
+          make_latest: true
           files: |
             build/app/outputs/flutter-apk/watchtv_official.apk
             build/web-release.zip
@@ -78,6 +107,7 @@ jobs:
         env:
           GITHUB_TOKEN: ${{ secrets.GITHUB_TOKEN }}
 
+      # 11. Check Cloudflare Credentials
       - name: Check Cloudflare credentials
         id: cf_check
         env:
@@ -88,9 +118,10 @@ jobs:
             echo "enabled=true" >> "$GITHUB_OUTPUT"
           else
             echo "enabled=false" >> "$GITHUB_OUTPUT"
-            echo "::warning::Add CLOUDFLARE_API_TOKEN and CLOUDFLARE_ACCOUNT_ID repository secrets to enable Cloudflare deployment."
+            echo "::warning::Cloudflare credentials missing. Deployment skipped."
           fi
 
+      # 12. Deploy to Cloudflare Workers
       - name: Deploy Web to Cloudflare Workers
         if: steps.cf_check.outputs.enabled == 'true'
         env:

@@ -30,7 +30,8 @@ class PlayerScreen extends StatefulWidget {
   State<PlayerScreen> createState() => _PlayerScreenState();
 }
 
-class _PlayerScreenState extends State<PlayerScreen> {
+class _PlayerScreenState extends State<PlayerScreen>
+    with WidgetsBindingObserver {
   VideoPlayerController? _video;
   WebViewController? _ytController;
   StreamSource? _activeYouTubeSource;
@@ -66,14 +67,16 @@ class _PlayerScreenState extends State<PlayerScreen> {
   @override
   void initState() {
     super.initState();
+    WidgetsBinding.instance.addObserver(this);
     _aspectMode = widget.controller.defaultAspect;
-    WakelockPlus.enable();
+    _enableWakelock();
     if (kIsWeb) {
       _fullscreenSub = AppFullscreen.listenFullscreenChange((isFull) {
         if (mounted && _isLandscape != isFull) {
           setState(() {
             _isLandscape = isFull;
           });
+          _enableWakelock();
         }
       });
     }
@@ -81,14 +84,22 @@ class _PlayerScreenState extends State<PlayerScreen> {
   }
 
   @override
+  void didChangeAppLifecycleState(AppLifecycleState state) {
+    if (state == AppLifecycleState.resumed) {
+      _enableWakelock();
+    }
+  }
+
+  @override
   void dispose() {
+    WidgetsBinding.instance.removeObserver(this);
     _fullscreenSub?.cancel();
     _hideTimer?.cancel();
     _hudTimer?.cancel();
     _sleepTimer?.cancel();
     _ytTimeoutTimer?.cancel();
     _disposeVideo();
-    WakelockPlus.disable();
+    _disableWakelock();
     if (kIsWeb) {
       AppFullscreen.toggle(false);
     } else {
@@ -99,6 +110,22 @@ class _PlayerScreenState extends State<PlayerScreen> {
       ]);
     }
     super.dispose();
+  }
+
+  Future<void> _enableWakelock() async {
+    try {
+      await WakelockPlus.enable();
+    } catch (e) {
+      debugPrint('Wakelock enable failed: $e');
+    }
+  }
+
+  Future<void> _disableWakelock() async {
+    try {
+      await WakelockPlus.disable();
+    } catch (e) {
+      debugPrint('Wakelock disable failed: $e');
+    }
   }
 
   bool get _isBangla => widget.controller.isBangla;
@@ -404,11 +431,20 @@ class _PlayerScreenState extends State<PlayerScreen> {
 
   void _scheduleHideControls() {
     _hideTimer?.cancel();
+    if (_isLocked) return;
     _hideTimer = Timer(const Duration(seconds: 4), () {
       if (mounted && !_hasError && !_isLoading) {
         setState(() => _showControls = false);
       }
     });
+  }
+
+  void _onUserPointerInteraction() {
+    if (_isLocked) return;
+    if (!_showControls) {
+      setState(() => _showControls = true);
+    }
+    _scheduleHideControls();
   }
 
   void _showHud(IconData icon, String text) {
@@ -463,23 +499,25 @@ class _PlayerScreenState extends State<PlayerScreen> {
   Future<void> _toggleFullscreen() async {
     final next = !_isLandscape;
     setState(() => _isLandscape = next);
+    _enableWakelock();
+
     if (kIsWeb) {
       await AppFullscreen.toggle(next);
-    } else {
-      if (next) {
-        await SystemChrome.setEnabledSystemUIMode(SystemUiMode.immersiveSticky);
-        await SystemChrome.setPreferredOrientations([
-          DeviceOrientation.landscapeLeft,
-          DeviceOrientation.landscapeRight,
-        ]);
-      } else {
-        await SystemChrome.setEnabledSystemUIMode(SystemUiMode.edgeToEdge);
-        await SystemChrome.setPreferredOrientations([
-          DeviceOrientation.portraitUp,
-          DeviceOrientation.portraitDown,
-        ]);
-      }
     }
+    if (next) {
+      await SystemChrome.setEnabledSystemUIMode(SystemUiMode.immersiveSticky);
+      await SystemChrome.setPreferredOrientations([
+        DeviceOrientation.landscapeLeft,
+        DeviceOrientation.landscapeRight,
+      ]);
+    } else {
+      await SystemChrome.setEnabledSystemUIMode(SystemUiMode.edgeToEdge);
+      await SystemChrome.setPreferredOrientations([
+        DeviceOrientation.portraitUp,
+        DeviceOrientation.portraitDown,
+      ]);
+    }
+    _scheduleHideControls();
   }
 
   void _toggleMute() {
@@ -504,6 +542,7 @@ class _PlayerScreenState extends State<PlayerScreen> {
     _sleepTimer = Timer(Duration(minutes: minutes), () {
       if (!mounted) return;
       _video?.pause();
+      _disableWakelock();
       setState(() => _sleepMinutesLeft = null);
       ScaffoldMessenger.of(context).showSnackBar(
         SnackBar(
@@ -1166,24 +1205,32 @@ class _PlayerScreenState extends State<PlayerScreen> {
   }
 
   Widget _buildStageSurface(double stageWidth, double stageHeight) {
-    return GestureDetector(
-      onTap: () {
-        if (_isLocked) {
-          setState(() => _showControls = true);
-          _scheduleHideControls();
-          return;
-        }
-        setState(() => _showControls = !_showControls);
-        if (_showControls) _scheduleHideControls();
-      },
-      onDoubleTap: _isLocked ? null : _cycleAspect,
-      onVerticalDragUpdate: (details) =>
-          _onVerticalDrag(details, stageWidth, stageHeight),
-      child: SizedBox(
-        width: double.infinity,
-        height: stageHeight,
-        child: Stack(
-          fit: StackFit.expand,
+    return Listener(
+      onPointerHover: (_) => _onUserPointerInteraction(),
+      onPointerMove: (_) => _onUserPointerInteraction(),
+      onPointerDown: (_) => _onUserPointerInteraction(),
+      child: GestureDetector(
+        onTap: () {
+          if (_isLocked) {
+            setState(() => _showControls = true);
+            _scheduleHideControls();
+            return;
+          }
+          setState(() => _showControls = !_showControls);
+          if (_showControls) {
+            _scheduleHideControls();
+          } else {
+            _hideTimer?.cancel();
+          }
+        },
+        onDoubleTap: _isLocked ? null : _cycleAspect,
+        onVerticalDragUpdate: (details) =>
+            _onVerticalDrag(details, stageWidth, stageHeight),
+        child: SizedBox(
+          width: double.infinity,
+          height: stageHeight,
+          child: Stack(
+            fit: StackFit.expand,
           children: [
             _buildVideoContent(),
             if (_brightnessDim > 0)
@@ -1431,8 +1478,9 @@ class _PlayerScreenState extends State<PlayerScreen> {
           ],
         ),
       ),
-    );
-  }
+    ),
+  );
+}
 }
 
 class _ActionChipButton extends StatelessWidget {
