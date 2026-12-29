@@ -89,9 +89,9 @@
    ```bash
    flutter build web --release
    ```
-6. **Cloudflare Pages**:
+6. **Cloudflare Pages** (auto-deployed on push to `main` via GitHub Actions):
   ```bash
-  npx wrangler pages deploy build/web --project-name=watchtv
+  npx wrangler pages deploy build/web --project-name=watchtv-live
   ```
 
 ---

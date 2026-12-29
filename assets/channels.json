@@ -3076,7 +3076,7 @@
     "descriptionBn": "ডব্লিউডব্লিউই (WWE Raw/Smackdown), উয়েফা চ্যাম্পিয়নস লিগ ও টেনিস সরাসরি।",
     "badge": "WWE & UEFA",
     "themeColor": "#DC2626",
-    "defaultSourceId": "ten1-stream",
+    "defaultSourceId": "ten1-bdix",
     "tags": [
       "sony",
       "sports",
@@ -3088,6 +3088,16 @@
     ],
     "sources": [
       {
+        "id": "ten1-bdix",
+        "name": "Sony Sports Ten 1 (BDIX Live)",
+        "type": "hls",
+        "url": "https://drk6xq0vhn.gpcdn.net/hls/sony_ten_1_j5wk9mr2xp7tq3v.m3u8",
+        "youtubeId": null,
+        "channelId": null,
+        "quality": null,
+        "isPrimary": true
+      },
+      {
         "id": "ten1-stream",
         "name": "Sony Sports Ten 1 HD (Server 1)",
         "type": "proxy",
@@ -3095,7 +3105,7 @@
         "youtubeId": null,
         "channelId": null,
         "quality": null,
-        "isPrimary": true
+        "isPrimary": false
       },
       {
         "id": "ten1-yt",
@@ -3138,7 +3148,7 @@
     "descriptionBn": "ইউরোপীয় ফুটবল লিগ, বুন্দেসলিগা ও আন্তর্জাতিক ক্রীড়া সম্প্রচার।",
     "badge": "FOOTBALL",
     "themeColor": "#2563EB",
-    "defaultSourceId": "ten2-stream",
+    "defaultSourceId": "ten2-bdix",
     "tags": [
       "sony",
       "sports",
@@ -3148,6 +3158,16 @@
     ],
     "sources": [
       {
+        "id": "ten2-bdix",
+        "name": "Sony Sports Ten 2 (BDIX Live)",
+        "type": "hls",
+        "url": "https://drk6xq0vhn.gpcdn.net/hls/sony_ten_2_r6bv1yn8pk4wm9q.m3u8",
+        "youtubeId": null,
+        "channelId": null,
+        "quality": null,
+        "isPrimary": true
+      },
+      {
         "id": "ten2-stream",
         "name": "Sony Sports Ten 2 HD (Server 1)",
         "type": "proxy",
@@ -3155,7 +3175,7 @@
         "youtubeId": null,
         "channelId": null,
         "quality": null,
-        "isPrimary": true
+        "isPrimary": false
       },
       {
         "id": "ten2-backup",
@@ -3200,7 +3220,7 @@
     "descriptionBn": "হিন্দি ধারাভাষ্যে আন্তর্জাতিক ক্রিকেট সিরিজ, ফুটবল ও রেসলিং।",
     "badge": "HINDI SPORTS",
     "themeColor": "#EA580C",
-    "defaultSourceId": "ten3-stream",
+    "defaultSourceId": "ten3-bdix",
     "tags": [
       "sony",
       "sports",
@@ -3211,6 +3231,16 @@
     ],
     "sources": [
       {
+        "id": "ten3-bdix",
+        "name": "Sony Sports Ten 3 (BDIX Live)",
+        "type": "proxy",
+        "url": "http://rgkkw.live:8080/live/4dfoydR2gZ/clever3still/98863.ts",
+        "youtubeId": null,
+        "channelId": null,
+        "quality": null,
+        "isPrimary": true
+      },
+      {
         "id": "ten3-stream",
         "name": "Sony Sports Ten 3 HD (Server 1)",
         "type": "proxy",
@@ -3218,7 +3248,7 @@
         "youtubeId": null,
         "channelId": null,
         "quality": null,
-        "isPrimary": true
+        "isPrimary": false
       },
       {
         "id": "ten3-cdn",
@@ -3273,7 +3303,7 @@
     "descriptionBn": "প্রিমিয়ার ক্রিকেট, টেনিস ও আন্তর্জাতিক লড়াই সরাসরি।",
     "badge": "CRICKET & TENNIS",
     "themeColor": "#0284C7",
-    "defaultSourceId": "ten5-stream",
+    "defaultSourceId": "ten5-bdix",
     "tags": [
       "sony",
       "sports",
@@ -3283,6 +3313,16 @@
     ],
     "sources": [
       {
+        "id": "ten5-bdix",
+        "name": "Sony Sports Ten 5 (BDIX Live)",
+        "type": "hls",
+        "url": "https://drk6xq0vhn.gpcdn.net/hls/sony_ten_5_n3tm7xp2lv9fd8z.m3u8",
+        "youtubeId": null,
+        "channelId": null,
+        "quality": null,
+        "isPrimary": true
+      },
+      {
         "id": "ten5-stream",
         "name": "Sony Sports Ten 5 HD (Server 1)",
         "type": "proxy",
@@ -3290,7 +3330,7 @@
         "youtubeId": null,
         "channelId": null,
         "quality": null,
-        "isPrimary": true
+        "isPrimary": false
       },
       {
         "id": "ten5-yt",
@@ -3325,7 +3365,7 @@
     "descriptionBn": "আইসিসি বিশ্বকাপ, আইপিএল, এশিয়া কাপ ও ভারতের আন্তর্জাতিক ক্রিকেট ম্যাচ সরাসরি।",
     "badge": "CRICKET HD",
     "themeColor": "#2563EB",
-    "defaultSourceId": "star1-stream",
+    "defaultSourceId": "star1-bdix",
     "tags": [
       "star",
       "sports",
@@ -3336,6 +3376,16 @@
     ],
     "sources": [
       {
+        "id": "star1-bdix",
+        "name": "Star Sports 1 Hindi (BDIX Live)",
+        "type": "hls",
+        "url": "https://starsportshindiii.pages.dev/index.m3u8",
+        "youtubeId": null,
+        "channelId": null,
+        "quality": null,
+        "isPrimary": true
+      },
+      {
         "id": "star1-stream",
         "name": "Star Sports 1 HD (1080p)",
         "type": "proxy",
@@ -3343,7 +3393,7 @@
         "youtubeId": null,
         "channelId": null,
         "quality": null,
-        "isPrimary": true
+        "isPrimary": false
       },
       {
         "id": "star1-yt",
@@ -3378,7 +3428,7 @@
     "descriptionBn": "আইসিসি টুর্নামেন্ট, আইপিএল ও প্রিমিয়ার ক্রিকেট লাইভ।",
     "badge": "IPL & ICC",
     "themeColor": "#2563EB",
-    "defaultSourceId": "star2-stream",
+    "defaultSourceId": "star2-bdix",
     "tags": [
       "star",
       "sports",
@@ -3388,6 +3438,16 @@
     ],
     "sources": [
       {
+        "id": "star2-bdix",
+        "name": "Star Sports 2 (BDIX Live)",
+        "type": "hls",
+        "url": "https://tvsen7.aynaott.com/ssport2hd/index.m3u8",
+        "youtubeId": null,
+        "channelId": null,
+        "quality": null,
+        "isPrimary": true
+      },
+      {
         "id": "star2-stream",
         "name": "Star Sports 2 HD (Server 1)",
         "type": "proxy",
@@ -3395,7 +3455,7 @@
         "youtubeId": null,
         "channelId": null,
         "quality": null,
-        "isPrimary": true
+        "isPrimary": false
       },
       {
         "id": "star2-backup",
@@ -3502,7 +3562,7 @@
     "descriptionBn": "প্রিমিয়ার লিগ ফুটবল, বুন্দেসলিগা, টেনিস ও আন্তর্জাতিক ক্রীড়া সরাসরি।",
     "badge": "EPL & TENNIS",
     "themeColor": "#6D28D9",
-    "defaultSourceId": "starselect2-stream",
+    "defaultSourceId": "starselect2-bdix",
     "tags": [
       "star",
       "sports",
@@ -3513,6 +3573,16 @@
     ],
     "sources": [
       {
+        "id": "starselect2-bdix",
+        "name": "Star Sports Select 2 (BDIX Live)",
+        "type": "proxy",
+        "url": "https://rgkkw.live/live/1Aoen7elp5/IgMJ60tmAa/148801.ts",
+        "youtubeId": null,
+        "channelId": null,
+        "quality": null,
+        "isPrimary": true
+      },
+      {
         "id": "starselect2-stream",
         "name": "Star Sports Select 2 HD (Server 1)",
         "type": "proxy",
@@ -3520,7 +3590,7 @@
         "youtubeId": null,
         "channelId": null,
         "quality": null,
-        "isPrimary": true
+        "isPrimary": false
       },
       {
         "id": "starselect2-backup",
@@ -5466,14 +5536,65 @@
     ]
   },
   {
+    "id": "fifaplus",
+    "name": "FIFA+",
+    "nameBn": "ফিফা প্লাস (FIFA+)",
+    "category": "sports",
+    "country": "CH",
+    "logo": "https://raw.githubusercontent.com/saeidrahmanbd/BDIX-IPTV/main/logos/fifa.png",
+    "description": "Official FIFA+ streaming channel with football matches, highlights and documentaries.",
+    "descriptionBn": "ফিফা প্লাস: ফুটবল ম্যাচ, হাইলাইটস ও ডকুমেন্টারি।",
+    "badge": "FOOTBALL",
+    "themeColor": "#16A34A",
+    "defaultSourceId": "fifaplus-bdix",
+    "tags": [
+      "fifa",
+      "football",
+      "sports",
+      "soccer"
+    ],
+    "sources": [
+      {
+        "id": "fifaplus-bdix",
+        "name": "FIFA+ (BDIX Live)",
+        "type": "hls",
+        "url": "https://d2w9q46ikgrcwx.cloudfront.net/v1/master/3722c60a815c199d9c0ef36c5b73da68a62b09d1/cc-of5cbk3sav3w5/v1/sysdata_s_p_a_fifa_7/samsungheadend_us/latest/main/hls/playlist.m3u8",
+        "youtubeId": null,
+        "channelId": null,
+        "quality": null,
+        "isPrimary": true
+      },
+      {
+        "id": "fifaplus-backup",
+        "name": "FIFA+ (Backup)",
+        "type": "hls",
+        "url": "https://4397879b.wurl.com/master/f36d25e7e52f1ba8d7e56eb859c636563214f541/UmFrdXRlblRWLWRlX0ZJRkFQbHVzR2VybWFuX0hMUw/playlist.m3u8",
+        "youtubeId": null,
+        "channelId": null,
+        "quality": null,
+        "isPrimary": false
+      }
+    ],
+    "epg": [
+      {
+        "title": "লাইভ সম্প্রচার",
+        "titleEn": "Live Broadcast",
+        "startTime": "00:00",
+        "endTime": "23:59",
+        "description": "ফিফা প্লাস: ফুটবল ম্যাচ, হাইলাইটস ও ডকুমেন্টারি।",
+        "descriptionEn": "Official FIFA+ streaming channel with football matches, highlights and documentaries."
+      }
+    ]
+  },
+  {
     "id": "discovery",
-    "name": "Discovery Channel",
-    "nameBn": "ডিসকভারি চ্যানেল",
+    "name": "Discovery International",
+    "nameBn": "ডিসকভারি ইন্টারন্যাশনাল",
     "category": "culture",
     "country": "BD",
     "logo": "https://raw.githubusercontent.com/livetvwatch/watchtv/main/public/logos/discovery.svg",
-    "description": "Science, survival, engineering and wildlife documentaries.",
-    "descriptionBn": "বিজ্ঞান, প্রকৃতি, অ্যাডভেঞ্চার ও প্রামাণ্যচিত্র।",
+    "description": "Discovery International: science, survival, engineering and wildlife documentaries.",
+    "descriptionBn": "ডিসকভারি ইন্টারন্যাশনাল: বিজ্ঞান, প্রকৃতি, অ্যাডভেঞ্চার ও প্রামাণ্যচিত্র।",
     "badge": "DOCUMENTARY",
     "themeColor": "#0284C7",
     "defaultSourceId": "discovery-live1",
@@ -5481,7 +5602,8 @@
       "discovery",
       "documentary",
       "science",
-      "nature"
+      "nature",
+      "international"
     ],
     "sources": [
       {
@@ -5513,6 +5635,88 @@
         "endTime": "23:59",
         "description": "বিজ্ঞান, প্রকৃতি, অ্যাডভেঞ্চার ও প্রামাণ্যচিত্র।",
         "descriptionEn": "Science, survival, engineering and wildlife documentaries."
+      }
+    ]
+  },
+  {
+    "id": "discoveringchina",
+    "name": "Discovering China",
+    "nameBn": "ডিসকভারিং চায়না",
+    "category": "culture",
+    "country": "CN",
+    "logo": "https://raw.githubusercontent.com/saeidrahmanbd/BDIX-IPTV/main/logos/discovering-china-7465b835f4.png",
+    "description": "Documentaries exploring Chinese culture, history, nature and modern life.",
+    "descriptionBn": "চীনের সংস্কৃতি, ইতিহাস, প্রকৃতি ও আধুনিক জীবন নিয়ে তথ্যচিত্র।",
+    "badge": "DOCUMENTARY",
+    "themeColor": "#DC2626",
+    "defaultSourceId": "discoveringchina-bdix",
+    "tags": [
+      "discovery",
+      "china",
+      "documentary",
+      "culture"
+    ],
+    "sources": [
+      {
+        "id": "discoveringchina-bdix",
+        "name": "Discovering China (BDIX Live)",
+        "type": "hls",
+        "url": "https://fastlive.cctvplus.com/out/v1/8442c3bfd4c64a3984389328f6087879/index.m3u8",
+        "youtubeId": null,
+        "channelId": null,
+        "quality": null,
+        "isPrimary": true
+      }
+    ],
+    "epg": [
+      {
+        "title": "লাইভ সম্প্রচার",
+        "titleEn": "Live Broadcast",
+        "startTime": "00:00",
+        "endTime": "23:59",
+        "description": "চীনের সংস্কৃতি, ইতিহাস, প্রকৃতি ও আধুনিক জীবন নিয়ে তথ্যচিত্র।",
+        "descriptionEn": "Documentaries exploring Chinese culture, history, nature and modern life."
+      }
+    ]
+  },
+  {
+    "id": "discoveryhungary",
+    "name": "Discovery Hungary",
+    "nameBn": "ডিসকভারি হাঙ্গেরি",
+    "category": "culture",
+    "country": "HU",
+    "logo": "https://raw.githubusercontent.com/saeidrahmanbd/BDIX-IPTV/main/logos/discovery-channel-82927394a8.png",
+    "description": "Hungarian Discovery feed with science, survival, engineering and wildlife documentaries.",
+    "descriptionBn": "হাঙ্গেরিয়ান ডিসকভারি: বিজ্ঞান, প্রকৃতি, অ্যাডভেঞ্চার ও প্রামাণ্যচিত্র।",
+    "badge": "DOCUMENTARY",
+    "themeColor": "#0284C7",
+    "defaultSourceId": "discoveryhungary-bdix",
+    "tags": [
+      "discovery",
+      "hungary",
+      "documentary",
+      "culture"
+    ],
+    "sources": [
+      {
+        "id": "discoveryhungary-bdix",
+        "name": "Discovery Hungary (BDIX Live)",
+        "type": "hls",
+        "url": "http://88.212.7.14/live/discovery_hungary/index.m3u8",
+        "youtubeId": null,
+        "channelId": null,
+        "quality": null,
+        "isPrimary": true
+      }
+    ],
+    "epg": [
+      {
+        "title": "লাইভ সম্প্রচার",
+        "titleEn": "Live Broadcast",
+        "startTime": "00:00",
+        "endTime": "23:59",
+        "description": "হাঙ্গেরিয়ান ডিসকভারি: বিজ্ঞান, প্রকৃতি, অ্যাডভেঞ্চার ও প্রামাণ্যচিত্র।",
+        "descriptionEn": "Hungarian Discovery feed with science, survival, engineering and wildlife documentaries."
       }
     ]
   },

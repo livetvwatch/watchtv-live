@@ -83,11 +83,11 @@ class ChannelRepository {
     List<Channel> m3uChannels,
   ) {
     final existingIds = curated.map((c) => c.id).toSet();
-    final existingNames = curated.map((c) => _norm(c.name)).toSet();
+    final existingNames = curated.map((c) => _identity(c.name)).toSet();
     final merged = List<Channel>.from(curated);
 
     for (final ch in m3uChannels) {
-      final identity = _norm(ch.name);
+      final identity = _identity(ch.name);
       if (_excludedKeywords.any(identity.contains)) continue;
       if (existingNames.contains(identity)) continue;
 
@@ -104,10 +104,11 @@ class ChannelRepository {
 
       existingNames.add(identity);
 
-      var id = 'bdix-${identity.isEmpty ? 'ch' : identity}';
+      final rawIdentity = _norm(ch.name);
+      var id = 'bdix-${rawIdentity.isEmpty ? 'ch' : rawIdentity}';
       var suffix = 2;
       while (existingIds.contains(id)) {
-        id = 'bdix-$identity-$suffix';
+        id = 'bdix-$rawIdentity-$suffix';
         suffix++;
       }
       existingIds.add(id);
@@ -135,4 +136,12 @@ class ChannelRepository {
 
   static String _norm(String value) =>
       value.toLowerCase().replaceAll(RegExp(r'[^a-z0-9]'), '');
+
+  /// Normalized identity that ignores quality suffixes so entries like
+  /// "Sony Sports Ten 1 HD" and "Sony Sports Ten 1" are treated as the same
+  /// channel when merging remote playlist entries.
+  static String _identity(String value) => _norm(value).replaceAll(
+        RegExp(r'(?:4k|8k|uhd|fhd|hd|sd|hq|hevc|h265)+$'),
+        '',
+      );
 }

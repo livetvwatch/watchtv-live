@@ -6,6 +6,7 @@ import 'package:video_player/video_player.dart';
 import 'package:webview_flutter/webview_flutter.dart';
 import '../controllers/app_controller.dart';
 import '../models/channel.dart';
+import '../services/update_service.dart';
 import '../utils/app_helpers.dart';
 import '../utils/fullscreen_helper.dart';
 import '../utils/screen_wake_lock.dart';
@@ -85,6 +86,12 @@ class _HomeScreenState extends State<HomeScreen> with WidgetsBindingObserver {
       if (startup != null && _homePlayingChannel == null) {
         _playOnHomeScreen(startup, _ctrl.allChannels);
       }
+      unawaited(
+        UpdateService.checkAndPromptOnStartup(
+          context,
+          isBangla: _ctrl.isBangla,
+        ),
+      );
     });
   }
 
@@ -642,8 +649,21 @@ class _HomeScreenState extends State<HomeScreen> with WidgetsBindingObserver {
     }).toList();
   }
 
-  List<Channel> _categoryRail(CategoryId cat) =>
-      _ctrl.allChannels.where((ch) => ch.category == cat).take(10).toList();
+  bool _isSonyTenChannel(Channel ch) {
+    final text = '${ch.id} ${ch.name}'.toLowerCase();
+    return text.contains('sony') && text.contains('ten');
+  }
+
+  List<Channel> _categoryRail(CategoryId cat) {
+    final channels = _ctrl.allChannels.where((ch) => ch.category == cat);
+    if (cat == CategoryId.sports) {
+      return channels
+          .where((ch) => !_isSonyTenChannel(ch))
+          .take(10)
+          .toList();
+    }
+    return channels.take(10).toList();
+  }
 
   Widget _buildCategoryChip(CategoryId cat, bool isBn) {
     final selected = _category == cat;
@@ -1135,6 +1155,7 @@ class _HomeScreenState extends State<HomeScreen> with WidgetsBindingObserver {
                         channel: ch,
                         isBangla: _isBn,
                         isFavorite: _ctrl.isFavorite(ch.id),
+                        isSelected: ch.id == _homePlayingChannel?.id,
                         onTap: () => _playOnHomeScreen(ch, channels),
                       );
                     },
@@ -1157,9 +1178,6 @@ class _HomeScreenState extends State<HomeScreen> with WidgetsBindingObserver {
         final rightFlex = isDesktop ? 3 : 7;
         final leftWidth = (width - gap) * leftFlex / (leftFlex + rightFlex);
         final playerHeight = leftWidth * 9 / 16;
-        final recommended = items
-            .where((c) => c.id != _homePlayingChannel?.id)
-            .toList(growable: false);
         return SizedBox(
           height: playerHeight,
           child: Row(
@@ -1176,7 +1194,7 @@ class _HomeScreenState extends State<HomeScreen> with WidgetsBindingObserver {
               Expanded(
                 flex: rightFlex,
                 child: _buildRecommendedPanel(
-                  channels: recommended,
+                  channels: items,
                   isDesktop: isDesktop,
                 ),
               ),
@@ -2280,19 +2298,31 @@ class _RecommendedChannelTile extends StatelessWidget {
   final Channel channel;
   final bool isBangla;
   final bool isFavorite;
+  final bool isSelected;
   final VoidCallback onTap;
 
   const _RecommendedChannelTile({
     required this.channel,
     required this.isBangla,
     required this.isFavorite,
+    required this.isSelected,
     required this.onTap,
   });
 
   @override
   Widget build(BuildContext context) {
     return Material(
-      color: Colors.transparent,
+      color: isSelected
+          ? AppColors.accent.withValues(alpha: 0.16)
+          : Colors.transparent,
+      shape: RoundedRectangleBorder(
+        borderRadius: BorderRadius.circular(12),
+        side: BorderSide(
+          color: isSelected
+              ? AppColors.accent.withValues(alpha: 0.65)
+              : Colors.transparent,
+        ),
+      ),
       child: InkWell(
         borderRadius: BorderRadius.circular(12),
         onTap: onTap,
@@ -2315,8 +2345,8 @@ class _RecommendedChannelTile extends StatelessWidget {
                       channel.displayName(isBangla),
                       maxLines: 1,
                       overflow: TextOverflow.ellipsis,
-                      style: const TextStyle(
-                        color: Colors.white,
+                      style: TextStyle(
+                        color: isSelected ? AppColors.accent : Colors.white,
                         fontSize: 13,
                         fontWeight: FontWeight.w600,
                       ),
@@ -2335,7 +2365,16 @@ class _RecommendedChannelTile extends StatelessWidget {
                   ],
                 ),
               ),
-              if (isFavorite)
+              if (isSelected)
+                const Padding(
+                  padding: EdgeInsets.only(left: 6),
+                  child: Icon(
+                    Icons.graphic_eq_rounded,
+                    size: 16,
+                    color: AppColors.accent,
+                  ),
+                )
+              else if (isFavorite)
                 const Padding(
                   padding: EdgeInsets.only(left: 6),
                   child: Icon(

@@ -1,5 +1,6 @@
 import 'package:material_ui/material_ui.dart';
 import '../controllers/app_controller.dart';
+import '../services/update_service.dart';
 import '../utils/app_helpers.dart';
 import '../widgets/glass.dart';
 import 'm3u_import_sheet.dart';
@@ -145,6 +146,13 @@ class SettingsScreen extends StatelessWidget {
               ],
             ),
             const SizedBox(height: 20),
+            _SectionTitle(isBn ? 'অ্যাপ আপডেট' : 'App Updates'),
+            _SettingsCard(
+              children: [
+                _UpdateCheckTile(controller: controller),
+              ],
+            ),
+            const SizedBox(height: 20),
             _SectionTitle(isBn ? 'ডেটা ম্যানেজমেন্ট' : 'Data'),
             _SettingsCard(
               children: [
@@ -203,6 +211,103 @@ class SettingsScreen extends StatelessWidget {
           ],
         ),
       ),
+    );
+  }
+}
+
+class _UpdateCheckTile extends StatefulWidget {
+  final AppController controller;
+
+  const _UpdateCheckTile({required this.controller});
+
+  @override
+  State<_UpdateCheckTile> createState() => _UpdateCheckTileState();
+}
+
+class _UpdateCheckTileState extends State<_UpdateCheckTile> {
+  bool _checking = false;
+
+  Future<void> _checkForUpdates() async {
+    if (_checking) return;
+    final isBn = widget.controller.isBangla;
+    if (!UpdateService.isSupported) {
+      ScaffoldMessenger.of(context).showSnackBar(
+        SnackBar(
+          content: Text(
+            isBn
+                ? 'আপডেট চেক শুধু Android অ্যাপে পাওয়া যায়।'
+                : 'Update check is available in the Android app.',
+          ),
+        ),
+      );
+      return;
+    }
+
+    setState(() => _checking = true);
+    try {
+      final result = await UpdateService.checkManually();
+      if (!mounted) return;
+      final update = result.update;
+      if (update != null) {
+        await showUpdateDialog(
+          context,
+          update: update,
+          currentBuild: result.currentBuild,
+          isBangla: isBn,
+        );
+      } else {
+        ScaffoldMessenger.of(context).showSnackBar(
+          SnackBar(
+            content: Text(
+              isBn
+                  ? 'আপনি সর্বশেষ ভার্সনে আছেন (build ${result.currentBuild})।'
+                  : 'You are on the latest version (build ${result.currentBuild}).',
+            ),
+          ),
+        );
+      }
+    } catch (_) {
+      if (!mounted) return;
+      ScaffoldMessenger.of(context).showSnackBar(
+        SnackBar(
+          content: Text(
+            isBn
+                ? 'আপডেট চেক করা যায়নি। ইন্টারনেট সংযোগ দেখুন।'
+                : 'Could not check for updates. Check your internet connection.',
+          ),
+        ),
+      );
+    } finally {
+      if (mounted) setState(() => _checking = false);
+    }
+  }
+
+  @override
+  Widget build(BuildContext context) {
+    final isBn = widget.controller.isBangla;
+    return ListTile(
+      leading: const Icon(Icons.system_update_rounded, color: AppColors.accent),
+      title: Text(
+        isBn ? 'আপডেট চেক করুন' : 'Check for Updates',
+        style: const TextStyle(color: Colors.white, fontSize: 14.5),
+      ),
+      subtitle: Text(
+        isBn
+            ? 'GitHub Releases থেকে নতুন APK খুঁজুন'
+            : 'Look for a newer APK on GitHub Releases',
+        style: const TextStyle(color: Colors.white54, fontSize: 12),
+      ),
+      trailing: _checking
+          ? const SizedBox(
+              width: 20,
+              height: 20,
+              child: CircularProgressIndicator(
+                strokeWidth: 2,
+                color: AppColors.accent,
+              ),
+            )
+          : const Icon(Icons.chevron_right_rounded, color: Colors.white38),
+      onTap: _checking ? null : _checkForUpdates,
     );
   }
 }
