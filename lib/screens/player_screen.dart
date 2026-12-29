@@ -4,12 +4,12 @@ import 'package:flutter/foundation.dart';
 import 'package:flutter/services.dart';
 import 'package:url_launcher/url_launcher.dart';
 import 'package:video_player/video_player.dart';
-import 'package:wakelock_plus/wakelock_plus.dart';
 import 'package:webview_flutter/webview_flutter.dart';
 import '../controllers/app_controller.dart';
 import '../models/channel.dart';
 import '../utils/app_helpers.dart';
 import '../utils/fullscreen_helper.dart';
+import '../utils/screen_wake_lock.dart';
 import '../widgets/channel_card.dart';
 import '../widgets/glass.dart';
 import '../widgets/epg_sheet.dart';
@@ -63,20 +63,25 @@ class _PlayerScreenState extends State<PlayerScreen>
   Timer? _ytTimeoutTimer;
   int? _sleepMinutesLeft;
   StreamSubscription<void>? _fullscreenSub;
+  bool _appResumed = true;
+  bool _wakeAllowed = true;
 
   @override
   void initState() {
     super.initState();
     WidgetsBinding.instance.addObserver(this);
+    final lifecycle = WidgetsBinding.instance.lifecycleState;
+    _appResumed =
+        lifecycle == null || lifecycle == AppLifecycleState.resumed;
     _aspectMode = widget.controller.defaultAspect;
-    _enableWakelock();
+    _syncWakelock();
     if (kIsWeb) {
       _fullscreenSub = AppFullscreen.listenFullscreenChange((isFull) {
         if (mounted && _isLandscape != isFull) {
           setState(() {
             _isLandscape = isFull;
           });
-          _enableWakelock();
+          _syncWakelock();
         }
       });
     }
@@ -85,8 +90,14 @@ class _PlayerScreenState extends State<PlayerScreen>
 
   @override
   void didChangeAppLifecycleState(AppLifecycleState state) {
-    if (state == AppLifecycleState.resumed) {
-      _enableWakelock();
+    final resumed = state == AppLifecycleState.resumed;
+    final changed = _appResumed != resumed;
+    _appResumed = resumed;
+    if (resumed) {
+      ScreenWakeLock.reapply();
+    }
+    if (changed) {
+      _syncWakelock();
     }
   }
 
@@ -99,7 +110,7 @@ class _PlayerScreenState extends State<PlayerScreen>
     _sleepTimer?.cancel();
     _ytTimeoutTimer?.cancel();
     _disposeVideo();
-    _disableWakelock();
+    ScreenWakeLock.release(this);
     if (kIsWeb) {
       AppFullscreen.toggle(false);
     } else {
@@ -112,20 +123,11 @@ class _PlayerScreenState extends State<PlayerScreen>
     super.dispose();
   }
 
-  Future<void> _enableWakelock() async {
-    try {
-      await WakelockPlus.enable();
-    } catch (e) {
-      debugPrint('Wakelock enable failed: $e');
-    }
-  }
+  bool get _shouldKeepScreenOn =>
+      _appResumed && _wakeAllowed && !_hasError;
 
-  Future<void> _disableWakelock() async {
-    try {
-      await WakelockPlus.disable();
-    } catch (e) {
-      debugPrint('Wakelock disable failed: $e');
-    }
+  void _syncWakelock() {
+    ScreenWakeLock.update(this, _shouldKeepScreenOn);
   }
 
   bool get _isBangla => widget.controller.isBangla;
@@ -142,6 +144,7 @@ class _PlayerScreenState extends State<PlayerScreen>
   void _loadChannel(Channel channel) {
     _ytTimeoutTimer?.cancel();
     _triedSourceIds.clear();
+    _wakeAllowed = true;
     widget.controller.markWatched(channel.id);
     setState(() {
       _channel = channel;
@@ -167,6 +170,7 @@ class _PlayerScreenState extends State<PlayerScreen>
             ? 'এই চ্যানেলের জন্য কোনো সরাসরি লিঙ্ক পাওয়া যায়নি।'
             : 'No playable stream available for this channel.';
       });
+      _syncWakelock();
     }
   }
 
@@ -183,6 +187,7 @@ class _PlayerScreenState extends State<PlayerScreen>
             ? 'সঠিক YouTube লাইভ লিঙ্ক পাওয়া যায়নি।'
             : 'Invalid YouTube live stream ID.';
       });
+      _syncWakelock();
       return;
     }
 
@@ -272,6 +277,7 @@ class _PlayerScreenState extends State<PlayerScreen>
       _isLoading = true;
       _hasError = false;
     });
+    _syncWakelock();
     _ytTimeoutTimer = Timer(const Duration(seconds: 10), () {
       if (!mounted || !_isYouTubeMode || !_isLoading) return;
       _tryNextAvailableSource(
@@ -323,6 +329,7 @@ class _PlayerScreenState extends State<PlayerScreen>
               ? 'সব সোর্স চেষ্টা করা হয়েছে, বর্তমানে চালু হয়নি।'
               : 'All available sources failed. Channel may be offline.');
     });
+    _syncWakelock();
   }
 
   void _syncYouTubeAudio() {
@@ -347,6 +354,7 @@ class _PlayerScreenState extends State<PlayerScreen>
     if (v.value.hasError && !_hasError && !_isLoading) {
       _handlePlaybackFailure(v.value.errorDescription ?? 'Playback error');
     }
+    _syncWakelock();
   }
 
   Future<void> _initStream(int index, {required bool autoFailover}) async {
@@ -362,6 +370,7 @@ class _PlayerScreenState extends State<PlayerScreen>
       _hasError = false;
       _errorMessage = '';
     });
+    _syncWakelock();
 
     await _disposeVideo();
     final source = _playableSources[index];
@@ -394,6 +403,7 @@ class _PlayerScreenState extends State<PlayerScreen>
         _hasError = false;
         _statusBanner = '';
       });
+      _syncWakelock();
       _scheduleHideControls();
     } catch (_) {
       if (!mounted || _video != video) return;
@@ -408,6 +418,7 @@ class _PlayerScreenState extends State<PlayerScreen>
               ? 'স্ট্রিম চালু করা যায়নি। অন্য সোর্স চেষ্টা করুন।'
               : 'Could not connect to stream. Try another source.';
         });
+        _syncWakelock();
       }
     }
   }
@@ -426,6 +437,7 @@ class _PlayerScreenState extends State<PlayerScreen>
         _hasError = true;
         _errorMessage = reason;
       });
+      _syncWakelock();
     }
   }
 
@@ -499,7 +511,7 @@ class _PlayerScreenState extends State<PlayerScreen>
   Future<void> _toggleFullscreen() async {
     final next = !_isLandscape;
     setState(() => _isLandscape = next);
-    _enableWakelock();
+    _syncWakelock();
 
     if (kIsWeb) {
       await AppFullscreen.toggle(next);
@@ -542,7 +554,8 @@ class _PlayerScreenState extends State<PlayerScreen>
     _sleepTimer = Timer(Duration(minutes: minutes), () {
       if (!mounted) return;
       _video?.pause();
-      _disableWakelock();
+      _wakeAllowed = false;
+      _syncWakelock();
       setState(() => _sleepMinutesLeft = null);
       ScaffoldMessenger.of(context).showSnackBar(
         SnackBar(
