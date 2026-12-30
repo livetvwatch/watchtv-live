@@ -52,19 +52,27 @@ jobs:
         id: version
         shell: bash
         run: |
+          PUBSPEC_VERSION="$(grep -E '^version:' pubspec.yaml | head -n 1 | sed -E 's/^version:[[:space:]]*([^+[:space:]]+).*/\1/')"
+          BUILD_NUMBER="${GITHUB_RUN_NUMBER}"
+
           if [[ "$GITHUB_REF" == refs/tags/v* ]]; then
+            VERSION_NAME="${GITHUB_REF_NAME#v}"
             RELEASE_TAG="$GITHUB_REF_NAME"
-            BUILD_NUMBER="${GITHUB_RUN_NUMBER}"
           else
-            RELEASE_TAG="build-${GITHUB_RUN_NUMBER}"
-            BUILD_NUMBER="${GITHUB_RUN_NUMBER}"
+            VERSION_NAME="${PUBSPEC_VERSION:-1.0.0}"
+            RELEASE_TAG="v${VERSION_NAME}"
           fi
 
+          RELEASE_NAME="WatchTV v${VERSION_NAME}"
+
+          echo "version_name=$VERSION_NAME" >> "$GITHUB_OUTPUT"
           echo "release_tag=$RELEASE_TAG" >> "$GITHUB_OUTPUT"
+          echo "release_name=$RELEASE_NAME" >> "$GITHUB_OUTPUT"
           echo "build_number=$BUILD_NUMBER" >> "$GITHUB_OUTPUT"
 
+          echo "Version Name: $VERSION_NAME"
           echo "Release Tag: $RELEASE_TAG"
-          echo "Build Number: $BUILD_NUMBER"
+          echo "Release Name: $RELEASE_NAME"
 
       # 6. Build Android APK
       - name: Build Android APK (Release)
@@ -73,6 +81,7 @@ jobs:
           GRADLE_OPTS: "-Dorg.gradle.daemon=false"
         run: |
           flutter build apk --release \
+            --build-name=${{ steps.version.outputs.version_name }} \
             --build-number=${{ steps.version.outputs.build_number }}
 
       # 7. Rename APK
@@ -83,7 +92,10 @@ jobs:
 
       # 8. Build Flutter Web
       - name: Build Web (Release)
-        run: flutter build web --release
+        run: |
+          flutter build web --release \
+            --build-name=${{ steps.version.outputs.version_name }} \
+            --build-number=${{ steps.version.outputs.build_number }}
 
       # 9. Package Web Release
       - name: Package Web Release
@@ -91,19 +103,74 @@ jobs:
           cd build/web
           zip -r ../web-release.zip .
 
-      # 10. Create GitHub Release
+      # 10. Generate Professional Release Notes
+      - name: Generate Release Notes
+        shell: bash
+        env:
+          RELEASE_TAG: ${{ steps.version.outputs.release_tag }}
+          VERSION_NAME: ${{ steps.version.outputs.version_name }}
+          REPO: ${{ github.repository }}
+        run: |
+          APK_PATH="build/app/outputs/flutter-apk/watchtv_official.apk"
+          WEB_ZIP="build/web-release.zip"
+          APK_SIZE="$(du -h "$APK_PATH" | cut -f1)"
+          WEB_SIZE="$(du -h "$WEB_ZIP" | cut -f1)"
+          APK_SHA256="$(sha256sum "$APK_PATH" | awk '{print $1}')"
+          RELEASE_DATE="$(date -u +'%Y-%m-%d')"
+          DL_BASE="https://github.com/${REPO}/releases/download/${RELEASE_TAG}"
+
+          PREV_TAG="$(git tag --list 'v*' --sort=-v:refname | grep -v "^${RELEASE_TAG}$" | head -n 1 || true)"
+          if [ -n "$PREV_TAG" ] && git rev-parse "$PREV_TAG" >/dev/null 2>&1; then
+            CHANGELOG="$(git log "${PREV_TAG}..HEAD" --no-merges --pretty=format:'- %s' | head -n 20 || true)"
+          else
+            CHANGELOG="$(git log -n 10 --no-merges --pretty=format:'- %s' || true)"
+          fi
+          if [ -z "$CHANGELOG" ]; then
+            CHANGELOG="- Performance improvements and bug fixes"
+          fi
+
+          cat <<EOF > /tmp/release-notes.md
+          ## WatchTV v${VERSION_NAME}
+
+          > Free Live TV streaming app for Android & Web — fast, clean, and modern.
+
+          ### Downloads
+
+          | Platform | Package | Size |
+          | :--- | :--- | :--- |
+          | **Android** | [\`watchtv_official.apk\`](${DL_BASE}/watchtv_official.apk) | ${APK_SIZE} |
+          | **Web Bundle** | [\`web-release.zip\`](${DL_BASE}/web-release.zip) | ${WEB_SIZE} |
+
+          ### What's Changed
+
+          ${CHANGELOG}
+
+          ### Installation
+
+          1. **Android:** Download \`watchtv_official.apk\` above, open it on your device, and allow installation from your browser or file manager if prompted.
+          2. **Web:** Extract \`web-release.zip\` and deploy to any static web host.
+
+          ### Release Details
+
+          - **Version:** \`v${VERSION_NAME}\`
+          - **Released:** \`${RELEASE_DATE}\`
+          - **APK SHA-256:** \`${APK_SHA256}\`
+          EOF
+
+      # 11. Create GitHub Release
       - name: Create GitHub Release & Upload Assets
         uses: softprops/action-gh-release@v2
         with:
           tag_name: ${{ steps.version.outputs.release_tag }}
-          name: WatchTV ${{ steps.version.outputs.release_tag }}
+          name: ${{ steps.version.outputs.release_name }}
+          body_path: /tmp/release-notes.md
           make_latest: true
           files: |
             build/app/outputs/flutter-apk/watchtv_official.apk
             build/web-release.zip
           draft: false
           prerelease: false
-          generate_release_notes: true
+          generate_release_notes: false
         env:
           GITHUB_TOKEN: ${{ secrets.GITHUB_TOKEN }}
 

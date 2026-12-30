@@ -11,6 +11,7 @@ class ChannelCard extends StatelessWidget {
   final bool isFavorite;
   final VoidCallback onTap;
   final VoidCallback onToggleFavorite;
+  final bool? compact;
 
   const ChannelCard({
     super.key,
@@ -19,167 +20,169 @@ class ChannelCard extends StatelessWidget {
     required this.isFavorite,
     required this.onTap,
     required this.onToggleFavorite,
+    this.compact,
   });
 
-  @override
-  Widget build(BuildContext context) {
+  Widget _buildCard(bool isCompact) {
     final accent = channel.parsedColor;
-    return LayoutBuilder(
-      builder: (context, constraints) {
-        final compact = constraints.maxWidth < 118;
-        final radius = compact ? 16.0 : 20.0;
-        final favSize = compact ? 26.0 : 32.0;
-        return GlassCard(
-          radius: radius,
-          fillAlpha: 0.04,
-          glowColor: accent,
-          onTap: onTap,
-          child: Stack(
-            fit: StackFit.expand,
+    final radius = isCompact ? 16.0 : 20.0;
+    final favSize = isCompact ? 26.0 : 32.0;
+    return GlassCard(
+      radius: radius,
+      fillAlpha: 0.04,
+      glowColor: accent,
+      onTap: onTap,
+      child: Stack(
+        fit: StackFit.expand,
+        children: [
+          // Soft ambient accent glow and specular glass sheen.
+          Positioned(
+            right: -38,
+            bottom: -42,
+            child: DecoratedBox(
+              decoration: BoxDecoration(
+                shape: BoxShape.circle,
+                gradient: RadialGradient(
+                  colors: [
+                    accent.withValues(alpha: 0.26),
+                    accent.withValues(alpha: 0),
+                  ],
+                ),
+              ),
+              child: const SizedBox(width: 148, height: 148),
+            ),
+          ),
+          const Positioned.fill(
+            child: IgnorePointer(
+              child: DecoratedBox(
+                decoration: BoxDecoration(
+                  gradient: LinearGradient(
+                    begin: Alignment.topLeft,
+                    end: Alignment.bottomRight,
+                    colors: [
+                      Color(0x14FFFFFF),
+                      Colors.transparent,
+                      Color(0x1A000000),
+                    ],
+                    stops: [0.0, 0.38, 1.0],
+                  ),
+                ),
+              ),
+            ),
+          ),
+          Column(
+            crossAxisAlignment: CrossAxisAlignment.stretch,
             children: [
-              // Soft ambient accent glow and specular glass sheen.
-              Positioned(
-                right: -38,
-                bottom: -42,
-                child: Container(
-                  width: 148,
-                  height: 148,
-                  decoration: BoxDecoration(
-                    shape: BoxShape.circle,
-                    gradient: RadialGradient(
-                      colors: [
-                        accent.withValues(alpha: 0.26),
-                        accent.withValues(alpha: 0),
-                      ],
+              Expanded(
+                child: Stack(
+                  fit: StackFit.expand,
+                  children: [
+                    _ChannelTileLogo(
+                      channel: channel,
+                      padding: isCompact ? 8 : 14,
+                      fallbackFontSize: isCompact ? 24 : 32,
+                      decodeSize: isCompact ? 88 : 120,
+                    ),
+                    Positioned(
+                      top: isCompact ? 4 : 8,
+                      right: isCompact ? 4 : 8,
+                      child: Container(
+                        decoration: BoxDecoration(
+                          color: const Color(0x800B1020),
+                          shape: BoxShape.circle,
+                          border: Border.all(
+                            color: Colors.white.withValues(alpha: 0.16),
+                          ),
+                        ),
+                        child: IconButton(
+                          visualDensity: VisualDensity.compact,
+                          padding: EdgeInsets.zero,
+                          constraints: BoxConstraints(
+                            minWidth: favSize,
+                            minHeight: favSize,
+                          ),
+                          onPressed: onToggleFavorite,
+                          icon: Icon(
+                            isFavorite
+                                ? Icons.favorite_rounded
+                                : Icons.favorite_border_rounded,
+                            size: isCompact ? 15 : 18,
+                            color: isFavorite ? AppColors.accent : Colors.white,
+                          ),
+                        ),
+                      ),
+                    ),
+                  ],
+                ),
+              ),
+              Container(
+                padding: EdgeInsets.fromLTRB(
+                  isCompact ? 6 : 11,
+                  isCompact ? 5 : 7,
+                  isCompact ? 6 : 11,
+                  isCompact ? 6 : 9,
+                ),
+                decoration: BoxDecoration(
+                  gradient: const LinearGradient(
+                    begin: Alignment.topCenter,
+                    end: Alignment.bottomCenter,
+                    colors: [
+                      Color(0xD1070B14),
+                      Color(0xF2070B14),
+                    ],
+                  ),
+                  border: Border(
+                    top: BorderSide(
+                      color: Colors.white.withValues(alpha: 0.08),
                     ),
                   ),
                 ),
-              ),
-              Positioned.fill(
-                child: IgnorePointer(
-                  child: DecoratedBox(
-                    decoration: BoxDecoration(
-                      gradient: LinearGradient(
-                        begin: Alignment.topLeft,
-                        end: Alignment.bottomRight,
-                        colors: [
-                          Colors.white.withValues(alpha: 0.08),
-                          Colors.transparent,
-                          Colors.black.withValues(alpha: 0.10),
-                        ],
-                        stops: const [0.0, 0.38, 1.0],
+                child: Column(
+                  mainAxisSize: MainAxisSize.min,
+                  crossAxisAlignment: CrossAxisAlignment.start,
+                  children: [
+                    Text(
+                      channel.displayName(isBangla),
+                      maxLines: 1,
+                      overflow: TextOverflow.ellipsis,
+                      style: TextStyle(
+                        color: Colors.white,
+                        fontSize: isCompact ? 10.5 : 13.5,
+                        fontWeight: FontWeight.w700,
+                        height: 1.2,
+                        letterSpacing: -0.15,
                       ),
                     ),
-                  ),
+                    if (!isCompact) ...[
+                      const SizedBox(height: 2),
+                      Text(
+                        '${channel.country} · ${channel.category.label(isBangla)}',
+                        maxLines: 1,
+                        overflow: TextOverflow.ellipsis,
+                        style: TextStyle(
+                          color: Colors.white.withValues(alpha: 0.55),
+                          fontSize: 10.5,
+                          fontWeight: FontWeight.w500,
+                          height: 1.2,
+                        ),
+                      ),
+                    ],
+                  ],
                 ),
-              ),
-              Column(
-                crossAxisAlignment: CrossAxisAlignment.stretch,
-                children: [
-                  Expanded(
-                    child: Stack(
-                      fit: StackFit.expand,
-                      children: [
-                        _ChannelTileLogo(
-                          channel: channel,
-                          padding: compact ? 8 : 14,
-                          fallbackFontSize: compact ? 24 : 32,
-                        ),
-                        Positioned(
-                          top: compact ? 4 : 8,
-                          right: compact ? 4 : 8,
-                          child: Container(
-                            decoration: BoxDecoration(
-                              color: const Color(0x800B1020),
-                              shape: BoxShape.circle,
-                              border: Border.all(
-                                color: Colors.white.withValues(alpha: 0.16),
-                              ),
-                            ),
-                            child: IconButton(
-                              visualDensity: VisualDensity.compact,
-                              padding: EdgeInsets.zero,
-                              constraints: BoxConstraints(
-                                minWidth: favSize,
-                                minHeight: favSize,
-                              ),
-                              onPressed: onToggleFavorite,
-                              icon: Icon(
-                                isFavorite
-                                    ? Icons.favorite_rounded
-                                    : Icons.favorite_border_rounded,
-                                size: compact ? 15 : 18,
-                                color: isFavorite
-                                    ? AppColors.accent
-                                    : Colors.white,
-                              ),
-                            ),
-                          ),
-                        ),
-                      ],
-                    ),
-                  ),
-                  Container(
-                    padding: EdgeInsets.fromLTRB(
-                      compact ? 6 : 11,
-                      compact ? 5 : 7,
-                      compact ? 6 : 11,
-                      compact ? 6 : 9,
-                    ),
-                    decoration: BoxDecoration(
-                      gradient: const LinearGradient(
-                        begin: Alignment.topCenter,
-                        end: Alignment.bottomCenter,
-                        colors: [
-                          Color(0xD1070B14),
-                          Color(0xF2070B14),
-                        ],
-                      ),
-                      border: Border(
-                        top: BorderSide(
-                          color: Colors.white.withValues(alpha: 0.08),
-                        ),
-                      ),
-                    ),
-                    child: Column(
-                      mainAxisSize: MainAxisSize.min,
-                      crossAxisAlignment: CrossAxisAlignment.start,
-                      children: [
-                        Text(
-                          channel.displayName(isBangla),
-                          maxLines: 1,
-                          overflow: TextOverflow.ellipsis,
-                          style: TextStyle(
-                            color: Colors.white,
-                            fontSize: compact ? 10.5 : 13.5,
-                            fontWeight: FontWeight.w700,
-                            height: 1.2,
-                            letterSpacing: -0.15,
-                          ),
-                        ),
-                        if (!compact) ...[
-                          const SizedBox(height: 2),
-                          Text(
-                            '${channel.country} · ${channel.category.label(isBangla)}',
-                            maxLines: 1,
-                            overflow: TextOverflow.ellipsis,
-                            style: TextStyle(
-                              color: Colors.white.withValues(alpha: 0.55),
-                              fontSize: 10.5,
-                              fontWeight: FontWeight.w500,
-                              height: 1.2,
-                            ),
-                          ),
-                        ],
-                      ],
-                    ),
-                  ),
-                ],
               ),
             ],
           ),
-        );
-      },
+        ],
+      ),
+    );
+  }
+
+  @override
+  Widget build(BuildContext context) {
+    if (compact != null) return _buildCard(compact!);
+    return LayoutBuilder(
+      builder: (context, constraints) =>
+          _buildCard(constraints.maxWidth < 118),
     );
   }
 }
@@ -240,6 +243,7 @@ class ChannelRailCard extends StatelessWidget {
                       channel: channel,
                       padding: 10,
                       fallbackFontSize: 25,
+                      decodeSize: 92,
                     ),
                     Positioned(
                       top: 4,
@@ -319,15 +323,20 @@ class _ChannelTileLogo extends StatelessWidget {
   final Channel channel;
   final double padding;
   final double fallbackFontSize;
+  final double decodeSize;
 
   const _ChannelTileLogo({
     required this.channel,
     this.padding = 12,
     this.fallbackFontSize = 34,
+    this.decodeSize = 112,
   });
 
   @override
   Widget build(BuildContext context) {
+    final cachePx = (decodeSize * MediaQuery.devicePixelRatioOf(context))
+        .round()
+        .clamp(64, 384);
     final accent = channel.parsedColor;
     final fallback = Container(
       decoration: BoxDecoration(
@@ -389,12 +398,18 @@ class _ChannelTileLogo extends StatelessWidget {
       image = Image.asset(
         logo,
         fit: BoxFit.contain,
+        cacheWidth: cachePx,
+        gaplessPlayback: true,
+        filterQuality: FilterQuality.low,
         errorBuilder: (_, __, ___) => fallback,
       );
     } else {
       image = CachedNetworkImage(
         imageUrl: logo,
         fit: BoxFit.contain,
+        memCacheWidth: cachePx,
+        fadeInDuration: Duration.zero,
+        fadeOutDuration: Duration.zero,
         placeholder: (_, __) => fallback,
         errorWidget: (_, __, ___) => fallback,
       );
@@ -511,6 +526,8 @@ class ChannelLogo extends StatelessWidget {
       return fallback;
     }
 
+    final cachePx =
+        (size * MediaQuery.devicePixelRatioOf(context)).round().clamp(48, 256);
     final isSvg = logo.toLowerCase().contains('.svg');
     final Widget image;
     if (isSvg) {
@@ -531,12 +548,18 @@ class ChannelLogo extends StatelessWidget {
       image = Image.asset(
         logo,
         fit: BoxFit.contain,
+        cacheWidth: cachePx,
+        gaplessPlayback: true,
+        filterQuality: FilterQuality.low,
         errorBuilder: (_, __, ___) => fallback,
       );
     } else {
       image = CachedNetworkImage(
         imageUrl: logo,
         fit: BoxFit.contain,
+        memCacheWidth: cachePx,
+        fadeInDuration: Duration.zero,
+        fadeOutDuration: Duration.zero,
         placeholder: (_, __) => fallback,
         errorWidget: (_, __, ___) => fallback,
       );
@@ -558,7 +581,7 @@ class ChannelLogo extends StatelessWidget {
           color: Colors.white.withValues(alpha: 0.16),
         ),
       ),
-      clipBehavior: Clip.antiAlias,
+      clipBehavior: Clip.hardEdge,
       padding: EdgeInsets.all(size * 0.14),
       child: image,
     );

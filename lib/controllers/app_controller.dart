@@ -42,6 +42,22 @@ class AppController extends ChangeNotifier {
   Set<String> _favorites = {};
   List<String> _recentIds = [];
 
+  List<Channel>? _cachedAllChannels;
+  List<String>? _cachedCountries;
+  List<Channel>? _cachedFeatured;
+  List<Channel>? _cachedRecent;
+
+  void _invalidateCatalog() {
+    _cachedAllChannels = null;
+    _cachedCountries = null;
+    _cachedFeatured = null;
+    _cachedRecent = null;
+  }
+
+  void _invalidateRecent() {
+    _cachedRecent = null;
+  }
+
   bool _isBangla = false;
   bool _autoFailover = true;
   bool _useListView = false;
@@ -58,6 +74,8 @@ class AppController extends ChangeNotifier {
   List<Channel> get channels => _channels;
   List<Channel> get customChannels => _customChannels;
   List<Channel> get allChannels {
+    final cached = _cachedAllChannels;
+    if (cached != null) return cached;
     final merged = [..._customChannels, ..._channels];
     const priorityIds = ['zeebangla', 'starjalsha'];
     final pinned = <Channel>[];
@@ -66,7 +84,12 @@ class AppController extends ChangeNotifier {
       if (matches.isNotEmpty) pinned.add(matches.first);
     }
     final pinnedIds = pinned.map((c) => c.id).toSet();
-    return [...pinned, ...merged.where((c) => !pinnedIds.contains(c.id))];
+    final result = List<Channel>.unmodifiable([
+      ...pinned,
+      ...merged.where((c) => !pinnedIds.contains(c.id)),
+    ]);
+    _cachedAllChannels = result;
+    return result;
   }
 
   Set<String> get favorites => _favorites;
@@ -86,8 +109,14 @@ class AppController extends ChangeNotifier {
       allChannels.where((ch) => _favorites.contains(ch.id)).toList();
 
   List<Channel> get recentChannels {
+    final cached = _cachedRecent;
+    if (cached != null) return cached;
     final map = {for (final ch in allChannels) ch.id: ch};
-    return _recentIds.map((id) => map[id]).whereType<Channel>().toList();
+    final result = List<Channel>.unmodifiable(
+      _recentIds.map((id) => map[id]).whereType<Channel>(),
+    );
+    _cachedRecent = result;
+    return result;
   }
 
   Channel? get defaultStartupChannel {
@@ -112,6 +141,8 @@ class AppController extends ChangeNotifier {
   }
 
   List<Channel> get featuredChannels {
+    final cached = _cachedFeatured;
+    if (cached != null) return cached;
     final curated =
         _channels.where((ch) => ch.playableSources.isNotEmpty).toList();
     final preferredIds = [
@@ -135,10 +166,14 @@ class AppController extends ChangeNotifier {
         }
       }
     }
-    return picks;
+    final result = List<Channel>.unmodifiable(picks);
+    _cachedFeatured = result;
+    return result;
   }
 
   List<String> get availableCountries {
+    final cached = _cachedCountries;
+    if (cached != null) return cached;
     final counts = <String, int>{};
     for (final ch in allChannels) {
       final code = ch.country.trim().toUpperCase();
@@ -146,7 +181,11 @@ class AppController extends ChangeNotifier {
     }
     final sorted = counts.entries.toList()
       ..sort((a, b) => b.value.compareTo(a.value));
-    return ['ALL', ...sorted.take(8).map((e) => e.key)];
+    final result = List<String>.unmodifiable(
+      ['ALL', ...sorted.take(8).map((e) => e.key)],
+    );
+    _cachedCountries = result;
+    return result;
   }
 
   Future<void> bootstrap() async {
@@ -162,6 +201,7 @@ class AppController extends ChangeNotifier {
     _useListView = await _prefs.loadUseListView();
     _defaultAspect = AspectMode.fromString(await _prefs.loadDefaultAspect());
     _channels = curated;
+    _invalidateCatalog();
     _loading = false;
     _syncing = true;
     if (!_bootstrapCompleter.isCompleted) {
@@ -188,6 +228,7 @@ class AppController extends ChangeNotifier {
         forceRefresh: forceRefresh,
       );
       _channels = merged;
+      _invalidateCatalog();
       _lastSyncedAt = DateTime.now();
       _syncing = false;
       notifyListeners();
@@ -219,6 +260,7 @@ class AppController extends ChangeNotifier {
   void markWatched(String id) {
     _recentIds =
         [id, ..._recentIds.where((item) => item != id)].take(25).toList();
+    _invalidateRecent();
     _prefs.saveRecent(_recentIds);
     notifyListeners();
   }
@@ -256,12 +298,14 @@ class AppController extends ChangeNotifier {
 
   void addCustomChannel(Channel channel) {
     _customChannels = [channel, ..._customChannels];
+    _invalidateCatalog();
     _prefs.saveCustomChannels(_customChannels);
     notifyListeners();
   }
 
   void removeCustomChannel(String id) {
     _customChannels = _customChannels.where((ch) => ch.id != id).toList();
+    _invalidateCatalog();
     _favorites.remove(id);
     _recentIds.remove(id);
     _prefs.saveCustomChannels(_customChannels);
@@ -273,6 +317,7 @@ class AppController extends ChangeNotifier {
   void clearCustomChannels() {
     final customIds = _customChannels.map((c) => c.id).toSet();
     _customChannels = [];
+    _invalidateCatalog();
     _favorites.removeAll(customIds);
     _recentIds.removeWhere(customIds.contains);
     _prefs.saveCustomChannels([]);
@@ -283,6 +328,7 @@ class AppController extends ChangeNotifier {
 
   void clearRecent() {
     _recentIds = [];
+    _invalidateRecent();
     _prefs.saveRecent([]);
     notifyListeners();
   }
@@ -325,6 +371,7 @@ class AppController extends ChangeNotifier {
 
     if (fresh.isNotEmpty) {
       _customChannels = [...fresh, ..._customChannels];
+      _invalidateCatalog();
       _prefs.saveCustomChannels(_customChannels);
       notifyListeners();
     }

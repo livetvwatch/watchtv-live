@@ -13,6 +13,7 @@ import '../utils/app_helpers.dart';
 class AppUpdate {
   final String tagName;
   final String releaseName;
+  final String? versionName;
   final int? buildNumber;
   final String releaseUrl;
   final String? apkUrl;
@@ -22,6 +23,7 @@ class AppUpdate {
   const AppUpdate({
     required this.tagName,
     required this.releaseName,
+    this.versionName,
     required this.buildNumber,
     required this.releaseUrl,
     required this.apkUrl,
@@ -30,6 +32,14 @@ class AppUpdate {
   });
 
   String get downloadUrl => apkUrl ?? releaseUrl;
+
+  String get displayVersion {
+    final ver = versionName?.trim();
+    if (ver != null && ver.isNotEmpty) return 'v$ver';
+    final build = buildNumber;
+    if (build != null) return 'build $build';
+    return tagName;
+  }
 }
 
 class UpdateCheckResult {
@@ -54,18 +64,37 @@ class UpdateService {
   static bool get isSupported =>
       !kIsWeb && defaultTargetPlatform == TargetPlatform.android;
 
-  /// Extracts the build number from a release tag such as `build-13`.
-  static int? parseBuildNumber(String tagName) {
-    final match = RegExp(r'build[-_\s]*(\d+)', caseSensitive: false)
-        .firstMatch(tagName.trim());
-    if (match == null) return null;
-    return int.tryParse(match.group(1)!);
+  /// Extracts the build number from a release tag such as `build-13` or
+  /// `v1.0.0-build-15` (and optionally falls back to [releaseName]).
+  static int? parseBuildNumber(String tagName, {String? releaseName}) {
+    final pattern = RegExp(r'build[-_\s]*(\d+)', caseSensitive: false);
+    final tagMatch = pattern.firstMatch(tagName.trim());
+    if (tagMatch != null) return int.tryParse(tagMatch.group(1)!);
+    if (releaseName != null && releaseName.isNotEmpty) {
+      final nameMatch = pattern.firstMatch(releaseName.trim());
+      if (nameMatch != null) return int.tryParse(nameMatch.group(1)!);
+    }
+    return null;
+  }
+
+  /// Extracts the app version (e.g. `1.0.0`) from a release tag or name such
+  /// as `v1.0.0-build-15`, `v1.2.3`, or `WatchTV v1.2.3 (build 15)`.
+  static String? parseVersionName(String tagName, {String? releaseName}) {
+    final pattern = RegExp(r'v(\d+\.\d+\.\d+(?:\.\d+)?)', caseSensitive: false);
+    final tagMatch = pattern.firstMatch(tagName.trim());
+    if (tagMatch != null) return tagMatch.group(1);
+    if (releaseName != null && releaseName.isNotEmpty) {
+      final nameMatch = pattern.firstMatch(releaseName.trim());
+      if (nameMatch != null) return nameMatch.group(1);
+    }
+    return null;
   }
 
   /// Parses a GitHub release payload into an [AppUpdate].
   static AppUpdate? parseRelease(Map<String, dynamic> json) {
     final tag = (json['tag_name'] ?? '').toString().trim();
     if (tag.isEmpty) return null;
+    final releaseName = (json['name'] ?? tag).toString();
 
     final assets = (json['assets'] as List<dynamic>? ?? const [])
         .whereType<Map<String, dynamic>>()
@@ -86,8 +115,9 @@ class UpdateService {
     final publishedRaw = json['published_at']?.toString();
     return AppUpdate(
       tagName: tag,
-      releaseName: (json['name'] ?? tag).toString(),
-      buildNumber: parseBuildNumber(tag),
+      releaseName: releaseName,
+      versionName: parseVersionName(tag, releaseName: releaseName),
+      buildNumber: parseBuildNumber(tag, releaseName: releaseName),
       releaseUrl: (json['html_url'] ?? '').toString(),
       apkUrl: apkAsset?['browser_download_url']?.toString(),
       notes: (json['body'] ?? '').toString().trim(),
@@ -95,8 +125,45 @@ class UpdateService {
     );
   }
 
-  /// Whether [release] should be offered to someone running [currentBuild].
-  static bool isNewer(AppUpdate release, int currentBuild) {
+  static List<int>? _parseVersionParts(String raw) {
+    final cleaned = raw.trim().replaceFirst(RegExp(r'^v', caseSensitive: false), '');
+    final match = RegExp(r'^(\d+(?:\.\d+)*)').firstMatch(cleaned);
+    if (match == null) return null;
+    final parts = match.group(1)!.split('.').map(int.tryParse).toList();
+    if (parts.any((p) => p == null)) return null;
+    return parts.cast<int>();
+  }
+
+  /// Compares two semantic version strings (e.g. `1.2.0` vs `1.10.0`).
+  static int? compareVersions(String a, String b) {
+    final pa = _parseVersionParts(a);
+    final pb = _parseVersionParts(b);
+    if (pa == null || pb == null) return null;
+    final len = pa.length > pb.length ? pa.length : pb.length;
+    for (var i = 0; i < len; i++) {
+      final va = i < pa.length ? pa[i] : 0;
+      final vb = i < pb.length ? pb[i] : 0;
+      if (va != vb) return va.compareTo(vb);
+    }
+    return 0;
+  }
+
+  /// Whether [release] should be offered to someone running [currentVersion]
+  /// (falling back to [currentBuild] for legacy build-numbered releases).
+  static bool isNewer(
+    AppUpdate release,
+    int currentBuild, {
+    String? currentVersion,
+  }) {
+    final latestVer = release.versionName?.trim();
+    final curVer = currentVersion?.trim();
+    if (latestVer != null &&
+        latestVer.isNotEmpty &&
+        curVer != null &&
+        curVer.isNotEmpty) {
+      final cmp = compareVersions(latestVer, curVer);
+      if (cmp != null && cmp != 0) return cmp > 0;
+    }
     final latest = release.buildNumber;
     if (latest == null) return false;
     return latest > currentBuild;
@@ -140,7 +207,8 @@ class UpdateService {
     final currentBuild = await currentBuildNumber();
     final currentVersion = await currentVersionName();
     final release = await fetchLatestRelease(client: client);
-    if (release == null || !isNewer(release, currentBuild)) {
+    if (release == null ||
+        !isNewer(release, currentBuild, currentVersion: currentVersion)) {
       return UpdateCheckResult(
         update: null,
         currentBuild: currentBuild,
@@ -173,6 +241,7 @@ class UpdateService {
         context,
         update: update,
         currentBuild: result.currentBuild,
+        currentVersion: result.currentVersion,
         isBangla: isBangla,
         onSkip: () => prefs.setString(_skippedTagKey, update.tagName),
       );
@@ -189,6 +258,7 @@ Future<void> showUpdateDialog(
   BuildContext context, {
   required AppUpdate update,
   required int currentBuild,
+  String? currentVersion,
   required bool isBangla,
   Future<void> Function()? onSkip,
 }) {
@@ -197,9 +267,11 @@ Future<void> showUpdateDialog(
     context: context,
     barrierDismissible: false,
     builder: (dialogContext) {
-      final latestLabel = update.buildNumber == null
-          ? update.tagName
-          : 'build ${update.buildNumber}';
+      final latestLabel = update.displayVersion;
+      final curVer = currentVersion?.trim();
+      final currentLabel = (curVer != null && curVer.isNotEmpty)
+          ? 'v$curVer'
+          : 'build $currentBuild';
       final notes = update.notes
           .split('\n')
           .where((line) => line.trim().isNotEmpty)
@@ -278,8 +350,8 @@ Future<void> showUpdateDialog(
               const SizedBox(height: 8),
               Text(
                 isBn
-                    ? 'আপনার বর্তমান ভার্সন: build $currentBuild'
-                    : 'Your current build: $currentBuild',
+                    ? 'আপনার বর্তমান ভার্সন: $currentLabel'
+                    : 'Your current version: $currentLabel',
                 style: const TextStyle(color: Colors.white60, fontSize: 12.5),
               ),
               if (notes.isNotEmpty) ...[

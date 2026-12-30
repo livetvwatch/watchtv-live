@@ -4,10 +4,59 @@ import 'package:watchtv_live/services/update_service.dart';
 
 void main() {
   group('UpdateService', () {
-    test('parses build number from release tags', () {
+    test('parses build number and version name from release tags', () {
       expect(UpdateService.parseBuildNumber('build-13'), 13);
       expect(UpdateService.parseBuildNumber('build_104'), 104);
+      expect(UpdateService.parseBuildNumber('v1.0.0-build-15'), 15);
+      expect(
+        UpdateService.parseBuildNumber('v1.2.0',
+            releaseName: 'WatchTV v1.2.0 (build 20)'),
+        20,
+      );
       expect(UpdateService.parseBuildNumber('v1.0.0'), isNull);
+
+      expect(UpdateService.parseVersionName('v1.0.0-build-15'), '1.0.0');
+      expect(UpdateService.parseVersionName('v2.1.3'), '2.1.3');
+      expect(
+        UpdateService.parseVersionName('build-15',
+            releaseName: 'WatchTV v1.5.0 (build 15)'),
+        '1.5.0',
+      );
+      expect(UpdateService.parseVersionName('build-13'), isNull);
+    });
+
+    test('formats display version cleanly and compares semantic versions', () {
+      final release = UpdateService.parseRelease({
+        'tag_name': 'v1.2.0',
+        'name': 'WatchTV v1.2.0',
+        'html_url': 'https://example.com/release',
+        'assets': <Map<String, dynamic>>[],
+      });
+      expect(release, isNotNull);
+      expect(release!.versionName, '1.2.0');
+      expect(release.buildNumber, isNull);
+      expect(release.displayVersion, 'v1.2.0');
+      expect(
+        UpdateService.isNewer(release, 99, currentVersion: '1.1.9'),
+        isTrue,
+      );
+      expect(
+        UpdateService.isNewer(release, 1, currentVersion: '1.2.0'),
+        isFalse,
+      );
+      expect(
+        UpdateService.isNewer(release, 1, currentVersion: '1.10.0'),
+        isFalse,
+      );
+
+      final taggedWithBuild = UpdateService.parseRelease({
+        'tag_name': 'v1.0.0-build-15',
+        'name': 'WatchTV v1.0.0 (build 15)',
+        'html_url': 'https://example.com/release',
+        'assets': <Map<String, dynamic>>[],
+      });
+      expect(taggedWithBuild!.displayVersion, 'v1.0.0');
+      expect(taggedWithBuild.buildNumber, 15);
     });
 
     test('prefers the official APK asset and detects newer builds', () {

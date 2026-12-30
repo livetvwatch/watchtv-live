@@ -37,6 +37,8 @@ class GuideScreen extends StatelessWidget {
             child: ConstrainedBox(
               constraints: const BoxConstraints(maxWidth: 980),
               child: ListView.separated(
+                scrollCacheExtent: const ScrollCacheExtent.pixels(500),
+                addAutomaticKeepAlives: false,
                 padding: const EdgeInsets.fromLTRB(16, 8, 16, 96),
                 itemCount: withEpg.length,
                 separatorBuilder: (_, __) => const SizedBox(height: 10),
@@ -50,46 +52,42 @@ class GuideScreen extends StatelessWidget {
           );
         }
 
-        final left = <Widget>[];
-        final right = <Widget>[];
-        for (var i = 0; i < withEpg.length; i++) {
-          final card = _GuideCard(
-            controller: controller,
-            ch: withEpg[i],
-            isBn: isBn,
-          );
-          if (i.isEven) {
-            left.add(card);
-          } else {
-            right.add(card);
-          }
-        }
-
-        Widget column(List<Widget> items) {
-          return Column(
-            crossAxisAlignment: CrossAxisAlignment.stretch,
-            children: [
-              for (var i = 0; i < items.length; i++) ...[
-                if (i > 0) const SizedBox(height: 14),
-                items[i],
-              ],
-            ],
-          );
-        }
-
+        final rowCount = (withEpg.length + 1) ~/ 2;
         return Center(
           child: ConstrainedBox(
             constraints: const BoxConstraints(maxWidth: 1280),
-            child: SingleChildScrollView(
+            child: ListView.separated(
+              scrollCacheExtent: const ScrollCacheExtent.pixels(500),
+              addAutomaticKeepAlives: false,
               padding: const EdgeInsets.fromLTRB(24, 12, 24, 48),
-              child: Row(
-                crossAxisAlignment: CrossAxisAlignment.start,
-                children: [
-                  Expanded(child: column(left)),
-                  const SizedBox(width: 14),
-                  Expanded(child: column(right)),
-                ],
-              ),
+              itemCount: rowCount,
+              separatorBuilder: (_, __) => const SizedBox(height: 14),
+              itemBuilder: (context, rowIdx) {
+                final leftIdx = rowIdx * 2;
+                final rightIdx = leftIdx + 1;
+                return Row(
+                  crossAxisAlignment: CrossAxisAlignment.start,
+                  children: [
+                    Expanded(
+                      child: _GuideCard(
+                        controller: controller,
+                        ch: withEpg[leftIdx],
+                        isBn: isBn,
+                      ),
+                    ),
+                    const SizedBox(width: 14),
+                    Expanded(
+                      child: rightIdx < withEpg.length
+                          ? _GuideCard(
+                              controller: controller,
+                              ch: withEpg[rightIdx],
+                              isBn: isBn,
+                            )
+                          : const SizedBox.shrink(),
+                    ),
+                  ],
+                );
+              },
             ),
           ),
         );

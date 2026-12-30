@@ -1,9 +1,9 @@
 import 'dart:async';
-import 'package:flutter/foundation.dart' show kIsWeb;
 import 'package:material_ui/material_ui.dart';
 import '../models/channel.dart';
 import '../utils/app_helpers.dart';
 import 'channel_card.dart';
+import 'vertical_scroll_pass_through.dart';
 
 class FeaturedCarousel extends StatefulWidget {
   final List<Channel> channels;
@@ -90,6 +90,7 @@ class _FeaturedCarouselState extends State<FeaturedCarousel> {
           height: cardHeight,
           child: PageView.builder(
             controller: _pageController,
+            allowImplicitScrolling: true,
             itemCount: widget.channels.length,
             onPageChanged: (idx) => setState(() => _activeIndex = idx),
             itemBuilder: (context, index) {
@@ -105,29 +106,18 @@ class _FeaturedCarouselState extends State<FeaturedCarousel> {
                     )
                   : 0.0;
 
-              return Padding(
-                padding: widget.desktop
-                    ? EdgeInsets.zero
-                    : const EdgeInsets.only(right: 10),
-                child: DecoratedBox(
-                  decoration: BoxDecoration(
-                    borderRadius: BorderRadius.circular(24),
-                    boxShadow: kIsWeb
-                        ? const []
-                        : [
-                            BoxShadow(
-                              color: accent.withValues(alpha: 0.28),
-                              blurRadius: 22,
-                              offset: const Offset(0, 10),
-                            ),
-                            BoxShadow(
-                              color: Colors.black.withValues(alpha: 0.40),
-                              blurRadius: 16,
-                              offset: const Offset(0, 8),
-                            ),
-                          ],
-                  ),
-                  child: ClipRRect(
+              return VerticalScrollPassThrough(
+                child: RepaintBoundary(
+                  child: Padding(
+                    padding: widget.desktop
+                        ? EdgeInsets.zero
+                        : const EdgeInsets.only(right: 10),
+                  child: DecoratedBox(
+                    decoration: BoxDecoration(
+                      borderRadius: BorderRadius.circular(24),
+                      boxShadow: const [],
+                    ),
+                    child: ClipRRect(
                     borderRadius: BorderRadius.circular(24),
                     child: Material(
                       color: Colors.transparent,
@@ -213,9 +203,11 @@ class _FeaturedCarouselState extends State<FeaturedCarousel> {
                           ),
                         ),
                       ),
+                      ),
                     ),
                   ),
                 ),
+              ),
               );
             },
           ),

@@ -201,7 +201,7 @@ class GlassPanel extends StatelessWidget {
         // Backdrop blur is very expensive in Flutter web's CanvasKit
         // renderer while content scrolls underneath. Fall back to the
         // translucent glass fill on web; native builds keep the blur.
-        child: kIsWeb
+        child: (blur <= 0 || kIsWeb)
             ? body
             : BackdropFilter(
                 filter: ui.ImageFilter.blur(sigmaX: blur, sigmaY: blur),
@@ -366,7 +366,7 @@ class GlassSurface extends StatelessWidget {
         selected: selected,
         accent: accent,
       ),
-      clipBehavior: Clip.antiAlias,
+      clipBehavior: Clip.hardEdge,
       child: child,
     );
   }
@@ -408,7 +408,7 @@ class GlassCard extends StatelessWidget {
         selected: selected,
         accent: accent,
       ),
-      clipBehavior: Clip.antiAlias,
+      clipBehavior: Clip.hardEdge,
       child: kIsWeb
           // Material ink/hover effects repaint card layers on mouse movement
           // and are a known scroll-cost on web. Use a plain tap target there.
@@ -469,20 +469,17 @@ class GlassStyles {
             : Colors.white.withValues(alpha: 0.16),
         width: 1,
       ),
-      // A single, moderate shadow keeps scrolling lists smooth. On web the
-      // blurred shadows are dropped entirely to avoid costly offscreen
-      // rasterisation for every repeated card.
-      boxShadow: kIsWeb
-          ? const []
-          : [
+      // Avoid per-card blurred shadows on scrolling lists/grids to prevent
+      // expensive offscreen rasterisation on every scroll frame.
+      boxShadow: (!kIsWeb && selected && glow != null)
+          ? [
               BoxShadow(
-                color: glow != null
-                    ? glow.withValues(alpha: 0.14)
-                    : Colors.black.withValues(alpha: 0.24),
-                blurRadius: glow != null ? 12 : 8,
-                offset: const Offset(0, 6),
+                color: glow.withValues(alpha: 0.20),
+                blurRadius: 10,
+                offset: const Offset(0, 4),
               ),
-            ],
+            ]
+          : const [],
     );
   }
 

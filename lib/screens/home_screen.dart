@@ -1,5 +1,4 @@
 import 'dart:async';
-import 'dart:ui' as ui;
 import 'package:material_ui/material_ui.dart';
 import 'package:flutter/foundation.dart';
 import 'package:flutter/services.dart';
@@ -14,6 +13,7 @@ import '../utils/screen_wake_lock.dart';
 import '../widgets/channel_card.dart';
 import '../widgets/featured_carousel.dart';
 import '../widgets/glass.dart';
+import '../widgets/vertical_scroll_pass_through.dart';
 import 'guide_screen.dart';
 import 'settings_screen.dart';
 import 'splash_screen.dart';
@@ -56,7 +56,10 @@ class _HomeScreenState extends State<HomeScreen> with WidgetsBindingObserver {
   bool _homeReconnecting = false;
   bool? _homeLastIsPlaying;
   bool _homeLastHasError = false;
-  bool _homeShowControls = true;
+  final ValueNotifier<bool> _homeShowControlsNotifier =
+      ValueNotifier<bool>(true);
+  final ValueNotifier<bool> _showScrollTopNotifier = ValueNotifier<bool>(false);
+  DateTime _lastControlInteraction = DateTime.fromMillisecondsSinceEpoch(0);
   Timer? _homeHideTimer;
   bool _appResumed = true;
   final Set<String> _triedSourceIds = {};
@@ -80,6 +83,7 @@ class _HomeScreenState extends State<HomeScreen> with WidgetsBindingObserver {
         }
       });
     }
+    _scrollCtrl.addListener(_onFeedScroll);
     WidgetsBinding.instance.addPostFrameCallback((_) {
       if (!mounted) return;
       final startup =
@@ -119,7 +123,10 @@ class _HomeScreenState extends State<HomeScreen> with WidgetsBindingObserver {
     }
     _searchCtrl.dispose();
     _searchFocus.dispose();
+    _scrollCtrl.removeListener(_onFeedScroll);
     _scrollCtrl.dispose();
+    _homeShowControlsNotifier.dispose();
+    _showScrollTopNotifier.dispose();
     _disposeHomeVideo();
     ScreenWakeLock.release(this);
     super.dispose();
@@ -156,34 +163,60 @@ class _HomeScreenState extends State<HomeScreen> with WidgetsBindingObserver {
         !v.value.hasError;
   }
 
+  void _onFeedScroll() {
+    if (!_scrollCtrl.hasClients) return;
+    final show = _scrollCtrl.offset > 550;
+    if (_showScrollTopNotifier.value != show) {
+      _showScrollTopNotifier.value = show;
+    }
+  }
+
+  void _scrollToTop() {
+    if (!_scrollCtrl.hasClients) return;
+    HapticFeedback.selectionClick();
+    _scrollCtrl.animateTo(
+      0,
+      duration: const Duration(milliseconds: 360),
+      curve: Curves.easeOutCubic,
+    );
+  }
+
   void _scheduleHideHomeControls() {
     _homeHideTimer?.cancel();
     _homeHideTimer = Timer(const Duration(seconds: 4), () {
       if (mounted && _homeIsActivelyPlaying) {
-        setState(() => _homeShowControls = false);
+        _homeShowControlsNotifier.value = false;
       }
     });
   }
 
   void _onHomeUserInteraction() {
-    if (!_homeShowControls) {
-      setState(() => _homeShowControls = true);
+    final wasHidden = !_homeShowControlsNotifier.value;
+    if (wasHidden) {
+      _homeShowControlsNotifier.value = true;
     }
-    _scheduleHideHomeControls();
+    final now = DateTime.now();
+    if (wasHidden ||
+        now.difference(_lastControlInteraction).inMilliseconds > 500) {
+      _lastControlInteraction = now;
+      _scheduleHideHomeControls();
+    }
   }
 
   void _onHomePointerDown() {
-    if (_homeShowControls) {
+    if (_homeShowControlsNotifier.value) {
+      _lastControlInteraction = DateTime.now();
       _scheduleHideHomeControls();
     }
   }
 
   void _toggleHomeControls() {
     _homeHideTimer?.cancel();
-    if (_homeShowControls) {
-      setState(() => _homeShowControls = false);
+    if (_homeShowControlsNotifier.value) {
+      _homeShowControlsNotifier.value = false;
     } else {
-      setState(() => _homeShowControls = true);
+      _homeShowControlsNotifier.value = true;
+      _lastControlInteraction = DateTime.now();
       _scheduleHideHomeControls();
     }
   }
@@ -217,7 +250,7 @@ class _HomeScreenState extends State<HomeScreen> with WidgetsBindingObserver {
         setState(() {
           _homeIsLoading = false;
           _homeHasError = true;
-          _homeShowControls = true;
+          _homeShowControlsNotifier.value = true;
           _homeErrorMessage = _isBn
               ? 'স্ট্রিম বন্ধ হয়ে গেছে। আবার চালু করতে প্লে চাপুন।'
               : 'Stream stopped. Tap play to reconnect.';
@@ -233,7 +266,7 @@ class _HomeScreenState extends State<HomeScreen> with WidgetsBindingObserver {
         _scheduleHideHomeControls();
       } else {
         _homeHideTimer?.cancel();
-        _homeShowControls = true;
+        _homeShowControlsNotifier.value = true;
       }
       setState(() {});
     }
@@ -254,7 +287,7 @@ class _HomeScreenState extends State<HomeScreen> with WidgetsBindingObserver {
       _homeIsLoading = true;
       _homeHasError = false;
       _homeErrorMessage = '';
-      _homeShowControls = true;
+      _homeShowControlsNotifier.value = true;
       _homeIsYouTubeMode = false;
       _homeYtController = null;
     });
@@ -424,7 +457,7 @@ class _HomeScreenState extends State<HomeScreen> with WidgetsBindingObserver {
     _homeHideTimer?.cancel();
     setState(() {
       _homeIsFullscreen = next;
-      _homeShowControls = true;
+      _homeShowControlsNotifier.value = true;
     });
     _syncWakelock();
     _scheduleHideHomeControls();
@@ -479,7 +512,7 @@ class _HomeScreenState extends State<HomeScreen> with WidgetsBindingObserver {
       await v.pause();
       if (mounted && _homeVideo == v) {
         _homeHideTimer?.cancel();
-        setState(() => _homeShowControls = true);
+        _homeShowControlsNotifier.value = true;
       }
       _syncWakelock();
       return;
@@ -676,7 +709,12 @@ class _HomeScreenState extends State<HomeScreen> with WidgetsBindingObserver {
       ),
       label: Text(cat.label(isBn)),
       selected: selected,
-      onSelected: (_) => setState(() => _category = cat),
+      onSelected: (_) {
+        if (!selected) {
+          HapticFeedback.selectionClick();
+          setState(() => _category = cat);
+        }
+      },
       selectedColor: AppColors.accent.withValues(alpha: 0.92),
       backgroundColor: Colors.white.withValues(alpha: 0.08),
       disabledColor: Colors.white.withValues(alpha: 0.05),
@@ -846,13 +884,7 @@ class _HomeScreenState extends State<HomeScreen> with WidgetsBindingObserver {
         ),
         child: child,
       );
-      if (!liquidGlass || kIsWeb) return bar;
-      return ClipRect(
-        child: BackdropFilter(
-          filter: ui.ImageFilter.blur(sigmaX: 14, sigmaY: 14),
-          child: bar,
-        ),
-      );
+      return bar;
     }
 
     final Widget content = Listener(
@@ -911,15 +943,17 @@ class _HomeScreenState extends State<HomeScreen> with WidgetsBindingObserver {
                             ? WebViewWidget(controller: _homeYtController!)
                             : _homeVideo != null &&
                                     _homeVideo!.value.isInitialized
-                                ? Center(
-                                    child: AspectRatio(
-                                      aspectRatio:
-                                          _homeVideo!.value.aspectRatio > 0
-                                              ? _homeVideo!.value.aspectRatio
-                                              : 16 / 9,
-                                      child: VideoPlayer(
-                                        _homeVideo!,
-                                        key: _homeVideoKey,
+                                ? RepaintBoundary(
+                                    child: Center(
+                                      child: AspectRatio(
+                                        aspectRatio:
+                                            _homeVideo!.value.aspectRatio > 0
+                                                ? _homeVideo!.value.aspectRatio
+                                                : 16 / 9,
+                                        child: VideoPlayer(
+                                          _homeVideo!,
+                                          key: _homeVideoKey,
+                                        ),
                                       ),
                                     ),
                                   )
@@ -951,12 +985,17 @@ class _HomeScreenState extends State<HomeScreen> with WidgetsBindingObserver {
                     ),
                   ),
                 ),
-              AnimatedOpacity(
-                opacity: _homeShowControls || _homeHasError ? 1 : 0,
-                duration: const Duration(milliseconds: 180),
-                child: IgnorePointer(
-                  ignoring: !_homeShowControls && !_homeHasError,
-                  child: Stack(
+              ValueListenableBuilder<bool>(
+                valueListenable: _homeShowControlsNotifier,
+                builder: (context, showControls, child) => AnimatedOpacity(
+                  opacity: showControls || _homeHasError ? 1 : 0,
+                  duration: const Duration(milliseconds: 180),
+                  child: IgnorePointer(
+                    ignoring: !showControls && !_homeHasError,
+                    child: child!,
+                  ),
+                ),
+                child: Stack(
                     children: [
                       // Top bar overlay
                         Positioned(
@@ -1107,7 +1146,6 @@ class _HomeScreenState extends State<HomeScreen> with WidgetsBindingObserver {
                         ),
                     ],
                   ),
-                ),
               ),
             ],
           ),
@@ -1151,21 +1189,13 @@ class _HomeScreenState extends State<HomeScreen> with WidgetsBindingObserver {
                   ),
                 ],
         ),
-        clipBehavior: Clip.antiAlias,
+        clipBehavior: Clip.hardEdge,
         child: ClipRRect(
           borderRadius: BorderRadius.circular(radius - 4),
-          child: kIsWeb
-              ? ColoredBox(
-                  color: const Color(0xE6070B14),
-                  child: content,
-                )
-              : BackdropFilter(
-                  filter: ui.ImageFilter.blur(sigmaX: 20, sigmaY: 20),
-                  child: ColoredBox(
-                    color: const Color(0xB3070B14),
-                    child: content,
-                  ),
-                ),
+          child: ColoredBox(
+            color: const Color(0xE6070B14),
+            child: content,
+          ),
         ),
       );
     }
@@ -1396,12 +1426,18 @@ class _HomeScreenState extends State<HomeScreen> with WidgetsBindingObserver {
                                               child: CircularProgressIndicator(
                                                   color: AppColors.accent)),
                         ),
-                        AnimatedOpacity(
-                          opacity: _homeShowControls || _homeHasError ? 1 : 0,
-                          duration: const Duration(milliseconds: 180),
-                          child: IgnorePointer(
-                            ignoring: !_homeShowControls && !_homeHasError,
-                            child: Stack(
+                        ValueListenableBuilder<bool>(
+                          valueListenable: _homeShowControlsNotifier,
+                          builder: (context, showControls, child) =>
+                              AnimatedOpacity(
+                            opacity: showControls || _homeHasError ? 1 : 0,
+                            duration: const Duration(milliseconds: 180),
+                            child: IgnorePointer(
+                              ignoring: !showControls && !_homeHasError,
+                              child: child!,
+                            ),
+                          ),
+                          child: Stack(
                               children: [
                                 Positioned(
                                   top: 0,
@@ -1519,7 +1555,6 @@ class _HomeScreenState extends State<HomeScreen> with WidgetsBindingObserver {
                                 ),
                               ],
                             ),
-                          ),
                         ),
                       ],
                     ),
@@ -1547,6 +1582,12 @@ class _HomeScreenState extends State<HomeScreen> with WidgetsBindingObserver {
                 .clamp(4, 7)
                 .toInt()
             : (screenWidth >= 600 ? 4 : 3);
+        final gridSpacing = isDesktop ? 14.0 : 12.0;
+        final gridTileWidth = (contentWidth -
+                gutter * 2 -
+                gridSpacing * (crossAxisCount - 1)) /
+            crossAxisCount;
+        final gridCompact = gridTileWidth < 118;
         final gridAspectRatio =
             isDesktop ? 1.10 : (screenWidth >= 600 ? 1.0 : 0.92);
         // Every inline player uses the rounded, inset liquid-glass card.
@@ -1596,6 +1637,8 @@ class _HomeScreenState extends State<HomeScreen> with WidgetsBindingObserver {
                 ),
                 child: CustomScrollView(
                   controller: _scrollCtrl,
+                  physics: const AlwaysScrollableScrollPhysics(),
+                  scrollCacheExtent: const ScrollCacheExtent.pixels(600),
                   slivers: [
                     SliverAppBar(
                       floating: true,
@@ -1605,7 +1648,10 @@ class _HomeScreenState extends State<HomeScreen> with WidgetsBindingObserver {
                       backgroundColor: Colors.transparent,
                       surfaceTintColor: Colors.transparent,
                       elevation: 0,
-                      flexibleSpace: const GlassBarBackground(),
+                      flexibleSpace: const GlassBarBackground(
+                        blur: 0,
+                        tint: Color(0xD9070B14),
+                      ),
                       centerTitle: false,
                       titleSpacing: isDesktop ? gutter : 12,
                       title: Row(
@@ -1769,27 +1815,19 @@ class _HomeScreenState extends State<HomeScreen> with WidgetsBindingObserver {
                       SliverPersistentHeader(
                         pinned: !isDesktop,
                         delegate: _InlinePlayerHeaderDelegate(
-                          child: GlassBarBackground(
-                            blur: 14,
-                            tint: const Color(0x80070B14),
-                            border: Border.all(
-                              color: Colors.transparent,
-                              width: 0,
+                          child: Padding(
+                            padding: EdgeInsets.fromLTRB(
+                              inlinePlayerSideInset,
+                              6,
+                              inlinePlayerSideInset,
+                              12,
                             ),
-                            child: Padding(
-                              padding: EdgeInsets.fromLTRB(
-                                inlinePlayerSideInset,
-                                6,
-                                inlinePlayerSideInset,
-                                12,
-                              ),
-                              child: _buildHomeInlinePlayer(
-                                height: inlinePlayerHeight,
-                                radius: isDesktop
-                                    ? 22
-                                    : (useSplitHome ? 20 : 26),
-                                liquidGlass: true,
-                              ),
+                            child: _buildHomeInlinePlayer(
+                              height: inlinePlayerHeight,
+                              radius: isDesktop
+                                  ? 22
+                                  : (useSplitHome ? 20 : 26),
+                              liquidGlass: true,
                             ),
                           ),
                           extent: inlinePlayerHeight + 18,
@@ -1810,16 +1848,26 @@ class _HomeScreenState extends State<HomeScreen> with WidgetsBindingObserver {
                                 )
                               : SizedBox(
                                   height: 40,
-                                  child: ListView.separated(
+                                  child: ListView.builder(
                                     scrollDirection: Axis.horizontal,
                                     padding: const EdgeInsets.symmetric(
                                         horizontal: 16),
                                     itemCount: CategoryId.values.length,
-                                    separatorBuilder: (_, __) =>
-                                        const SizedBox(width: 8),
                                     itemBuilder: (_, index) =>
-                                        _buildCategoryChip(
-                                            CategoryId.values[index], isBn),
+                                        VerticalScrollPassThrough(
+                                      child: Padding(
+                                        padding: EdgeInsets.only(
+                                          right: index <
+                                                  CategoryId.values.length - 1
+                                              ? 8
+                                              : 0,
+                                        ),
+                                        child: _buildCategoryChip(
+                                          CategoryId.values[index],
+                                          isBn,
+                                        ),
+                                      ),
+                                    ),
                                   ),
                                 ),
                         ),
@@ -1989,13 +2037,23 @@ class _HomeScreenState extends State<HomeScreen> with WidgetsBindingObserver {
                               const SizedBox(height: 10),
                               SizedBox(
                                 height: 32,
-                                child: ListView.separated(
+                                child: ListView.builder(
                                   scrollDirection: Axis.horizontal,
                                   itemCount: countries.length,
-                                  separatorBuilder: (_, __) =>
-                                      SizedBox(width: isDesktop ? 8 : 6),
                                   itemBuilder: (_, idx) =>
-                                      _buildCountryChip(countries[idx], isBn),
+                                      VerticalScrollPassThrough(
+                                    child: Padding(
+                                      padding: EdgeInsets.only(
+                                        right: idx < countries.length - 1
+                                            ? (isDesktop ? 8 : 6)
+                                            : 0,
+                                      ),
+                                      child: _buildCountryChip(
+                                        countries[idx],
+                                        isBn,
+                                      ),
+                                    ),
+                                  ),
                                 ),
                               ),
                             ],
@@ -2051,6 +2109,7 @@ class _HomeScreenState extends State<HomeScreen> with WidgetsBindingObserver {
                             listSidePad, 0, listSidePad, isDesktop ? 48 : 108),
                         sliver: SliverList.separated(
                           itemCount: items.length,
+                          addAutomaticKeepAlives: false,
                           separatorBuilder: (_, __) =>
                               SizedBox(height: isDesktop ? 12 : 10),
                           itemBuilder: (context, index) {
@@ -2078,12 +2137,14 @@ class _HomeScreenState extends State<HomeScreen> with WidgetsBindingObserver {
                                 channel: ch,
                                 isBangla: isBn,
                                 isFavorite: _ctrl.isFavorite(ch.id),
+                                compact: gridCompact,
                                 onTap: () => _playOnHomeScreen(ch, items),
                                 onToggleFavorite: () =>
                                     _ctrl.toggleFavorite(ch.id),
                               );
                             },
                             childCount: items.length,
+                            addAutomaticKeepAlives: false,
                           ),
                           gridDelegate:
                               SliverGridDelegateWithFixedCrossAxisCount(
@@ -2171,8 +2232,37 @@ class _HomeScreenState extends State<HomeScreen> with WidgetsBindingObserver {
                   ],
                 )
               : null,
+          floatingActionButton: (_tabIndex == 0 || _tabIndex == 2)
+              ? ValueListenableBuilder<bool>(
+                  valueListenable: _showScrollTopNotifier,
+                  builder: (context, show, child) => IgnorePointer(
+                    ignoring: !show,
+                    child: AnimatedOpacity(
+                      opacity: show ? 1 : 0,
+                      duration: const Duration(milliseconds: 200),
+                      child: child,
+                    ),
+                  ),
+                  child: FloatingActionButton.small(
+                    heroTag: 'scroll-to-top',
+                    tooltip: isBn ? 'উপরে যান' : 'Back to top',
+                    backgroundColor: const Color(0xE6141D30),
+                    foregroundColor: Colors.white,
+                    elevation: 2,
+                    shape: RoundedRectangleBorder(
+                      borderRadius: BorderRadius.circular(14),
+                      side: BorderSide(
+                        color: Colors.white.withValues(alpha: 0.18),
+                      ),
+                    ),
+                    onPressed: _scrollToTop,
+                    child: const Icon(Icons.keyboard_arrow_up_rounded),
+                  ),
+                )
+              : null,
           bottomNavigationBar: GlassBarBackground(
-            blur: 12,
+            blur: 0,
+            tint: const Color(0xE0070B14),
             border: Border(
               top: BorderSide(
                 color: Colors.white.withValues(alpha: 0.12),
@@ -2338,21 +2428,30 @@ class _HorizontalChannelRail extends StatelessWidget {
           const SizedBox(height: 8),
           SizedBox(
             height: railHeight,
-            child: ListView.separated(
+            child: ListView.builder(
               scrollDirection: Axis.horizontal,
+              scrollCacheExtent: const ScrollCacheExtent.pixels(300),
+              addAutomaticKeepAlives: false,
               padding: EdgeInsets.symmetric(horizontal: gutter),
               itemCount: channels.length,
-              separatorBuilder: (_, __) => SizedBox(width: isDesktop ? 12 : 10),
               itemBuilder: (context, index) {
                 final ch = channels[index];
-                return SizedBox(
-                  width: cardWidth,
-                  child: ChannelRailCard(
-                    channel: ch,
-                    isBangla: isBangla,
-                    isFavorite: isFavorite(ch.id),
-                    onTap: () => onPlay(ch),
-                    onToggleFavorite: () => onToggleFavorite(ch.id),
+                final gap = index < channels.length - 1
+                    ? (isDesktop ? 12.0 : 10.0)
+                    : 0.0;
+                return VerticalScrollPassThrough(
+                  child: Padding(
+                    padding: EdgeInsets.only(right: gap),
+                    child: SizedBox(
+                      width: cardWidth,
+                      child: ChannelRailCard(
+                        channel: ch,
+                        isBangla: isBangla,
+                        isFavorite: isFavorite(ch.id),
+                        onTap: () => onPlay(ch),
+                        onToggleFavorite: () => onToggleFavorite(ch.id),
+                      ),
+                    ),
                   ),
                 );
               },
@@ -2382,7 +2481,7 @@ class _DesktopHeroPanel extends StatelessWidget {
     return GlassPanel(
       height: 255,
       borderRadius: 24,
-      blur: 12,
+      blur: 0,
       padding: const EdgeInsets.fromLTRB(16, 14, 12, 12),
       child: Column(
         crossAxisAlignment: CrossAxisAlignment.start,

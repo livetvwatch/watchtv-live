@@ -18,6 +18,7 @@ class SettingsScreen extends StatelessWidget {
       child: ConstrainedBox(
         constraints: const BoxConstraints(maxWidth: 1080),
         child: ListView(
+          scrollCacheExtent: const ScrollCacheExtent.pixels(400),
           padding: const EdgeInsets.fromLTRB(16, 8, 16, 96),
           children: [
             _SectionTitle(isBn ? 'সাধারণ ও প্লেয়ার' : 'General & Player'),
@@ -253,15 +254,19 @@ class _UpdateCheckTileState extends State<_UpdateCheckTile> {
           context,
           update: update,
           currentBuild: result.currentBuild,
+          currentVersion: result.currentVersion,
           isBangla: isBn,
         );
       } else {
+        final curLabel = result.currentVersion.trim().isNotEmpty
+            ? 'v${result.currentVersion.trim()}'
+            : 'build ${result.currentBuild}';
         ScaffoldMessenger.of(context).showSnackBar(
           SnackBar(
             content: Text(
               isBn
-                  ? 'আপনি সর্বশেষ ভার্সনে আছেন (build ${result.currentBuild})।'
-                  : 'You are on the latest version (build ${result.currentBuild}).',
+                  ? 'আপনি সর্বশেষ ভার্সনে আছেন ($curLabel)।'
+                  : 'You are on the latest version ($curLabel).',
             ),
           ),
         );
