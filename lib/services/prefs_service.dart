@@ -1,6 +1,18 @@
 import 'dart:convert';
+import 'package:flutter/foundation.dart' show compute;
 import 'package:shared_preferences/shared_preferences.dart';
 import '../models/channel.dart';
+import 'channel_repository.dart';
+
+List<Channel> _decodeCustomChannels(String raw) {
+  final decoded = jsonDecode(raw) as List<dynamic>;
+  return decoded
+      .whereType<Map<String, dynamic>>()
+      .map(Channel.fromJson)
+      .toList();
+}
+
+String _encodeCustomChannels(List<Map<String, dynamic>> raw) => jsonEncode(raw);
 
 class PrefsService {
   static const String _favoritesKey = 'watchtv_favorites';
@@ -10,8 +22,6 @@ class PrefsService {
   static const String _autoFailoverKey = 'watchtv_auto_failover';
   static const String _useListViewKey = 'watchtv_use_list_view';
   static const String _defaultAspectKey = 'watchtv_default_aspect';
-  static const String _bdixCacheKey = 'watchtv_bdix_cache_v1';
-  static const String _bdixCacheTimeKey = 'watchtv_bdix_cache_time_v1';
 
   Future<Set<String>> loadFavorites() async {
     final prefs = await SharedPreferences.getInstance();
@@ -78,11 +88,7 @@ class PrefsService {
     final raw = prefs.getString(_customChannelsKey);
     if (raw == null || raw.isEmpty) return [];
     try {
-      final decoded = jsonDecode(raw) as List<dynamic>;
-      return decoded
-          .whereType<Map<String, dynamic>>()
-          .map(Channel.fromJson)
-          .toList();
+      return await compute(_decodeCustomChannels, raw);
     } catch (_) {
       return [];
     }
@@ -90,13 +96,15 @@ class PrefsService {
 
   Future<void> saveCustomChannels(List<Channel> channels) async {
     final prefs = await SharedPreferences.getInstance();
-    final encoded = jsonEncode(channels.map((c) => c.toJson()).toList());
+    final payload = channels.map((c) => c.toJson()).toList();
+    final encoded = await compute(_encodeCustomChannels, payload);
     await prefs.setString(_customChannelsKey, encoded);
   }
 
   Future<void> clearPlaylistCache() async {
     final prefs = await SharedPreferences.getInstance();
-    await prefs.remove(_bdixCacheKey);
-    await prefs.remove(_bdixCacheTimeKey);
+    await prefs.remove(ChannelRepository.cacheKey);
+    await prefs.remove(ChannelRepository.cacheTimeKey);
+    await prefs.remove(ChannelRepository.cacheEtagKey);
   }
 }

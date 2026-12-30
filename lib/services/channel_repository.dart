@@ -1,15 +1,29 @@
 import 'dart:convert';
+import 'package:flutter/foundation.dart' show compute;
 import 'package:flutter/services.dart';
 import 'package:http/http.dart' as http;
 import 'package:shared_preferences/shared_preferences.dart';
 import '../models/channel.dart';
 import 'm3u_parser.dart';
 
+List<Channel> _decodeChannelsJson(String raw) {
+  final decoded = jsonDecode(raw) as List<dynamic>;
+  return decoded
+      .whereType<Map<String, dynamic>>()
+      .map(Channel.fromJson)
+      .toList();
+}
+
+List<Channel> _parseM3uIsolate(String raw) => M3uParser.parse(raw);
+
 class ChannelRepository {
   static const String bdixPlaylistUrl =
       'https://raw.githubusercontent.com/saeidrahmanbd/BDIX-IPTV/main/IPTV-Playlist.m3u';
-  static const String _cacheKey = 'watchtv_bdix_cache_v3';
-  static const String _cacheTimeKey = 'watchtv_bdix_cache_time_v3';
+  static const String cacheKey = 'watchtv_bdix_cache_v3';
+  static const String cacheTimeKey = 'watchtv_bdix_cache_time_v3';
+  static const String cacheEtagKey = 'watchtv_bdix_etag_v3';
+
+// Reference from PrefsService.clearPlaylistCache() instead of stale *_v1 keys.
 
   static const List<String> _excludedKeywords = [
     'madani',
@@ -20,49 +34,58 @@ class ChannelRepository {
     'alsunnahalnabawiyah',
   ];
 
-  /// Loads curated offline channels shipped in assets/channels.json.
+  /// Loads curated offline channels shipped in assets/channels.json off the UI thread.
   Future<List<Channel>> loadCuratedChannels() async {
     final raw = await rootBundle.loadString('assets/channels.json');
-    final decoded = jsonDecode(raw) as List<dynamic>;
-    return decoded
-        .whereType<Map<String, dynamic>>()
-        .map(Channel.fromJson)
-        .toList();
+    return compute(_decodeChannelsJson, raw);
   }
 
-  /// Syncs the extended BDIX IPTV M3U playlist, filters out broken/expired stream links,
-  /// and merges cleanly with curated channels.
+  /// Syncs the extended BDIX IPTV M3U playlist using stale-while-revalidate
+  /// caching + ETag conditional requests, filters broken links, and merges cleanly.
   Future<List<Channel>> syncWithGitHubPlaylist(
     List<Channel> curated, {
     bool forceRefresh = false,
   }) async {
     final prefs = await SharedPreferences.getInstance();
-    String? rawM3u;
+    String? rawM3u = prefs.getString(cacheKey);
 
-    final lastSyncMs = prefs.getInt(_cacheTimeKey) ?? 0;
+    final lastSyncMs = prefs.getInt(cacheTimeKey) ?? 0;
     final age = DateTime.now().millisecondsSinceEpoch - lastSyncMs;
     const sixHoursMs = 6 * 60 * 60 * 1000;
 
-    if (!forceRefresh && age < sixHoursMs) {
-      rawM3u = prefs.getString(_cacheKey);
-    }
+    final shouldFetch =
+        forceRefresh || rawM3u == null || rawM3u.isEmpty || age >= sixHoursMs;
 
-    if (rawM3u == null || rawM3u.isEmpty) {
+    if (shouldFetch) {
       try {
+        final cachedEtag = forceRefresh ? null : prefs.getString(cacheEtagKey);
         final response = await http
-            .get(Uri.parse(bdixPlaylistUrl))
+            .get(
+              Uri.parse(bdixPlaylistUrl),
+              headers: cachedEtag != null && cachedEtag.isNotEmpty
+                  ? {'If-None-Match': cachedEtag}
+                  : const {},
+            )
             .timeout(const Duration(seconds: 12));
-        if (response.statusCode == 200 && response.body.isNotEmpty) {
-          rawM3u = response.body;
-          await prefs.setString(_cacheKey, rawM3u);
+        if (response.statusCode == 304) {
           await prefs.setInt(
-            _cacheTimeKey,
+            cacheTimeKey,
+            DateTime.now().millisecondsSinceEpoch,
+          );
+        } else if (response.statusCode == 200 && response.body.isNotEmpty) {
+          rawM3u = response.body;
+          await prefs.setString(cacheKey, rawM3u);
+          final newEtag = response.headers['etag'];
+          if (newEtag != null && newEtag.isNotEmpty) {
+            await prefs.setString(cacheEtagKey, newEtag);
+          }
+          await prefs.setInt(
+            cacheTimeKey,
             DateTime.now().millisecondsSinceEpoch,
           );
         }
       } catch (_) {
         // Fall back to cached copy if offline.
-        rawM3u = prefs.getString(_cacheKey);
       }
     }
 
@@ -71,7 +94,7 @@ class ChannelRepository {
     }
 
     try {
-      final parsedChannels = M3uParser.parse(rawM3u);
+      final parsedChannels = await compute(_parseM3uIsolate, rawM3u);
       return _mergeM3uChannels(curated, parsedChannels);
     } catch (_) {
       return curated;

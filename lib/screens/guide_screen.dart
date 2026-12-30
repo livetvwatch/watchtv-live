@@ -131,16 +131,23 @@ class _GuideCard extends StatelessWidget {
       fillAlpha: 0.05,
       glowColor: ch.parsedColor,
       padding: const EdgeInsets.all(14),
-      onTap: () => Navigator.of(context).push(
-        MaterialPageRoute(
-          builder: (_) => PlayerScreen(
-            controller: controller,
-            initialChannel: ch,
-            playlist:
-                controller.allChannels.where((c) => c.epg.isNotEmpty).toList(),
-          ),
-        ),
-      ),
+      onTap: () {
+          // Pause home video when opening PlayerScreen to avoid two simultaneous players
+          controller.pauseHomeVideo();
+          Navigator.of(context).push(
+            MaterialPageRoute(
+              builder: (_) => PlayerScreen(
+                controller: controller,
+                initialChannel: ch,
+                playlist:
+                    controller.allChannels.where((c) => c.epg.isNotEmpty).toList(),
+              ),
+            ),
+          ).then((_) {
+            // Resume home video when PlayerScreen is popped
+            controller.resumeHomeVideo();
+          });
+        },
       child: Column(
         crossAxisAlignment: CrossAxisAlignment.start,
         children: [

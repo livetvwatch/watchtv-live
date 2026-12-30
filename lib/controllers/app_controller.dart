@@ -1,5 +1,7 @@
 import 'dart:async';
 import 'package:flutter/foundation.dart';
+import 'package:flutter/material.dart';
+import 'package:video_player/video_player.dart';
 import 'package:http/http.dart' as http;
 import '../models/channel.dart';
 import '../services/channel_repository.dart';
@@ -62,6 +64,11 @@ class AppController extends ChangeNotifier {
   bool _autoFailover = true;
   bool _useListView = false;
   AspectMode _defaultAspect = AspectMode.fit;
+
+  VideoPlayerController? _homeVideo;
+  bool _homeIsMuted = kIsWeb;
+  double _homeVolume = 1.0;
+  int _homeInitToken = 0;
 
   bool _loading = true;
   bool _syncing = false;
@@ -209,7 +216,7 @@ class AppController extends ChangeNotifier {
     }
     notifyListeners();
 
-    await _syncInternal(curated, forceRefresh: true);
+    await _syncInternal(curated, forceRefresh: false);
   }
 
   Future<int> refreshPlaylist() async {
@@ -342,6 +349,15 @@ class AppController extends ChangeNotifier {
   Future<void> clearPlaylistCache() async {
     await _prefs.clearPlaylistCache();
     await refreshPlaylist();
+  }
+
+  void pauseHomeVideo() {
+    _homeVideo?.pause();
+  }
+
+  void resumeHomeVideo() {
+    _homeVideo?.play();
+    notifyListeners();
   }
 
   /// Downloads and parses a remote M3U/M3U8 IPTV playlist URL, merging valid entries locally.

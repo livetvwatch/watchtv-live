@@ -35,6 +35,7 @@ class HomeScreen extends StatefulWidget {
 class _HomeScreenState extends State<HomeScreen> with WidgetsBindingObserver {
   final _searchCtrl = TextEditingController();
   final _searchFocus = FocusNode();
+  final _searchDebounce = ValueNotifier<bool>(false);
   final _scrollCtrl = ScrollController();
 
   CategoryId _category = CategoryId.all;
@@ -683,6 +684,19 @@ class _HomeScreenState extends State<HomeScreen> with WidgetsBindingObserver {
     }).toList();
   }
 
+  void _debounceSearch() {
+    if (_searchDebounce.value) return;
+    _searchDebounce.value = true;
+    Timer(const Duration(milliseconds: 150), () {
+      if (mounted) {
+        setState(() {
+          _filteredChannels();
+        });
+      }
+      _searchDebounce.value = false;
+    });
+  }
+
   bool _isSonyTenChannel(Channel ch) {
     final text = '${ch.id} ${ch.name}'.toLowerCase();
     return text.contains('sony') && text.contains('ten');
@@ -794,7 +808,10 @@ class _HomeScreenState extends State<HomeScreen> with WidgetsBindingObserver {
       child: TextField(
         controller: _searchCtrl,
         focusNode: _searchFocus,
-        onChanged: (_) => setState(() {}),
+        onChanged: (_) {
+          _searchDebounce.value = !_searchDebounce.value;
+          _debounceSearch();
+        },
         style: const TextStyle(color: Colors.white, fontSize: 13.5),
         textAlignVertical: TextAlignVertical.center,
         decoration: InputDecoration(

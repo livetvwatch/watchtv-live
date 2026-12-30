@@ -39,6 +39,7 @@ class _PlayerScreenState extends State<PlayerScreen>
   late List<StreamSource> _playableSources;
   late List<StreamSource> _youtubeSources;
   int _sourceIndex = 0;
+  int _initToken = 0;
 
   bool _isLoading = true;
   bool _hasError = false;
@@ -95,6 +96,11 @@ class _PlayerScreenState extends State<PlayerScreen>
     _appResumed = resumed;
     if (resumed) {
       ScreenWakeLock.reapply();
+      if (!_hasError && _wakeAllowed) {
+        _video?.play();
+      }
+    } else if (!_hasError && _wakeAllowed) {
+      _video?.pause();
     }
     if (changed) {
       _syncWakelock();
@@ -361,6 +367,7 @@ class _PlayerScreenState extends State<PlayerScreen>
     if (index < 0 || index >= _playableSources.length) return;
     _ytTimeoutTimer?.cancel();
     _triedSourceIds.add(_playableSources[index].id);
+    final token = ++_initToken;
     setState(() {
       _sourceIndex = index;
       _isYouTubeMode = false;
@@ -387,7 +394,8 @@ class _PlayerScreenState extends State<PlayerScreen>
 
     final video = VideoPlayerController.networkUrl(
       uri,
-      httpHeaders: headers,
+        formatHint: uri.path.toLowerCase().endsWith('.m3u8') ? null : VideoFormat.hls,
+        httpHeaders: kIsWeb ? const {} : headers,
       videoPlayerOptions: VideoPlayerOptions(mixWithOthers: false),
     );
     _video = video;
@@ -395,7 +403,10 @@ class _PlayerScreenState extends State<PlayerScreen>
 
     try {
       await video.initialize().timeout(const Duration(seconds: 14));
-      if (!mounted || _video != video) return;
+        if (!mounted || token != _initToken || _video != video) {
+          await video.dispose();
+          return;
+        }
       await video.setVolume(_isMuted ? 0 : _volume);
       await video.play();
       setState(() {
@@ -406,7 +417,7 @@ class _PlayerScreenState extends State<PlayerScreen>
       _syncWakelock();
       _scheduleHideControls();
     } catch (_) {
-      if (!mounted || _video != video) return;
+        if (!mounted || token != _initToken || _video != video) return;
       if (autoFailover) {
         _tryNextAvailableSource(source.id);
       } else {

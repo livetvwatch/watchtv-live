@@ -1,12 +1,11 @@
-
 name: WatchTV Auto Release & Deploy
 
 on:
   push:
     branches:
       - main
-    tags:
-      - 'v*'
+    paths-ignore:
+      - '**.md'
   workflow_dispatch:
 
 permissions:
@@ -47,7 +46,7 @@ jobs:
       - name: Install dependencies
         run: flutter pub get
 
-      # 5. Determine Release Version
+      # 5. Determine Release Version (Auto-increment unique tag)
       - name: Determine Release Version
         id: version
         shell: bash
@@ -55,15 +54,9 @@ jobs:
           PUBSPEC_VERSION="$(grep -E '^version:' pubspec.yaml | head -n 1 | sed -E 's/^version:[[:space:]]*([^+[:space:]]+).*/\1/')"
           BUILD_NUMBER="${GITHUB_RUN_NUMBER}"
 
-          if [[ "$GITHUB_REF" == refs/tags/v* ]]; then
-            VERSION_NAME="${GITHUB_REF_NAME#v}"
-            RELEASE_TAG="$GITHUB_REF_NAME"
-          else
-            VERSION_NAME="${PUBSPEC_VERSION:-1.0.0}"
-            RELEASE_TAG="v${VERSION_NAME}"
-          fi
-
-          RELEASE_NAME="WatchTV v${VERSION_NAME}"
+          VERSION_NAME="${PUBSPEC_VERSION:-1.0.0}"
+          RELEASE_TAG="v${VERSION_NAME}-b${BUILD_NUMBER}"
+          RELEASE_NAME="WatchTV v${VERSION_NAME} (Build ${BUILD_NUMBER})"
 
           echo "version_name=$VERSION_NAME" >> "$GITHUB_OUTPUT"
           echo "release_tag=$RELEASE_TAG" >> "$GITHUB_OUTPUT"
@@ -74,7 +67,23 @@ jobs:
           echo "Release Tag: $RELEASE_TAG"
           echo "Release Name: $RELEASE_NAME"
 
-      # 6. Build Android APK
+      # 6. Auto-create & Push Git Tag
+      - name: Create and Push Git Tag
+        shell: bash
+        env:
+          RELEASE_TAG: ${{ steps.version.outputs.release_tag }}
+          RELEASE_NAME: ${{ steps.version.outputs.release_name }}
+        run: |
+          git config user.name "github-actions[bot]"
+          git config user.email "41898282+github-actions[bot]@users.noreply.github.com"
+          if git rev-parse "$RELEASE_TAG" >/dev/null 2>&1; then
+            echo "Tag $RELEASE_TAG already exists, skipping tag push."
+          else
+            git tag -a "$RELEASE_TAG" -m "$RELEASE_NAME"
+            git push origin "$RELEASE_TAG"
+          fi
+
+      # 7. Build Android APK
       - name: Build Android APK (Release)
         env:
           LINT_PRINT_STACKTRACE: "true"
@@ -84,26 +93,26 @@ jobs:
             --build-name=${{ steps.version.outputs.version_name }} \
             --build-number=${{ steps.version.outputs.build_number }}
 
-      # 7. Rename APK
+      # 8. Rename APK
       - name: Rename Android APK
         run: |
           mv build/app/outputs/flutter-apk/app-release.apk \
              build/app/outputs/flutter-apk/watchtv_official.apk
 
-      # 8. Build Flutter Web
+      # 9. Build Flutter Web
       - name: Build Web (Release)
         run: |
           flutter build web --release \
             --build-name=${{ steps.version.outputs.version_name }} \
             --build-number=${{ steps.version.outputs.build_number }}
 
-      # 9. Package Web Release
+      # 10. Package Web Release
       - name: Package Web Release
         run: |
           cd build/web
           zip -r ../web-release.zip .
 
-      # 10. Generate Professional Release Notes
+      # 11. Generate Professional Release Notes
       - name: Generate Release Notes
         shell: bash
         env:
@@ -152,12 +161,12 @@ jobs:
 
           ### Release Details
 
-          - **Version:** \`v${VERSION_NAME}\`
+          - **Version:** \`${RELEASE_TAG}\`
           - **Released:** \`${RELEASE_DATE}\`
           - **APK SHA-256:** \`${APK_SHA256}\`
           EOF
 
-      # 11. Create GitHub Release
+      # 12. Create GitHub Release
       - name: Create GitHub Release & Upload Assets
         uses: softprops/action-gh-release@v2
         with:
@@ -174,7 +183,7 @@ jobs:
         env:
           GITHUB_TOKEN: ${{ secrets.GITHUB_TOKEN }}
 
-      # 11. Check Cloudflare Credentials
+      # 13. Check Cloudflare Credentials
       - name: Check Cloudflare credentials
         id: cf_check
         env:
@@ -188,7 +197,7 @@ jobs:
             echo "::warning::Cloudflare credentials missing. Deployment skipped."
           fi
 
-      # 12. Deploy Web to Cloudflare Pages
+      # 14. Deploy Web to Cloudflare Pages
       - name: Deploy Web to Cloudflare Pages
         if: steps.cf_check.outputs.enabled == 'true'
         env:
