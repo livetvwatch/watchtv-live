@@ -1,4 +1,5 @@
 import 'dart:async';
+import 'dart:ui' as ui;
 import 'package:material_ui/material_ui.dart';
 import 'package:flutter/foundation.dart';
 import 'package:flutter/services.dart';
@@ -804,31 +805,57 @@ class _HomeScreenState extends State<HomeScreen> with WidgetsBindingObserver {
   Widget _buildHomeInlinePlayer({
     required double height,
     required double radius,
+    bool liquidGlass = false,
   }) {
-    return Container(
-      height: height,
-      decoration: BoxDecoration(
-        color: Colors.black,
-        borderRadius: BorderRadius.circular(radius),
-        border: Border.all(
-          color: Colors.white.withValues(alpha: 0.18),
-          width: 1,
+    Widget controlBar({
+      required bool isTop,
+      required EdgeInsets padding,
+      required Widget child,
+    }) {
+      final bar = Container(
+        padding: padding,
+        decoration: BoxDecoration(
+          gradient: LinearGradient(
+            begin: isTop ? Alignment.topCenter : Alignment.bottomCenter,
+            end: isTop ? Alignment.bottomCenter : Alignment.topCenter,
+            colors: liquidGlass
+                ? const [
+                    Color(0xC7070B14),
+                    Color(0x66070B14),
+                    Colors.transparent,
+                  ]
+                : [
+                    Colors.black.withValues(alpha: 0.85),
+                    Colors.transparent,
+                  ],
+          ),
+          border: liquidGlass
+              ? Border(
+                  bottom: isTop
+                      ? BorderSide(
+                          color: Colors.white.withValues(alpha: 0.12),
+                        )
+                      : BorderSide.none,
+                  top: isTop
+                      ? BorderSide.none
+                      : BorderSide(
+                          color: Colors.white.withValues(alpha: 0.10),
+                        ),
+                )
+              : null,
         ),
-        boxShadow: [
-          BoxShadow(
-            color: Colors.black.withValues(alpha: 0.55),
-            blurRadius: 24,
-            offset: const Offset(0, 10),
-          ),
-          BoxShadow(
-            color: AppColors.accent.withValues(alpha: 0.18),
-            blurRadius: 28,
-            offset: const Offset(0, 8),
-          ),
-        ],
-      ),
-      clipBehavior: Clip.antiAlias,
-      child: Listener(
+        child: child,
+      );
+      if (!liquidGlass || kIsWeb) return bar;
+      return ClipRect(
+        child: BackdropFilter(
+          filter: ui.ImageFilter.blur(sigmaX: 14, sigmaY: 14),
+          child: bar,
+        ),
+      );
+    }
+
+    final Widget content = Listener(
         onPointerHover: (_) => _onHomeUserInteraction(),
         onPointerMove: (_) => _onHomeUserInteraction(),
         onPointerDown: (_) => _onHomePointerDown(),
@@ -900,6 +927,30 @@ class _HomeScreenState extends State<HomeScreen> with WidgetsBindingObserver {
                                     child: CircularProgressIndicator(
                                         color: AppColors.accent)),
               ),
+              if (liquidGlass)
+                Positioned.fill(
+                  child: IgnorePointer(
+                    child: DecoratedBox(
+                      decoration: BoxDecoration(
+                        borderRadius: BorderRadius.circular(radius - 4),
+                        gradient: LinearGradient(
+                          begin: Alignment.topLeft,
+                          end: Alignment.bottomRight,
+                          colors: [
+                            Colors.white.withValues(alpha: 0.09),
+                            Colors.transparent,
+                            Colors.white.withValues(alpha: 0.035),
+                          ],
+                          stops: const [0.0, 0.32, 1.0],
+                        ),
+                        border: Border.all(
+                          color: Colors.white.withValues(alpha: 0.16),
+                          width: 1,
+                        ),
+                      ),
+                    ),
+                  ),
+                ),
               AnimatedOpacity(
                 opacity: _homeShowControls || _homeHasError ? 1 : 0,
                 duration: const Duration(milliseconds: 180),
@@ -912,19 +963,10 @@ class _HomeScreenState extends State<HomeScreen> with WidgetsBindingObserver {
                           top: 0,
                           left: 0,
                           right: 0,
-                          child: Container(
+                          child: controlBar(
+                            isTop: true,
                             padding:
                                 const EdgeInsets.symmetric(horizontal: 12, vertical: 8),
-                            decoration: BoxDecoration(
-                              gradient: LinearGradient(
-                                begin: Alignment.topCenter,
-                                end: Alignment.bottomCenter,
-                                colors: [
-                                  Colors.black.withValues(alpha: 0.85),
-                                  Colors.transparent
-                                ],
-                              ),
-                            ),
                             child: Row(
                               children: [
                                 ChannelLogo(
@@ -988,18 +1030,9 @@ class _HomeScreenState extends State<HomeScreen> with WidgetsBindingObserver {
                           bottom: 0,
                           left: 0,
                           right: 0,
-                          child: Container(
+                          child: controlBar(
+                            isTop: false,
                             padding: const EdgeInsets.symmetric(horizontal: 12, vertical: 6),
-                            decoration: BoxDecoration(
-                              gradient: LinearGradient(
-                                begin: Alignment.bottomCenter,
-                                end: Alignment.topCenter,
-                                colors: [
-                                  Colors.black.withValues(alpha: 0.85),
-                                  Colors.transparent
-                                ],
-                              ),
-                            ),
                             child: Row(
                               children: [
                                 IconButton(
@@ -1079,7 +1112,90 @@ class _HomeScreenState extends State<HomeScreen> with WidgetsBindingObserver {
             ],
           ),
         ),
+      );
+
+    if (liquidGlass) {
+      return Container(
+        height: height,
+        padding: const EdgeInsets.all(4),
+        decoration: BoxDecoration(
+          borderRadius: BorderRadius.circular(radius),
+          gradient: LinearGradient(
+            begin: Alignment.topLeft,
+            end: Alignment.bottomRight,
+            colors: [
+              Colors.white.withValues(alpha: 0.36),
+              Colors.white.withValues(alpha: 0.12),
+              AppColors.accent.withValues(alpha: 0.26),
+              Colors.white.withValues(alpha: 0.18),
+            ],
+            stops: const [0.0, 0.36, 0.72, 1.0],
+          ),
+          border: Border.all(
+            color: Colors.white.withValues(alpha: 0.30),
+            width: 1,
+          ),
+          boxShadow: kIsWeb
+              ? const []
+              : [
+                  BoxShadow(
+                    color: AppColors.accent.withValues(alpha: 0.24),
+                    blurRadius: 30,
+                    spreadRadius: 1,
+                    offset: const Offset(0, 10),
+                  ),
+                  BoxShadow(
+                    color: Colors.black.withValues(alpha: 0.48),
+                    blurRadius: 24,
+                    offset: const Offset(0, 12),
+                  ),
+                ],
+        ),
+        clipBehavior: Clip.antiAlias,
+        child: ClipRRect(
+          borderRadius: BorderRadius.circular(radius - 4),
+          child: kIsWeb
+              ? ColoredBox(
+                  color: const Color(0xE6070B14),
+                  child: content,
+                )
+              : BackdropFilter(
+                  filter: ui.ImageFilter.blur(sigmaX: 20, sigmaY: 20),
+                  child: ColoredBox(
+                    color: const Color(0xB3070B14),
+                    child: content,
+                  ),
+                ),
+        ),
+      );
+    }
+
+    return Container(
+      height: height,
+      decoration: BoxDecoration(
+        color: Colors.black,
+        borderRadius: BorderRadius.circular(radius),
+        border: Border.all(
+          color: Colors.white.withValues(alpha: 0.18),
+          width: 1,
+        ),
+        boxShadow: kIsWeb
+            ? const []
+            : [
+                BoxShadow(
+                  color: Colors.black.withValues(alpha: 0.55),
+                  blurRadius: 24,
+                  offset: const Offset(0, 10),
+                ),
+                BoxShadow(
+                  color: AppColors.accent.withValues(alpha: 0.18),
+                  blurRadius: 28,
+                  offset: const Offset(0, 8),
+                ),
+              ],
       ),
+      clipBehavior: Clip.antiAlias,
+      child: content,
     );
   }
 
@@ -1177,7 +1293,9 @@ class _HomeScreenState extends State<HomeScreen> with WidgetsBindingObserver {
         final leftFlex = isDesktop ? 7 : 13;
         final rightFlex = isDesktop ? 3 : 7;
         final leftWidth = (width - gap) * leftFlex / (leftFlex + rightFlex);
-        final playerHeight = leftWidth * 9 / 16;
+        const glassFrame = 4.0;
+        final playerHeight =
+            ((leftWidth - glassFrame * 2) * 9 / 16) + glassFrame * 2;
         return SizedBox(
           height: playerHeight,
           child: Row(
@@ -1187,7 +1305,8 @@ class _HomeScreenState extends State<HomeScreen> with WidgetsBindingObserver {
                 flex: leftFlex,
                 child: _buildHomeInlinePlayer(
                   height: playerHeight,
-                  radius: isDesktop ? 20 : 16,
+                  radius: isDesktop ? 22 : 20,
+                  liquidGlass: true,
                 ),
               ),
               const SizedBox(width: gap),
@@ -1427,19 +1546,26 @@ class _HomeScreenState extends State<HomeScreen> with WidgetsBindingObserver {
                 .floor()
                 .clamp(4, 7)
                 .toInt()
-            : 4;
+            : (screenWidth >= 600 ? 4 : 3);
         final gridAspectRatio =
-            isDesktop ? 1.12 : (screenWidth >= 600 ? 1.05 : 0.98);
-        // Inline player spans the full content width on desktop and the full
-        // screen width on mobile/tablet. Height follows 16:9, capped on
-        // desktop so the pinned player still leaves room for browsing.
+            isDesktop ? 1.10 : (screenWidth >= 600 ? 1.0 : 0.92);
+        // Every inline player uses the rounded, inset liquid-glass card.
+        // Phones get a slightly tighter side inset than tablet/desktop.
+        const liquidGlassFrame = 4.0;
+        final inlinePlayerSideInset = useSplitHome ? gutter : 12.0;
+        final inlinePlayerWidth = (contentWidth - inlinePlayerSideInset * 2)
+            .clamp(0.0, double.infinity)
+            .toDouble();
+        final rawInlinePlayerHeight =
+            ((inlinePlayerWidth - liquidGlassFrame * 2) * 9 / 16) +
+                liquidGlassFrame * 2;
         final maxInlinePlayerHeight =
             (screenHeight * 0.68).clamp(160.0, 2000.0);
         final inlinePlayerHeight = isDesktop
-            ? (contentWidth * 9 / 16)
+            ? rawInlinePlayerHeight
                 .clamp(160.0, maxInlinePlayerHeight)
                 .toDouble()
-            : screenWidth * 9 / 16;
+            : rawInlinePlayerHeight;
         final listSidePad = isDesktop
             ? ((contentWidth - 960) / 2)
                 .clamp(gutter, contentWidth / 2)
@@ -1481,7 +1607,7 @@ class _HomeScreenState extends State<HomeScreen> with WidgetsBindingObserver {
                       elevation: 0,
                       flexibleSpace: const GlassBarBackground(),
                       centerTitle: false,
-                      titleSpacing: gutter,
+                      titleSpacing: isDesktop ? gutter : 12,
                       title: Row(
                         children: [
                           if (_tabIndex == 2)
@@ -1489,39 +1615,39 @@ class _HomeScreenState extends State<HomeScreen> with WidgetsBindingObserver {
                                 color: AppColors.accent, size: 26)
                           else
                             const WatchTvBrandMark(size: 32),
-                          const SizedBox(width: 10),
-                          Text(
-                            _tabIndex == 2
-                                ? (isBn ? 'প্রিয় চ্যানেল' : 'Favorites')
-                                : 'WatchTV',
-                            style: const TextStyle(
-                              color: Colors.white,
-                              fontSize: 20,
-                              fontWeight: FontWeight.w800,
-                              letterSpacing: -0.5,
-                            ),
-                          ),
-                          if (_tabIndex == 2 && items.isNotEmpty) ...[
+                          if (isDesktop) ...[
                             const SizedBox(width: 10),
-                            Container(
-                              padding: const EdgeInsets.symmetric(
-                                  horizontal: 8, vertical: 2),
-                              decoration: BoxDecoration(
-                                color: AppColors.surfaceElevated,
-                                borderRadius: BorderRadius.circular(8),
-                                border: Border.all(color: AppColors.border),
+                            Text(
+                              _tabIndex == 2
+                                  ? (isBn ? 'প্রিয় চ্যানেল' : 'Favorites')
+                                  : 'WatchTV',
+                              style: const TextStyle(
+                                color: Colors.white,
+                                fontSize: 20,
+                                fontWeight: FontWeight.w800,
+                                letterSpacing: -0.5,
                               ),
-                              child: Text(
-                                '${items.length}',
-                                style: const TextStyle(
-                                  color: Colors.white70,
-                                  fontSize: 11.5,
-                                  fontWeight: FontWeight.w600,
+                            ),
+                            if (_tabIndex == 2 && items.isNotEmpty) ...[
+                              const SizedBox(width: 10),
+                              Container(
+                                padding: const EdgeInsets.symmetric(
+                                    horizontal: 8, vertical: 2),
+                                decoration: BoxDecoration(
+                                  color: AppColors.surfaceElevated,
+                                  borderRadius: BorderRadius.circular(8),
+                                  border: Border.all(color: AppColors.border),
+                                ),
+                                child: Text(
+                                  '${items.length}',
+                                  style: const TextStyle(
+                                    color: Colors.white70,
+                                    fontSize: 11.5,
+                                    fontWeight: FontWeight.w600,
+                                  ),
                                 ),
                               ),
-                            ),
-                          ],
-                          if (isDesktop) ...[
+                            ],
                             const SizedBox(width: 28),
                             Expanded(
                               child: Align(
@@ -1533,6 +1659,26 @@ class _HomeScreenState extends State<HomeScreen> with WidgetsBindingObserver {
                                 ),
                               ),
                             ),
+                          ] else ...[
+                            const SizedBox(width: 8),
+                            ConstrainedBox(
+                              constraints: const BoxConstraints(maxWidth: 96),
+                              child: Text(
+                                _tabIndex == 2
+                                    ? (isBn ? 'প্রিয় চ্যানেল' : 'Favorites')
+                                    : 'WatchTV',
+                                maxLines: 1,
+                                overflow: TextOverflow.ellipsis,
+                                style: const TextStyle(
+                                  color: Colors.white,
+                                  fontSize: 18,
+                                  fontWeight: FontWeight.w800,
+                                  letterSpacing: -0.4,
+                                ),
+                              ),
+                            ),
+                            const SizedBox(width: 8),
+                            Expanded(child: _buildSearchField(isBn)),
                           ],
                         ],
                       ),
@@ -1541,6 +1687,11 @@ class _HomeScreenState extends State<HomeScreen> with WidgetsBindingObserver {
                           tooltip:
                               _ctrl.useListView ? 'Grid view' : 'List view',
                           onPressed: _ctrl.toggleListView,
+                          padding: isDesktop ? null : EdgeInsets.zero,
+                          constraints: isDesktop
+                              ? null
+                              : const BoxConstraints.tightFor(
+                                  width: 36, height: 36),
                           icon: Icon(
                             _ctrl.useListView
                                 ? Icons.grid_view_rounded
@@ -1550,6 +1701,15 @@ class _HomeScreenState extends State<HomeScreen> with WidgetsBindingObserver {
                         ),
                         TextButton(
                           onPressed: _ctrl.toggleLanguage,
+                          style: isDesktop
+                              ? null
+                              : TextButton.styleFrom(
+                                  padding:
+                                      const EdgeInsets.symmetric(horizontal: 4),
+                                  minimumSize: const Size(34, 36),
+                                  tapTargetSize:
+                                      MaterialTapTargetSize.shrinkWrap,
+                                ),
                           child: Text(
                             isBn ? 'EN' : 'বাংলা',
                             style: const TextStyle(
@@ -1559,6 +1719,11 @@ class _HomeScreenState extends State<HomeScreen> with WidgetsBindingObserver {
                         ),
                         IconButton(
                           tooltip: isBn ? 'রিফ্রেশ' : 'Sync Playlist',
+                          padding: isDesktop ? null : EdgeInsets.zero,
+                          constraints: isDesktop
+                              ? null
+                              : const BoxConstraints.tightFor(
+                                  width: 36, height: 36),
                           onPressed: _ctrl.syncing
                               ? null
                               : () async {
@@ -1605,24 +1770,29 @@ class _HomeScreenState extends State<HomeScreen> with WidgetsBindingObserver {
                         pinned: !isDesktop,
                         delegate: _InlinePlayerHeaderDelegate(
                           child: GlassBarBackground(
-                            blur: 0,
-                            tint: const Color(0xDE070B14),
+                            blur: 14,
+                            tint: const Color(0x80070B14),
+                            border: Border.all(
+                              color: Colors.transparent,
+                              width: 0,
+                            ),
                             child: Padding(
-                              padding: const EdgeInsets.fromLTRB(0, 4, 0, 12),
+                              padding: EdgeInsets.fromLTRB(
+                                inlinePlayerSideInset,
+                                6,
+                                inlinePlayerSideInset,
+                                12,
+                              ),
                               child: _buildHomeInlinePlayer(
                                 height: inlinePlayerHeight,
-                                radius: isDesktop ? 20 : 0,
+                                radius: isDesktop
+                                    ? 22
+                                    : (useSplitHome ? 20 : 26),
+                                liquidGlass: true,
                               ),
                             ),
                           ),
-                          extent: inlinePlayerHeight + 16,
-                        ),
-                      ),
-                    if (!isDesktop)
-                      SliverToBoxAdapter(
-                        child: Padding(
-                          padding: EdgeInsets.fromLTRB(gutter, 4, gutter, 12),
-                          child: _buildSearchField(isBn),
+                          extent: inlinePlayerHeight + 18,
                         ),
                       ),
                     if (_tabIndex == 0)
@@ -2109,10 +2279,10 @@ class _HorizontalChannelRail extends StatelessWidget {
 
   @override
   Widget build(BuildContext context) {
-    final cardWidth = isDesktop ? 176.0 : 158.0;
-    final railHeight = isDesktop ? 176.0 : 162.0;
+    final cardWidth = isDesktop ? 130.0 : 112.0;
+    final railHeight = isDesktop ? 142.0 : 122.0;
     return Padding(
-      padding: EdgeInsets.only(bottom: isDesktop ? 26 : 22),
+      padding: EdgeInsets.only(bottom: isDesktop ? 24 : 18),
       child: Column(
         crossAxisAlignment: CrossAxisAlignment.start,
         children: [
@@ -2120,12 +2290,22 @@ class _HorizontalChannelRail extends StatelessWidget {
             padding: EdgeInsets.symmetric(horizontal: gutter),
             child: Row(
               children: [
+                Container(
+                  width: 3,
+                  height: isDesktop ? 16 : 14,
+                  decoration: BoxDecoration(
+                    color: AppColors.accent,
+                    borderRadius: BorderRadius.circular(4),
+                  ),
+                ),
+                const SizedBox(width: 8),
                 Text(
                   title,
                   style: TextStyle(
                     color: Colors.white,
-                    fontSize: isDesktop ? 18.5 : 16.5,
+                    fontSize: isDesktop ? 17.5 : 15.5,
                     fontWeight: FontWeight.w700,
+                    letterSpacing: -0.2,
                   ),
                 ),
                 const Spacer(),
@@ -2135,11 +2315,21 @@ class _HorizontalChannelRail extends StatelessWidget {
                     style: TextButton.styleFrom(
                       foregroundColor: const Color(0xFFFDA4AF),
                       visualDensity: VisualDensity.compact,
+                      padding: const EdgeInsets.symmetric(horizontal: 8),
+                      minimumSize: const Size(0, 32),
+                      tapTargetSize: MaterialTapTargetSize.shrinkWrap,
                     ),
-                    child: Text(
-                      actionLabel!,
-                      style: const TextStyle(
-                          fontSize: 12.5, fontWeight: FontWeight.w600),
+                    child: Row(
+                      mainAxisSize: MainAxisSize.min,
+                      children: [
+                        Text(
+                          actionLabel!,
+                          style: const TextStyle(
+                              fontSize: 12, fontWeight: FontWeight.w600),
+                        ),
+                        const SizedBox(width: 1),
+                        const Icon(Icons.chevron_right_rounded, size: 16),
+                      ],
                     ),
                   ),
               ],
@@ -2152,12 +2342,12 @@ class _HorizontalChannelRail extends StatelessWidget {
               scrollDirection: Axis.horizontal,
               padding: EdgeInsets.symmetric(horizontal: gutter),
               itemCount: channels.length,
-              separatorBuilder: (_, __) => SizedBox(width: isDesktop ? 14 : 12),
+              separatorBuilder: (_, __) => SizedBox(width: isDesktop ? 12 : 10),
               itemBuilder: (context, index) {
                 final ch = channels[index];
                 return SizedBox(
                   width: cardWidth,
-                  child: ChannelCard(
+                  child: ChannelRailCard(
                     channel: ch,
                     isBangla: isBangla,
                     isFavorite: isFavorite(ch.id),

@@ -1,4 +1,5 @@
 import 'dart:ui' as ui;
+import 'package:flutter/foundation.dart' show kIsWeb;
 import 'package:material_ui/material_ui.dart';
 import '../utils/app_helpers.dart';
 
@@ -172,6 +173,21 @@ class GlassPanel extends StatelessWidget {
           stops: const [0.0, 0.45, 1.0],
         );
 
+    final body = Container(
+      padding: padding,
+      decoration: BoxDecoration(
+        color: tint,
+        gradient: tint == null ? fill : null,
+        borderRadius: radius,
+        border: border ??
+            Border.all(
+              color: Colors.white.withValues(alpha: 0.18),
+              width: 1,
+            ),
+      ),
+      child: child,
+    );
+
     return Container(
       width: width,
       height: height,
@@ -182,23 +198,15 @@ class GlassPanel extends StatelessWidget {
       ),
       child: ClipRRect(
         borderRadius: radius,
-        child: BackdropFilter(
-          filter: ui.ImageFilter.blur(sigmaX: blur, sigmaY: blur),
-          child: Container(
-            padding: padding,
-            decoration: BoxDecoration(
-              color: tint,
-              gradient: tint == null ? fill : null,
-              borderRadius: radius,
-              border: border ??
-                  Border.all(
-                    color: Colors.white.withValues(alpha: 0.18),
-                    width: 1,
-                  ),
-            ),
-            child: child,
-          ),
-        ),
+        // Backdrop blur is very expensive in Flutter web's CanvasKit
+        // renderer while content scrolls underneath. Fall back to the
+        // translucent glass fill on web; native builds keep the blur.
+        child: kIsWeb
+            ? body
+            : BackdropFilter(
+                filter: ui.ImageFilter.blur(sigmaX: blur, sigmaY: blur),
+                child: body,
+              ),
       ),
     );
   }
@@ -253,8 +261,9 @@ class GlassBarBackground extends StatelessWidget {
       child: child ?? const SizedBox.expand(),
     );
     // blur <= 0 skips the BackdropFilter layer entirely (cheap translucent bar
-    // for large pinned headers that move over scrolling content).
-    if (blur <= 0) {
+    // for large pinned headers that move over scrolling content). Web also
+    // skips backdrop blur because it tanks scroll FPS in the browser.
+    if (blur <= 0 || kIsWeb) {
       return ClipRect(child: decorated);
     }
     return ClipRect(
@@ -288,35 +297,38 @@ class GlassSheet extends StatelessWidget {
   @override
   Widget build(BuildContext context) {
     final borderRadius = BorderRadius.vertical(top: Radius.circular(radius));
-    return ClipRRect(
-      borderRadius: borderRadius,
-      child: BackdropFilter(
-        filter: ui.ImageFilter.blur(sigmaX: blur, sigmaY: blur),
-        child: Container(
-          height: height,
-          constraints:
-              maxHeight != null ? BoxConstraints(maxHeight: maxHeight!) : null,
-          padding: padding,
-          decoration: BoxDecoration(
-            borderRadius: borderRadius,
-            gradient: LinearGradient(
-              begin: Alignment.topCenter,
-              end: Alignment.bottomCenter,
-              colors: [
-                Colors.white.withValues(alpha: 0.16),
-                const Color(0xCC0E1628),
-                const Color(0xE60A1020),
-              ],
-              stops: const [0.0, 0.28, 1.0],
-            ),
-            border: Border.all(
-              color: Colors.white.withValues(alpha: 0.18),
-              width: 1,
-            ),
-          ),
-          child: child,
+    final sheetBody = Container(
+      height: height,
+      constraints:
+          maxHeight != null ? BoxConstraints(maxHeight: maxHeight!) : null,
+      padding: padding,
+      decoration: BoxDecoration(
+        borderRadius: borderRadius,
+        gradient: LinearGradient(
+          begin: Alignment.topCenter,
+          end: Alignment.bottomCenter,
+          colors: [
+            Colors.white.withValues(alpha: 0.16),
+            const Color(0xCC0E1628),
+            const Color(0xE60A1020),
+          ],
+          stops: const [0.0, 0.28, 1.0],
+        ),
+        border: Border.all(
+          color: Colors.white.withValues(alpha: 0.18),
+          width: 1,
         ),
       ),
+      child: child,
+    );
+    return ClipRRect(
+      borderRadius: borderRadius,
+      child: kIsWeb
+          ? sheetBody
+          : BackdropFilter(
+              filter: ui.ImageFilter.blur(sigmaX: blur, sigmaY: blur),
+              child: sheetBody,
+            ),
     );
   }
 }
@@ -387,7 +399,8 @@ class GlassCard extends StatelessWidget {
   @override
   Widget build(BuildContext context) {
     final radiusValue = BorderRadius.circular(radius);
-    return Container(
+    final content = padding != null ? Padding(padding: padding!, child: child) : child;
+    final surface = Container(
       decoration: GlassStyles.card(
         radius: radius,
         fillAlpha: fillAlpha,
@@ -396,17 +409,29 @@ class GlassCard extends StatelessWidget {
         accent: accent,
       ),
       clipBehavior: Clip.antiAlias,
-      child: Material(
-        color: Colors.transparent,
-        child: InkWell(
-          onTap: onTap,
-          borderRadius: radiusValue,
-          child: padding != null
-              ? Padding(padding: padding!, child: child)
-              : child,
-        ),
-      ),
+      child: kIsWeb
+          // Material ink/hover effects repaint card layers on mouse movement
+          // and are a known scroll-cost on web. Use a plain tap target there.
+          ? (onTap == null
+              ? content
+              : MouseRegion(
+                  cursor: SystemMouseCursors.click,
+                  child: GestureDetector(
+                    behavior: HitTestBehavior.opaque,
+                    onTap: onTap,
+                    child: content,
+                  ),
+                ))
+          : Material(
+              color: Colors.transparent,
+              child: InkWell(
+                onTap: onTap,
+                borderRadius: radiusValue,
+                child: content,
+              ),
+            ),
     );
+    return surface;
   }
 }
 
@@ -444,16 +469,20 @@ class GlassStyles {
             : Colors.white.withValues(alpha: 0.16),
         width: 1,
       ),
-      // A single, moderate shadow keeps scrolling lists smooth.
-      boxShadow: [
-        BoxShadow(
-          color: glow != null
-              ? glow.withValues(alpha: 0.14)
-              : Colors.black.withValues(alpha: 0.24),
-          blurRadius: glow != null ? 12 : 8,
-          offset: const Offset(0, 6),
-        ),
-      ],
+      // A single, moderate shadow keeps scrolling lists smooth. On web the
+      // blurred shadows are dropped entirely to avoid costly offscreen
+      // rasterisation for every repeated card.
+      boxShadow: kIsWeb
+          ? const []
+          : [
+              BoxShadow(
+                color: glow != null
+                    ? glow.withValues(alpha: 0.14)
+                    : Colors.black.withValues(alpha: 0.24),
+                blurRadius: glow != null ? 12 : 8,
+                offset: const Offset(0, 6),
+              ),
+            ],
     );
   }
 
