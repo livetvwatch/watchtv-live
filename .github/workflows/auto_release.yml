@@ -42,11 +42,32 @@ jobs:
           channel: 'stable'
           cache: true
 
-      # 4. Install dependencies
+      # 4. Configure Android Signing
+      - name: Configure Android Signing
+        env:
+          KEYSTORE_BASE64: ${{ secrets.KEYSTORE_BASE64 }}
+          KEYSTORE_PASSWORD: ${{ secrets.KEYSTORE_PASSWORD }}
+          KEY_ALIAS: ${{ secrets.KEY_ALIAS }}
+          KEY_PASSWORD: ${{ secrets.KEY_PASSWORD }}
+        run: |
+          # Decode and save the keystore file
+          echo "$KEYSTORE_BASE64" | base64 -d > android/app/release.keystore
+          
+          # Export environment variables for Gradle
+          export KEYSTORE_PATH="$(pwd)/android/app/release.keystore"
+          export KEYSTORE_PASSWORD
+          export KEY_ALIAS
+          export KEY_PASSWORD
+          echo "KEYSTORE_PATH=$KEYSTORE_PATH" >> $GITHUB_ENV
+          echo "KEYSTORE_PASSWORD=$KEYSTORE_PASSWORD" >> $GITHUB_ENV
+          echo "KEY_ALIAS=$KEY_ALIAS" >> $GITHUB_ENV
+          echo "KEY_PASSWORD=$KEY_PASSWORD" >> $GITHUB_ENV
+
+      # 5. Install dependencies
       - name: Install dependencies
         run: flutter pub get
 
-      # 5. Determine Release Version (Auto-increment unique tag)
+      # 6. Determine Release Version (Auto-increment unique tag)
       - name: Determine Release Version
         id: version
         shell: bash
@@ -67,7 +88,7 @@ jobs:
           echo "Release Tag: $RELEASE_TAG"
           echo "Release Name: $RELEASE_NAME"
 
-      # 6. Auto-create & Push Git Tag
+      # 7. Auto-create & Push Git Tag
       - name: Create and Push Git Tag
         shell: bash
         env:
@@ -83,7 +104,7 @@ jobs:
             git push origin "$RELEASE_TAG"
           fi
 
-      # 7. Build Android APK
+      # 8. Build Android APK
       - name: Build Android APK (Release)
         env:
           LINT_PRINT_STACKTRACE: "true"
@@ -93,26 +114,26 @@ jobs:
             --build-name=${{ steps.version.outputs.version_name }} \
             --build-number=${{ steps.version.outputs.build_number }}
 
-      # 8. Rename APK
+      # 9. Rename Android APK
       - name: Rename Android APK
         run: |
           mv build/app/outputs/flutter-apk/app-release.apk \
              build/app/outputs/flutter-apk/watchtv_official.apk
 
-      # 9. Build Flutter Web
+      # 10. Build Flutter Web
       - name: Build Web (Release)
         run: |
           flutter build web --release \
             --build-name=${{ steps.version.outputs.version_name }} \
             --build-number=${{ steps.version.outputs.build_number }}
 
-      # 10. Package Web Release
+      # 11. Package Web Release
       - name: Package Web Release
         run: |
           cd build/web
           zip -r ../web-release.zip .
 
-      # 11. Generate Professional Release Notes
+      # 12. Generate Professional Release Notes
       - name: Generate Release Notes
         shell: bash
         env:
