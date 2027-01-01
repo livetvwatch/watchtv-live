@@ -10,7 +10,7 @@
     "descriptionBn": "পশ্চিমবঙ্গের এক নম্বর বাংলা বিনোদন ও জনপ্রিয় মেগা সিরিয়ালের চ্যানেল।",
     "badge": "BENGAL #1",
     "themeColor": "#0284C7",
-    "defaultSourceId": "sj-live1",
+    "defaultSourceId": "rh-star-jalsha-hd",
     "tags": [
       "star",
       "jalsha",
@@ -22,6 +22,16 @@
     ],
     "sources": [
       {
+        "id": "rh-star-jalsha-hd",
+        "name": "Roserhari HD Stream (HLS)",
+        "type": "hls",
+        "url": "https://tv.roserhari.com:8443/STAR.JALSHA.HD/index.m3u8?session=f540810bf77b2a8040454b84c71b88bf3c47465d-cac1a7b61df428b00ac8da8e-1798842818-1798821218",
+        "youtubeId": null,
+        "channelId": null,
+        "quality": "HD",
+        "isPrimary": true
+      },
+      {
         "id": "sj-live1",
         "name": "Jalsha Cloud CDN (HLS 1080p)",
         "type": "proxy",
@@ -29,7 +39,7 @@
         "youtubeId": null,
         "channelId": null,
         "quality": null,
-        "isPrimary": true
+        "isPrimary": false
       },
       {
         "id": "sj-live2",
@@ -49,6 +59,16 @@
         "youtubeId": null,
         "channelId": null,
         "quality": null,
+        "isPrimary": false
+      },
+      {
+        "id": "scn-starjalsha",
+        "name": "SCNBD Stream (Backup)",
+        "type": "hls",
+        "url": "https://yupptvcatchupire.yuppcdn.net/preview/starjalsha/1800.m3u8",
+        "youtubeId": null,
+        "channelId": null,
+        "quality": "HD",
         "isPrimary": false
       }
     ],
@@ -362,7 +382,7 @@
     "descriptionBn": "২৪ ঘণ্টা নিরপেক্ষ সংবাদ ও অনুসন্ধানী সাংবাদিকতার শীর্ষ চ্যানেল।",
     "badge": "TOP LIVE",
     "themeColor": "#E11D48",
-    "defaultSourceId": "jamuna-live1",
+    "defaultSourceId": "rh-jamuna-tv",
     "tags": [
       "news",
       "live",
@@ -372,6 +392,16 @@
     ],
     "sources": [
       {
+        "id": "rh-jamuna-tv",
+        "name": "Roserhari HD Stream (HLS)",
+        "type": "hls",
+        "url": "https://tv.roserhari.com:8443/JAMUNA.TV/index.m3u8?session=8524cd5601122ddc775f260fbccee14796a3d242-ab482955b4c6ddc0638ac351-1798842818-1798821218",
+        "youtubeId": null,
+        "channelId": null,
+        "quality": "HD",
+        "isPrimary": true
+      },
+      {
         "id": "jamuna-live1",
         "name": "Live HD Stream (HLS)",
         "type": "proxy",
@@ -379,7 +409,7 @@
         "youtubeId": null,
         "channelId": null,
         "quality": null,
-        "isPrimary": true
+        "isPrimary": false
       }
     ],
     "epg": [
@@ -428,7 +458,7 @@
     "descriptionBn": "মুহূর্তের খবর সবার আগে পৌঁছে দেয় সময় টেলিভিশন।",
     "badge": "POPULAR",
     "themeColor": "#DC2626",
-    "defaultSourceId": "somoy-live1",
+    "defaultSourceId": "rh-somoy-tv-hd",
     "tags": [
       "news",
       "somoy",
@@ -437,6 +467,16 @@
     ],
     "sources": [
       {
+        "id": "rh-somoy-tv-hd",
+        "name": "Roserhari HD Stream (HLS)",
+        "type": "hls",
+        "url": "https://tv.roserhari.com:8443/SOMOY.TV.HD/index.m3u8?session=02366572f2051deb4f305d40701f3a9863b1bd0d-9c209454a77e0c3439fa285e-1798842818-1798821218",
+        "youtubeId": null,
+        "channelId": null,
+        "quality": "HD",
+        "isPrimary": true
+      },
+      {
         "id": "somoy-live1",
         "name": "Live HD Stream (HLS)",
         "type": "proxy",
@@ -444,7 +484,7 @@
         "youtubeId": null,
         "channelId": null,
         "quality": null,
-        "isPrimary": true
+        "isPrimary": false
       },
       {
         "id": "somoy-yt",
@@ -497,7 +537,7 @@
     "descriptionBn": "সংবাদে আপসহীন, মুক্তচিন্তা ও প্রগতির প্রতীক একাত্তর টিভি।",
     "badge": "24/7 HD",
     "themeColor": "#059669",
-    "defaultSourceId": "ekattor-live1",
+    "defaultSourceId": "rh-ekattor-tv-hd",
     "tags": [
       "news",
       "ekattor",
@@ -506,6 +546,16 @@
     ],
     "sources": [
       {
+        "id": "rh-ekattor-tv-hd",
+        "name": "Roserhari HD Stream (HLS)",
+        "type": "hls",
+        "url": "https://tv.roserhari.com:8443/EKATTOR.TV.HD/index.m3u8?session=f538e804c4a1ac05f45c8b182caa923af5ce9a1b-a0f2792a602445939cce5656-1798842818-1798821218",
+        "youtubeId": null,
+        "channelId": null,
+        "quality": "HD",
+        "isPrimary": true
+      },
+      {
         "id": "ekattor-live1",
         "name": "Live HD Stream (HLS)",
         "type": "proxy",
@@ -513,7 +563,7 @@
         "youtubeId": null,
         "channelId": null,
         "quality": null,
-        "isPrimary": true
+        "isPrimary": false
       },
       {
         "id": "ekattor-yt",
@@ -556,7 +606,7 @@
     "descriptionBn": "আধুনিক প্রযুক্তিনির্ভর সংবাদ ও জনপ্রিয় বিনোদন।",
     "badge": "HD LIVE",
     "themeColor": "#0284C7",
-    "defaultSourceId": "channel24-live1",
+    "defaultSourceId": "rh-channel-24-hd",
     "tags": [
       "news",
       "channel24",
@@ -565,6 +615,16 @@
     ],
     "sources": [
       {
+        "id": "rh-channel-24-hd",
+        "name": "Roserhari HD Stream (HLS)",
+        "type": "hls",
+        "url": "https://tv.roserhari.com:8443/CHANNEL.24.HD/index.m3u8?session=f55fb29417389c168b0b855e88c7385cae4f6d54-6fcc2682adb6ea335235fe0b-1798842818-1798821218",
+        "youtubeId": null,
+        "channelId": null,
+        "quality": "HD",
+        "isPrimary": true
+      },
+      {
         "id": "channel24-live1",
         "name": "Live HD Stream (HLS)",
         "type": "proxy",
@@ -572,7 +632,7 @@
         "youtubeId": null,
         "channelId": null,
         "quality": null,
-        "isPrimary": true
+        "isPrimary": false
       },
       {
         "id": "c24-yt",
@@ -615,13 +675,23 @@
     "descriptionBn": "বস্তুনিষ্ঠ ও তথ্যবহুল সংবাদের বিশ্বস্ত চ্যানেল।",
     "badge": "HD LIVE",
     "themeColor": "#EA580C",
-    "defaultSourceId": "independent-live1",
+    "defaultSourceId": "rh-independent-tv",
     "tags": [
       "news",
       "independent",
       "live"
     ],
     "sources": [
+      {
+        "id": "rh-independent-tv",
+        "name": "Roserhari HD Stream (HLS)",
+        "type": "hls",
+        "url": "https://tv.roserhari.com:8443/INDEPENDENT.TV/index.m3u8?session=7dfbb063d3e57e554ffe0d98ca1540cd44f77d71-46d1b0c7dc096257ebe7c500-1798842818-1798821218",
+        "youtubeId": null,
+        "channelId": null,
+        "quality": "HD",
+        "isPrimary": true
+      },
       {
         "id": "independent-live1",
         "name": "Live HD Stream (HLS)",
@@ -630,7 +700,7 @@
         "youtubeId": null,
         "channelId": null,
         "quality": null,
-        "isPrimary": true
+        "isPrimary": false
       }
     ],
     "epg": [
@@ -753,7 +823,7 @@
     "descriptionBn": "বাঙালির প্রাণের উৎসব ও সংস্কৃতির রঙে সাজানো বৈশাখী।",
     "badge": "FREE HD",
     "themeColor": "#C026D3",
-    "defaultSourceId": "boishakhi-live1",
+    "defaultSourceId": "rh-boisakhi-tv-hd",
     "tags": [
       "boishakhi",
       "culture",
@@ -762,6 +832,16 @@
     ],
     "sources": [
       {
+        "id": "rh-boisakhi-tv-hd",
+        "name": "Roserhari HD Stream (HLS)",
+        "type": "hls",
+        "url": "https://tv.roserhari.com:8443/BOISAKHI.TV.HD/index.m3u8?session=ec0b4fd2f757da9a8758fd5a0d758a9aa9f7e604-cb079181c677e68b48e90a2c-1798842818-1798821218",
+        "youtubeId": null,
+        "channelId": null,
+        "quality": "HD",
+        "isPrimary": true
+      },
+      {
         "id": "boishakhi-live1",
         "name": "Boishakhi TV Live (HLS)",
         "type": "proxy",
@@ -769,7 +849,7 @@
         "youtubeId": null,
         "channelId": null,
         "quality": "HD",
-        "isPrimary": true
+        "isPrimary": false
       }
     ],
     "epg": [
@@ -802,7 +882,7 @@
     "descriptionBn": "জনপ্রিয় নাটক, সঙ্গীত ও বিনোদনমূলক অনুষ্ঠানের অগ্রদূত।",
     "badge": "POPULAR",
     "themeColor": "#2563EB",
-    "defaultSourceId": "ntv-live1",
+    "defaultSourceId": "rh-ntv-hd",
     "tags": [
       "ntv",
       "entertainment",
@@ -811,6 +891,16 @@
     ],
     "sources": [
       {
+        "id": "rh-ntv-hd",
+        "name": "Roserhari HD Stream (HLS)",
+        "type": "hls",
+        "url": "https://tv.roserhari.com:8443/NTV.HD/index.m3u8?session=30fa27cb5f33524ee78729a7d70a898d2a1705f6-ed3122ab84bb119946f09007-1798842818-1798821218",
+        "youtubeId": null,
+        "channelId": null,
+        "quality": "HD",
+        "isPrimary": true
+      },
+      {
         "id": "ntv-live1",
         "name": "Live HD Stream (HLS)",
         "type": "proxy",
@@ -818,7 +908,7 @@
         "youtubeId": null,
         "channelId": null,
         "quality": null,
-        "isPrimary": true
+        "isPrimary": false
       },
       {
         "id": "ntv-yt",
@@ -861,7 +951,7 @@
     "descriptionBn": "সেরা নাটক, রান্না, সিনেমা ও তারকাবহুল অনুষ্ঠান।",
     "badge": "POPULAR",
     "themeColor": "#D97706",
-    "defaultSourceId": "rtv-live1",
+    "defaultSourceId": "rtv-bdix",
     "tags": [
       "rtv",
       "entertainment",
@@ -870,14 +960,24 @@
     ],
     "sources": [
       {
+        "id": "rtv-bdix",
+        "name": "BDIX Live Stream (HLS)",
+        "type": "hls",
+        "url": "https://j6nfugukcl.gpcdn.net/tile_6/master.m3u8",
+        "youtubeId": null,
+        "channelId": null,
+        "quality": "HD",
+        "isPrimary": true
+      },
+      {
         "id": "rtv-live1",
-        "name": "Live HD Stream (HLS)",
+        "name": "Live HD Stream (Backup)",
         "type": "proxy",
         "url": "https://app24.jagobd.com.bd/c3VydmVyX8RpbEU9Mi8xNy8yMFDEEHGcfRgzQ6NTAgdEoaeFzbF92YWxIZTO0U0ezN1IzMyfvcEdsEfeDeKiNkVN3PTOmdFseWRtaW51aiPhnPTI2/rtv-sg.stream/index.m3u8",
         "youtubeId": null,
         "channelId": null,
         "quality": null,
-        "isPrimary": true
+        "isPrimary": false
       }
     ],
     "epg": [
@@ -910,7 +1010,7 @@
     "descriptionBn": "ছোটদের পছন্দের কার্টুন, বিজ্ঞান ও মজার শিক্ষার একমাত্র চ্যানেল।",
     "badge": "KIDS FAVORITE",
     "themeColor": "#8B5CF6",
-    "defaultSourceId": "duronto-live1",
+    "defaultSourceId": "rh-duranta-tv-hd",
     "tags": [
       "kids",
       "duronto",
@@ -920,6 +1020,16 @@
     ],
     "sources": [
       {
+        "id": "rh-duranta-tv-hd",
+        "name": "Roserhari HD Stream (HLS)",
+        "type": "hls",
+        "url": "https://tv.roserhari.com:8443/DURANTA.TV.HD/index.m3u8?session=e4f422135b681a79c1ba8469ce92635bc470af78-e8fc346aed29099bed27cba0-1798842818-1798821218",
+        "youtubeId": null,
+        "channelId": null,
+        "quality": "HD",
+        "isPrimary": true
+      },
+      {
         "id": "duronto-live1",
         "name": "Live HD Stream (HLS)",
         "type": "proxy",
@@ -927,7 +1037,7 @@
         "youtubeId": null,
         "channelId": null,
         "quality": null,
-        "isPrimary": true
+        "isPrimary": false
       }
     ],
     "epg": [
@@ -960,13 +1070,23 @@
     "descriptionBn": "দৃষ্টি জুড়ে দেশ - সমৃদ্ধ নাট্য ও সঙ্গীত অনুষ্ঠানের পথিকৃৎ।",
     "badge": "POPULAR",
     "themeColor": "#4F46E5",
-    "defaultSourceId": "banglavision-live1",
+    "defaultSourceId": "rh-bangla-vision-hd",
     "tags": [
       "banglavision",
       "entertainment",
       "natok"
     ],
     "sources": [
+      {
+        "id": "rh-bangla-vision-hd",
+        "name": "Roserhari HD Stream (HLS)",
+        "type": "hls",
+        "url": "https://tv.roserhari.com:8443/BANGLA.VISION.HD/index.m3u8?session=aa45cf718ef482767dbeaffbd92cfd39ffc7e631-70d63df0676524f81b9004b6-1798842818-1798821218",
+        "youtubeId": null,
+        "channelId": null,
+        "quality": "HD",
+        "isPrimary": true
+      },
       {
         "id": "banglavision-live1",
         "name": "Live HD Stream (HLS)",
@@ -975,7 +1095,7 @@
         "youtubeId": null,
         "channelId": null,
         "quality": null,
-        "isPrimary": true
+        "isPrimary": false
       },
       {
         "id": "bv-yt",
@@ -1018,7 +1138,7 @@
     "descriptionBn": "রঙে রূপে বাংলাদেশ - হাই ডেফিনিশন বিনোদন ও নাটক।",
     "badge": "HD",
     "themeColor": "#0D9488",
-    "defaultSourceId": "maasranga-live1",
+    "defaultSourceId": "rh-masranga-tv-hd",
     "tags": [
       "maasranga",
       "square",
@@ -1027,6 +1147,16 @@
     ],
     "sources": [
       {
+        "id": "rh-masranga-tv-hd",
+        "name": "Roserhari HD Stream (HLS)",
+        "type": "hls",
+        "url": "https://tv.roserhari.com:8443/MASRANGA.TV.HD/index.m3u8?session=634945b17d30414427190cca208d058e6e408b12-1abdcf09e78c1a2b5d54d025-1798842818-1798821218",
+        "youtubeId": null,
+        "channelId": null,
+        "quality": "HD",
+        "isPrimary": true
+      },
+      {
         "id": "maasranga-live1",
         "name": "Live HD Stream (HLS)",
         "type": "proxy",
@@ -1034,7 +1164,7 @@
         "youtubeId": null,
         "channelId": null,
         "quality": null,
-        "isPrimary": true
+        "isPrimary": false
       },
       {
         "id": "maasranga-live2",
@@ -1077,13 +1207,23 @@
     "descriptionBn": "অবিরাম বাংলার মুখ - বাংলাদেশের প্রথম স্যাটেলাইট চ্যানেল।",
     "badge": "VETERAN",
     "themeColor": "#0284C7",
-    "defaultSourceId": "atnbangla-live1",
+    "defaultSourceId": "rh-atn-bangla-hd",
     "tags": [
       "atnbangla",
       "pioneer",
       "classic"
     ],
     "sources": [
+      {
+        "id": "rh-atn-bangla-hd",
+        "name": "Roserhari HD Stream (HLS)",
+        "type": "hls",
+        "url": "https://tv.roserhari.com:8443/ATN.BANGLA.HD/index.m3u8?session=6de2c15e79bcb7e335e1997126db52f8e51a8e4a-096ff59999c1015387caed8f-1798842818-1798821218",
+        "youtubeId": null,
+        "channelId": null,
+        "quality": "HD",
+        "isPrimary": true
+      },
       {
         "id": "atnbangla-live1",
         "name": "Live HD Stream (HLS)",
@@ -1092,7 +1232,7 @@
         "youtubeId": null,
         "channelId": null,
         "quality": null,
-        "isPrimary": true
+        "isPrimary": false
       },
       {
         "id": "atnbangla-live2",
@@ -1135,7 +1275,7 @@
     "descriptionBn": "বাংলাদেশের প্রথম পূর্ণাঙ্গ ক্রীড়া চ্যানেল। লাইভ ক্রিকেট, ফুটবল ও আন্তর্জাতিক টুর্নামেন্ট।",
     "badge": "BD SPORTS LIVE",
     "themeColor": "#16A34A",
-    "defaultSourceId": "tsports-live",
+    "defaultSourceId": "rh-t-sports-hd",
     "tags": [
       "sports",
       "cricket",
@@ -1146,6 +1286,16 @@
     ],
     "sources": [
       {
+        "id": "rh-t-sports-hd",
+        "name": "Roserhari HD Stream (HLS)",
+        "type": "hls",
+        "url": "https://tv.roserhari.com:8443/T-SPORTS-HD/index.m3u8?session=60f0c90bacff9da57aec0155bb6ffdbaa2c8c11a-4fff3ada2e2ab9a7fa150cf2-1798842818-1798821218",
+        "youtubeId": null,
+        "channelId": null,
+        "quality": "HD",
+        "isPrimary": true
+      },
+      {
         "id": "tsports-live",
         "name": "T Sports HD (720p HLS)",
         "type": "proxy",
@@ -1153,26 +1303,16 @@
         "youtubeId": null,
         "channelId": null,
         "quality": "720p",
-        "isPrimary": true
-      },
-      {
-        "id": "tsports-yt",
-        "name": "T Sports Official YouTube",
-        "type": "youtube",
-        "url": "https://www.youtube.com/@TSportsbd/live",
-        "youtubeId": null,
-        "channelId": "UCBoKYPIjkXcLhvHmHOJuPyQ",
-        "quality": null,
         "isPrimary": false
       },
       {
-        "id": "tsports-yt-news",
-        "name": "T Sports News YouTube",
-        "type": "youtube",
-        "url": "https://www.youtube.com/@TSportsNews/live",
+        "id": "scn-t",
+        "name": "SCNBD Stream (Backup)",
+        "type": "hls",
+        "url": "https://tv.scnbd.net/private-stream/t-sports/index.m3u8",
         "youtubeId": null,
-        "channelId": "UC2t9imwIR7xlDfma3CmRKJQ",
-        "quality": null,
+        "channelId": null,
+        "quality": "HD",
         "isPrimary": false
       }
     ],
@@ -1206,7 +1346,7 @@
     "descriptionBn": "বাংলাদেশ জাতীয় ক্রিকেট দল ও বিপিএল এর অফিসিয়াল স্পোর্টস সম্প্রচারক।",
     "badge": "CRICKET LIVE",
     "themeColor": "#059669",
-    "defaultSourceId": "gtv-fast",
+    "defaultSourceId": "rh-gazi-tv-hd",
     "tags": [
       "gtv",
       "gazi",
@@ -1217,6 +1357,16 @@
     ],
     "sources": [
       {
+        "id": "rh-gazi-tv-hd",
+        "name": "Roserhari HD Stream (HLS)",
+        "type": "hls",
+        "url": "https://tv.roserhari.com:8443/GAZI.TV.HD/index.m3u8?session=a33edf32ffa2053d67e6d62f4662166c16a29463-c54ebcddfda34c33b3127c01-1798842818-1798821218",
+        "youtubeId": null,
+        "channelId": null,
+        "quality": "HD",
+        "isPrimary": true
+      },
+      {
         "id": "gtv-fast",
         "name": "GTV Fast Stream (HLS)",
         "type": "proxy",
@@ -1224,7 +1374,7 @@
         "youtubeId": null,
         "channelId": null,
         "quality": null,
-        "isPrimary": true
+        "isPrimary": false
       },
       {
         "id": "gtv-server2",
@@ -1325,6 +1475,16 @@
         "channelId": null,
         "quality": null,
         "isPrimary": true
+      },
+      {
+        "id": "scn-travel",
+        "name": "SCNBD Stream (Backup)",
+        "type": "hls",
+        "url": "https://streams2.sofast.tv/sofastplayout/33c31ac4-51fa-46ae-afd0-0d1fe5e60a80_0_HLS/master.m3u8",
+        "youtubeId": null,
+        "channelId": null,
+        "quality": "HD",
+        "isPrimary": false
       }
     ],
     "epg": [
@@ -1440,7 +1600,7 @@
     "descriptionBn": "ঐতিহ্যবাহী জাতীয় সম্প্রচার মাধ্যম, সবার চেনা বিটিভি।",
     "badge": "NATIONAL",
     "themeColor": "#15803D",
-    "defaultSourceId": "btv-live1",
+    "defaultSourceId": "rh-btv-hd",
     "tags": [
       "btv",
       "national",
@@ -1450,6 +1610,16 @@
     ],
     "sources": [
       {
+        "id": "rh-btv-hd",
+        "name": "Roserhari HD Stream (HLS)",
+        "type": "hls",
+        "url": "https://tv.roserhari.com:8443/BTV.HD/index.m3u8?session=f5f8fc6a31cd32178c570174a1d2cfae483d0940-f40e2922c31b9d09ced48e27-1798842818-1798821218",
+        "youtubeId": null,
+        "channelId": null,
+        "quality": "HD",
+        "isPrimary": true
+      },
+      {
         "id": "btv-live1",
         "name": "Live HD Stream (HLS)",
         "type": "proxy",
@@ -1457,7 +1627,7 @@
         "youtubeId": null,
         "channelId": null,
         "quality": null,
-        "isPrimary": true
+        "isPrimary": false
       }
     ],
     "epg": [
@@ -1669,6 +1839,16 @@
         "channelId": null,
         "quality": null,
         "isPrimary": true
+      },
+      {
+        "id": "scn-9bangla",
+        "name": "SCNBD Stream (Backup)",
+        "type": "hls",
+        "url": "https://dyjmyiv3bp2ez.cloudfront.net/pub-iotv9banaen8yq/liveabr/playlist.m3u8",
+        "youtubeId": null,
+        "channelId": null,
+        "quality": "HD",
+        "isPrimary": false
       }
     ],
     "epg": [
@@ -1810,6 +1990,16 @@
         "channelId": null,
         "quality": null,
         "isPrimary": true
+      },
+      {
+        "id": "scn-indiatoday",
+        "name": "SCNBD Stream (Backup)",
+        "type": "hls",
+        "url": "https://feeds.intoday.in/hltapps/api/master.m3u8",
+        "youtubeId": null,
+        "channelId": null,
+        "quality": "HD",
+        "isPrimary": false
       }
     ],
     "epg": [
@@ -1894,6 +2084,16 @@
         "channelId": null,
         "quality": null,
         "isPrimary": true
+      },
+      {
+        "id": "scn-wion",
+        "name": "SCNBD Stream (Backup)",
+        "type": "hls",
+        "url": "https://d7x8z4yuq42qn.cloudfront.net/index_7.m3u8",
+        "youtubeId": null,
+        "channelId": null,
+        "quality": "HD",
+        "isPrimary": false
       }
     ],
     "epg": [
@@ -2069,6 +2269,16 @@
         "youtubeId": "xHbvDaHrjTQ",
         "channelId": null,
         "quality": null,
+        "isPrimary": false
+      },
+      {
+        "id": "scn-ddbangla",
+        "name": "SCNBD Stream (Backup)",
+        "type": "hls",
+        "url": "https://d3qs3d2rkhfqrt.cloudfront.net/out/v1/7ff57cc9046b4c188b51a0d506f36e7f/index_3.m3u8",
+        "youtubeId": null,
+        "channelId": null,
+        "quality": "HD",
         "isPrimary": false
       }
     ],
@@ -3260,7 +3470,7 @@
     "descriptionBn": "ডব্লিউডব্লিউই (WWE Raw/Smackdown), উয়েফা চ্যাম্পিয়নস লিগ ও টেনিস সরাসরি।",
     "badge": "WWE & UEFA",
     "themeColor": "#DC2626",
-    "defaultSourceId": "ten1-bdix",
+    "defaultSourceId": "rh-sony-sports-1hd",
     "tags": [
       "sony",
       "sports",
@@ -3272,6 +3482,16 @@
     ],
     "sources": [
       {
+        "id": "rh-sony-sports-1hd",
+        "name": "Roserhari HD Stream (HLS)",
+        "type": "hls",
+        "url": "https://tv.roserhari.com:8443/SONY.SPORTS.1HD/index.m3u8?session=3c83429ac650f8c89c4d74ef573314588759c513-8cc664c863ea4bd26f9db9fe-1798842818-1798821218",
+        "youtubeId": null,
+        "channelId": null,
+        "quality": "HD",
+        "isPrimary": true
+      },
+      {
         "id": "ten1-bdix",
         "name": "Sony Sports Ten 1 (BDIX Live)",
         "type": "hls",
@@ -3279,7 +3499,7 @@
         "youtubeId": null,
         "channelId": null,
         "quality": null,
-        "isPrimary": true
+        "isPrimary": false
       },
       {
         "id": "ten1-stream",
@@ -3332,7 +3552,7 @@
     "descriptionBn": "ইউরোপীয় ফুটবল লিগ, বুন্দেসলিগা ও আন্তর্জাতিক ক্রীড়া সম্প্রচার।",
     "badge": "FOOTBALL",
     "themeColor": "#2563EB",
-    "defaultSourceId": "ten2-bdix",
+    "defaultSourceId": "rh-sony-sports2-hd",
     "tags": [
       "sony",
       "sports",
@@ -3342,6 +3562,16 @@
     ],
     "sources": [
       {
+        "id": "rh-sony-sports2-hd",
+        "name": "Roserhari HD Stream (HLS)",
+        "type": "hls",
+        "url": "https://tv.roserhari.com:8443/SONY.SPORTS2.HD/index.m3u8?session=77fb6360b4068336e4b42cc52a8f9e3975518fd3-5ca9291c48effd824b6a1c62-1798842818-1798821218",
+        "youtubeId": null,
+        "channelId": null,
+        "quality": "HD",
+        "isPrimary": true
+      },
+      {
         "id": "ten2-bdix",
         "name": "Sony Sports Ten 2 (BDIX Live)",
         "type": "hls",
@@ -3349,7 +3579,7 @@
         "youtubeId": null,
         "channelId": null,
         "quality": null,
-        "isPrimary": true
+        "isPrimary": false
       },
       {
         "id": "ten2-stream",
@@ -3404,7 +3634,7 @@
     "descriptionBn": "হিন্দি ধারাভাষ্যে আন্তর্জাতিক ক্রিকেট সিরিজ, ফুটবল ও রেসলিং।",
     "badge": "HINDI SPORTS",
     "themeColor": "#EA580C",
-    "defaultSourceId": "ten3-bdix",
+    "defaultSourceId": "rh-sony-sports-3",
     "tags": [
       "sony",
       "sports",
@@ -3415,6 +3645,16 @@
     ],
     "sources": [
       {
+        "id": "rh-sony-sports-3",
+        "name": "Roserhari HD Stream (HLS)",
+        "type": "hls",
+        "url": "https://tv.roserhari.com:8443/SONY.SPORTS.3/index.m3u8?session=e7d7abe42ce5ee4a8291fc4e0d3fbc307b46d388-e0e214366896237cf6dea5dc-1798842818-1798821218",
+        "youtubeId": null,
+        "channelId": null,
+        "quality": "HD",
+        "isPrimary": true
+      },
+      {
         "id": "ten3-bdix",
         "name": "Sony Sports Ten 3 (BDIX Live)",
         "type": "proxy",
@@ -3422,7 +3662,7 @@
         "youtubeId": null,
         "channelId": null,
         "quality": null,
-        "isPrimary": true
+        "isPrimary": false
       },
       {
         "id": "ten3-stream",
@@ -3487,7 +3727,7 @@
     "descriptionBn": "প্রিমিয়ার ক্রিকেট, টেনিস ও আন্তর্জাতিক লড়াই সরাসরি।",
     "badge": "CRICKET & TENNIS",
     "themeColor": "#0284C7",
-    "defaultSourceId": "ten5-bdix",
+    "defaultSourceId": "rh-sony-sports-5hd",
     "tags": [
       "sony",
       "sports",
@@ -3497,6 +3737,16 @@
     ],
     "sources": [
       {
+        "id": "rh-sony-sports-5hd",
+        "name": "Roserhari HD Stream (HLS)",
+        "type": "hls",
+        "url": "https://tv.roserhari.com:8443/SONY-SPORTS.5HD/index.m3u8?session=9d38a4a939f3f021fcf158148c1b2d7f1238ee63-50e4e672df747e434b785729-1798842818-1798821218",
+        "youtubeId": null,
+        "channelId": null,
+        "quality": "HD",
+        "isPrimary": true
+      },
+      {
         "id": "ten5-bdix",
         "name": "Sony Sports Ten 5 (BDIX Live)",
         "type": "hls",
@@ -3504,7 +3754,7 @@
         "youtubeId": null,
         "channelId": null,
         "quality": null,
-        "isPrimary": true
+        "isPrimary": false
       },
       {
         "id": "ten5-stream",
@@ -3549,7 +3799,7 @@
     "descriptionBn": "আইসিসি বিশ্বকাপ, আইপিএল, এশিয়া কাপ ও ভারতের আন্তর্জাতিক ক্রিকেট ম্যাচ সরাসরি।",
     "badge": "CRICKET HD",
     "themeColor": "#2563EB",
-    "defaultSourceId": "star1-bdix",
+    "defaultSourceId": "rh-star-sports1-hd",
     "tags": [
       "star",
       "sports",
@@ -3560,6 +3810,16 @@
     ],
     "sources": [
       {
+        "id": "rh-star-sports1-hd",
+        "name": "Roserhari HD Stream (HLS)",
+        "type": "hls",
+        "url": "https://tv.roserhari.com:8443/STAR.SPORTS1.HD/index.m3u8?session=ac2524c387b260660534c73c2032b800c240fafb-4e10654595733482df294604-1798842818-1798821218",
+        "youtubeId": null,
+        "channelId": null,
+        "quality": "HD",
+        "isPrimary": true
+      },
+      {
         "id": "star1-bdix",
         "name": "Star Sports 1 Hindi (BDIX Live)",
         "type": "hls",
@@ -3567,7 +3827,7 @@
         "youtubeId": null,
         "channelId": null,
         "quality": null,
-        "isPrimary": true
+        "isPrimary": false
       },
       {
         "id": "star1-stream",
@@ -3612,7 +3872,7 @@
     "descriptionBn": "আইসিসি টুর্নামেন্ট, আইপিএল ও প্রিমিয়ার ক্রিকেট লাইভ।",
     "badge": "IPL & ICC",
     "themeColor": "#2563EB",
-    "defaultSourceId": "star2-bdix",
+    "defaultSourceId": "rh-star-sports2-hd",
     "tags": [
       "star",
       "sports",
@@ -3622,6 +3882,16 @@
     ],
     "sources": [
       {
+        "id": "rh-star-sports2-hd",
+        "name": "Roserhari HD Stream (HLS)",
+        "type": "hls",
+        "url": "https://tv.roserhari.com:8443/STAR.SPORTS2.HD/index.m3u8?session=89da58cdec1331ed609befe5011fce781ddeebc6-38596f0af7758d478fd00f48-1798842818-1798821218",
+        "youtubeId": null,
+        "channelId": null,
+        "quality": "HD",
+        "isPrimary": true
+      },
+      {
         "id": "star2-bdix",
         "name": "Star Sports 2 (BDIX Live)",
         "type": "hls",
@@ -3629,7 +3899,7 @@
         "youtubeId": null,
         "channelId": null,
         "quality": null,
-        "isPrimary": true
+        "isPrimary": false
       },
       {
         "id": "star2-stream",
@@ -3684,7 +3954,7 @@
     "descriptionBn": "প্রিমিয়ার লিগ ফুটবল, উইম্বলডন টেনিস ও ফর্মুলা ওয়ান লাইভ।",
     "badge": "PREMIER LEAGUE",
     "themeColor": "#7C3AED",
-    "defaultSourceId": "starselect1-stream",
+    "defaultSourceId": "rh-star-sports-sel1-hd",
     "tags": [
       "star",
       "sports",
@@ -3694,6 +3964,16 @@
     ],
     "sources": [
       {
+        "id": "rh-star-sports-sel1-hd",
+        "name": "Roserhari HD Stream (HLS)",
+        "type": "hls",
+        "url": "https://tv.roserhari.com:8443/STAR.SPORTS-SEL1.HD/index.m3u8?session=ee93ec0c708b22bcdd62f08d3ca13ef7ad2b9f1c-cd440d1e608bc52c4586d652-1798842818-1798821218",
+        "youtubeId": null,
+        "channelId": null,
+        "quality": "HD",
+        "isPrimary": true
+      },
+      {
         "id": "starselect1-stream",
         "name": "Star Sports Select 1 HD (Server 1)",
         "type": "proxy",
@@ -3701,7 +3981,7 @@
         "youtubeId": null,
         "channelId": null,
         "quality": null,
-        "isPrimary": true
+        "isPrimary": false
       },
       {
         "id": "starselect1-backup",
@@ -3746,7 +4026,7 @@
     "descriptionBn": "প্রিমিয়ার লিগ ফুটবল, বুন্দেসলিগা, টেনিস ও আন্তর্জাতিক ক্রীড়া সরাসরি।",
     "badge": "EPL & TENNIS",
     "themeColor": "#6D28D9",
-    "defaultSourceId": "starselect2-bdix",
+    "defaultSourceId": "rh-star-sports-sel-2-hd",
     "tags": [
       "star",
       "sports",
@@ -3757,6 +4037,16 @@
     ],
     "sources": [
       {
+        "id": "rh-star-sports-sel-2-hd",
+        "name": "Roserhari HD Stream (HLS)",
+        "type": "hls",
+        "url": "https://tv.roserhari.com:8443/STAR.SPORTS.SEL.2.HD/index.m3u8?session=1cdddc833aabdf353fc6fd93587e9e1c49ca7776-aa9d5d90203d093a556bddad-1798842818-1798821218",
+        "youtubeId": null,
+        "channelId": null,
+        "quality": "HD",
+        "isPrimary": true
+      },
+      {
         "id": "starselect2-bdix",
         "name": "Star Sports Select 2 (BDIX Live)",
         "type": "proxy",
@@ -3764,7 +4054,7 @@
         "youtubeId": null,
         "channelId": null,
         "quality": null,
-        "isPrimary": true
+        "isPrimary": false
       },
       {
         "id": "starselect2-stream",
@@ -3939,6 +4229,16 @@
         "channelId": null,
         "quality": null,
         "isPrimary": true
+      },
+      {
+        "id": "scn-sportsgrid",
+        "name": "SCNBD Stream (Backup)",
+        "type": "hls",
+        "url": "https://tvsen6.aynaott.com/SportsGrid/index.m3u8",
+        "youtubeId": null,
+        "channelId": null,
+        "quality": "HD",
+        "isPrimary": false
       }
     ],
     "epg": [
@@ -4307,6 +4607,16 @@
         "channelId": null,
         "quality": null,
         "isPrimary": true
+      },
+      {
+        "id": "scn-dd",
+        "name": "SCNBD Stream (Backup)",
+        "type": "hls",
+        "url": "https://d3qs3d2rkhfqrt.cloudfront.net/out/v1/b17adfe543354fdd8d189b110617cddd/index.m3u8",
+        "youtubeId": null,
+        "channelId": null,
+        "quality": "HD",
+        "isPrimary": false
       }
     ],
     "epg": [
@@ -4331,7 +4641,7 @@
     "descriptionBn": "সারেগামাপা, দিদি নাম্বার ১ এবং সেরা বাংলা মেগা সিরিয়ালের ঐতিহ্যবাহী চ্যানেল।",
     "badge": "TOP DRAMA",
     "themeColor": "#EA580C",
-    "defaultSourceId": "zb-live1",
+    "defaultSourceId": "rh-zee-bangla-hd",
     "tags": [
       "zee",
       "bangla",
@@ -4343,6 +4653,16 @@
     ],
     "sources": [
       {
+        "id": "rh-zee-bangla-hd",
+        "name": "Roserhari HD Stream (HLS)",
+        "type": "hls",
+        "url": "https://tv.roserhari.com:8443/ZEE.BANGLA.CINEMA/index.m3u8?session=68946fb66466e06d938a01ae25d2e57bc04d0274-b4aacbcd80942f4eb0bc3de2-1798842818-1798821218",
+        "youtubeId": null,
+        "channelId": null,
+        "quality": "HD",
+        "isPrimary": true
+      },
+      {
         "id": "zb-live1",
         "name": "Zee Bangla CloudFront CDN (HLS)",
         "type": "proxy",
@@ -4350,7 +4670,7 @@
         "youtubeId": null,
         "channelId": null,
         "quality": null,
-        "isPrimary": true
+        "isPrimary": false
       },
       {
         "id": "zb-live2",
@@ -4747,7 +5067,7 @@
     "descriptionBn": "ভায়াকম১৮-এর জনপ্রিয় বাংলা পারিবারিক নাটক ও রোমান্টিক ধারাবাহিক।",
     "badge": "POPULAR",
     "themeColor": "#F43F5E",
-    "defaultSourceId": "colorsbangla-yt",
+    "defaultSourceId": "rh-colors-bangla-hd",
     "tags": [
       "colors",
       "bangla",
@@ -4757,6 +5077,16 @@
     ],
     "sources": [
       {
+        "id": "rh-colors-bangla-hd",
+        "name": "Roserhari HD Stream (HLS)",
+        "type": "hls",
+        "url": "https://tv.roserhari.com:8443/COLORS.BANGLA.CINEMA/index.m3u8?session=abeddac03d813830eeaadbc01ad65f83240b6a94-65224e439a6baa6674462f6d-1798842818-1798821218",
+        "youtubeId": null,
+        "channelId": null,
+        "quality": "HD",
+        "isPrimary": true
+      },
+      {
         "id": "colorsbangla-yt",
         "name": "Colors Bangla Official YouTube",
         "type": "youtube",
@@ -4764,7 +5094,17 @@
         "youtubeId": null,
         "channelId": "UCf2-GdOkxwOj3sEQkarAviw",
         "quality": null,
-        "isPrimary": true
+        "isPrimary": false
+      },
+      {
+        "id": "scn-colorsbangla",
+        "name": "SCNBD Stream (Backup)",
+        "type": "hls",
+        "url": "https://yupptvcatchupire.yuppcdn.net/preview/colorsbanglahd/800.m3u8",
+        "youtubeId": null,
+        "channelId": null,
+        "quality": "HD",
+        "isPrimary": false
       }
     ],
     "epg": [
@@ -4885,7 +5225,7 @@
     "descriptionBn": "টলিউড সুপারহিট সিনেমা, উত্তম-সুচিত্রার কালজয়ী ছবি ও দেব-জিতের এক নম্বর চ্যানেল।",
     "badge": "BENGALI CINEMA",
     "themeColor": "#E11D48",
-    "defaultSourceId": "jalshamovies-yt",
+    "defaultSourceId": "rh-jalsha-movies-hd",
     "tags": [
       "jalsha",
       "movies",
@@ -4897,6 +5237,16 @@
     ],
     "sources": [
       {
+        "id": "rh-jalsha-movies-hd",
+        "name": "Roserhari HD Stream (HLS)",
+        "type": "hls",
+        "url": "https://tv.roserhari.com:8443/JALSHA.MOVIES.HD/index.m3u8?session=42f207d80360d11ddea83567f9cc63f0b44180de-ee10def4f6c52f479f679e04-1798842818-1798821218",
+        "youtubeId": null,
+        "channelId": null,
+        "quality": "HD",
+        "isPrimary": true
+      },
+      {
         "id": "jalshamovies-yt",
         "name": "Star Jalsha Movies YouTube",
         "type": "youtube",
@@ -4904,7 +5254,7 @@
         "youtubeId": null,
         "channelId": "UCOP1LgKkAjUCDfSb4Ko8UlA",
         "quality": null,
-        "isPrimary": true
+        "isPrimary": false
       }
     ],
     "epg": [
@@ -4969,7 +5319,7 @@
     "descriptionBn": "বলিউড ও সাউথ ইন্ডিয়ান সুপারহিট বাংলা/হিন্দি ডাবড সিনেমার জনপ্রিয় চ্যানেল।",
     "badge": "BOLLYWOOD HD",
     "themeColor": "#E11D48",
-    "defaultSourceId": "sonymax-hls",
+    "defaultSourceId": "rh-sony-max-hd",
     "tags": [
       "sony",
       "max",
@@ -4980,6 +5330,16 @@
     ],
     "sources": [
       {
+        "id": "rh-sony-max-hd",
+        "name": "Roserhari HD Stream (HLS)",
+        "type": "hls",
+        "url": "https://tv.roserhari.com:8443/SONY.MAX.HD/index.m3u8?session=2a199d3380d6e7c97a7d454eaaeb8bb19d53d9f2-5f702369243e474a8fc3e0f2-1798842818-1798821218",
+        "youtubeId": null,
+        "channelId": null,
+        "quality": "HD",
+        "isPrimary": true
+      },
+      {
         "id": "sonymax-hls",
         "name": "Sony Max Cloud CDN (HLS 720p)",
         "type": "proxy",
@@ -4987,7 +5347,7 @@
         "youtubeId": null,
         "channelId": null,
         "quality": null,
-        "isPrimary": true
+        "isPrimary": false
       }
     ],
     "epg": [
@@ -5055,7 +5415,7 @@
     "descriptionBn": "বাংলাদেশের প্রথম পূর্ণাঙ্গ ব্যবসায়িক ও ২৪ ঘণ্টার তাজা সংবাদের টেলিভিশন চ্যানেল।",
     "badge": "BD NEWS LIVE",
     "themeColor": "#0284C7",
-    "defaultSourceId": "ekhontv-live1",
+    "defaultSourceId": "rh-eakhon-tv-hd",
     "tags": [
       "ekhon",
       "news",
@@ -5065,6 +5425,16 @@
     ],
     "sources": [
       {
+        "id": "rh-eakhon-tv-hd",
+        "name": "Roserhari HD Stream (HLS)",
+        "type": "hls",
+        "url": "https://tv.roserhari.com:8443/EAKHON.TV.HD/index.m3u8?session=b730487309af7188532b311207f929c1816268c0-00f9821ca02bacddf0dce14e-1798842818-1798821218",
+        "youtubeId": null,
+        "channelId": null,
+        "quality": "HD",
+        "isPrimary": true
+      },
+      {
         "id": "ekhontv-live1",
         "name": "Live HD Stream (HLS)",
         "type": "proxy",
@@ -5072,7 +5442,7 @@
         "youtubeId": null,
         "channelId": null,
         "quality": null,
-        "isPrimary": true
+        "isPrimary": false
       },
       {
         "id": "ekhon-yt",
@@ -5107,7 +5477,7 @@
     "descriptionBn": "আন্তর্জাতিক ক্রিকেট, পিএসএল, ফুটবল ও বিশ্ব ক্রীড়ার চব্বিশ ঘণ্টার এইচডি চ্যানেল।",
     "badge": "CRICKET & SPORTS",
     "themeColor": "#D97706",
-    "defaultSourceId": "asports-yt",
+    "defaultSourceId": "rh-a-sports-hd",
     "tags": [
       "asports",
       "sports",
@@ -5118,6 +5488,16 @@
     ],
     "sources": [
       {
+        "id": "rh-a-sports-hd",
+        "name": "Roserhari HD Stream (HLS)",
+        "type": "hls",
+        "url": "https://tv.roserhari.com:8443/A.SPORTS.HD/index.m3u8?session=703ab289fd24e41b86bf97cedd5351d2047db922-de51b6885c07771af64b5c9e-1798842818-1798821218",
+        "youtubeId": null,
+        "channelId": null,
+        "quality": "HD",
+        "isPrimary": true
+      },
+      {
         "id": "asports-yt",
         "name": "A Sports Official YouTube",
         "type": "youtube",
@@ -5125,7 +5505,17 @@
         "youtubeId": null,
         "channelId": "UCCLdGxMC4fwkaQ4AIcL7Z8w",
         "quality": null,
-        "isPrimary": true
+        "isPrimary": false
+      },
+      {
+        "id": "scn-a",
+        "name": "SCNBD Stream (Backup)",
+        "type": "hls",
+        "url": "https://rnttwmjcin.turknet.ercdn.net/lcpmvefbyo/aspor/aspor_480p.m3u8",
+        "youtubeId": null,
+        "channelId": null,
+        "quality": "HD",
+        "isPrimary": false
       }
     ],
     "epg": [
@@ -5150,7 +5540,7 @@
     "descriptionBn": "ভারতের অন্যতম জনপ্রিয় হিন্দি বিনোদন ও মেগা সিরিয়ালের চ্যানেল।",
     "badge": "STAR PLUS",
     "themeColor": "#2563EB",
-    "defaultSourceId": "starplus-hls",
+    "defaultSourceId": "rh-star-plus-hd",
     "tags": [
       "star",
       "plus",
@@ -5160,6 +5550,16 @@
     ],
     "sources": [
       {
+        "id": "rh-star-plus-hd",
+        "name": "Roserhari HD Stream (HLS)",
+        "type": "hls",
+        "url": "https://tv.roserhari.com:8443/STAR.MOVIES.HD/index.m3u8?session=fec114ed600ddd3e905268a9986ad912129dc95c-7505273bec02ea10b9ec2e4e-1798842818-1798821218",
+        "youtubeId": null,
+        "channelId": null,
+        "quality": "HD",
+        "isPrimary": true
+      },
+      {
         "id": "starplus-hls",
         "name": "CloudFront CDN (HLS)",
         "type": "proxy",
@@ -5167,7 +5567,7 @@
         "youtubeId": null,
         "channelId": null,
         "quality": null,
-        "isPrimary": true
+        "isPrimary": false
       }
     ],
     "epg": [
@@ -5192,7 +5592,7 @@
     "descriptionBn": "জনপ্রিয় হিন্দি নাটক, রিয়েলিটি শো ও পারিবারিক বিনোদন।",
     "badge": "ZEE TV",
     "themeColor": "#7C3AED",
-    "defaultSourceId": "zeetv-hls",
+    "defaultSourceId": "rh-zee-tv-hd",
     "tags": [
       "zee",
       "zeetv",
@@ -5202,6 +5602,16 @@
     ],
     "sources": [
       {
+        "id": "rh-zee-tv-hd",
+        "name": "Roserhari HD Stream (HLS)",
+        "type": "hls",
+        "url": "https://tv.roserhari.com:8443/ZEE.CINEMA.HD/index.m3u8?session=05bcd7cdc86284d6dc2c81dfc634f8ba9e4d4577-4e75e5ffe1d2d8c4a43594e3-1798842818-1798821218",
+        "youtubeId": null,
+        "channelId": null,
+        "quality": "HD",
+        "isPrimary": true
+      },
+      {
         "id": "zeetv-hls",
         "name": "Wurl Global CDN (HLS)",
         "type": "proxy",
@@ -5209,7 +5619,7 @@
         "youtubeId": null,
         "channelId": null,
         "quality": null,
-        "isPrimary": true
+        "isPrimary": false
       }
     ],
     "epg": [
@@ -5276,7 +5686,7 @@
     "descriptionBn": "হলিউডের সেরা অ্যাকশন ও ব্লকবাস্টার ইংরেজি সিনেমা।",
     "badge": "HOLLYWOOD",
     "themeColor": "#DC2626",
-    "defaultSourceId": "sonypix-hls",
+    "defaultSourceId": "rh-sony-pix-hd",
     "tags": [
       "sony",
       "pix",
@@ -5286,6 +5696,16 @@
     ],
     "sources": [
       {
+        "id": "rh-sony-pix-hd",
+        "name": "Roserhari HD Stream (HLS)",
+        "type": "hls",
+        "url": "https://tv.roserhari.com:8443/SONY.PIX.HD/index.m3u8?session=3e2e16e38405824e06fa14bf8ff0dfb9ff12c391-128fc8cc764bfee300592367-1798842818-1798821218",
+        "youtubeId": null,
+        "channelId": null,
+        "quality": "HD",
+        "isPrimary": true
+      },
+      {
         "id": "sonypix-hls",
         "name": "Sony Pix CDN (HLS)",
         "type": "proxy",
@@ -5293,7 +5713,7 @@
         "youtubeId": null,
         "channelId": null,
         "quality": null,
-        "isPrimary": true
+        "isPrimary": false
       }
     ],
     "epg": [
@@ -5318,7 +5738,7 @@
     "descriptionBn": "বলিউড ও সাউথ ইন্ডিয়ান সুপারহিট সিনেমার চ্যানেল।",
     "badge": "MOVIES",
     "themeColor": "#EA580C",
-    "defaultSourceId": "colorscineplex-hls",
+    "defaultSourceId": "rh-colors-hd",
     "tags": [
       "colors",
       "cineplex",
@@ -5328,6 +5748,16 @@
     ],
     "sources": [
       {
+        "id": "rh-colors-hd",
+        "name": "Roserhari HD Stream (HLS)",
+        "type": "hls",
+        "url": "https://tv.roserhari.com:8443/COLORS.CINEPLEX.HD/index.m3u8?session=ebb31cc976b19fb0c5157fc9616b5b6d553ffc20-cc657e6ff5a29601eab0cbe4-1798842818-1798821218",
+        "youtubeId": null,
+        "channelId": null,
+        "quality": "HD",
+        "isPrimary": true
+      },
+      {
         "id": "colorscineplex-hls",
         "name": "CloudFront CDN (HLS)",
         "type": "proxy",
@@ -5335,7 +5765,7 @@
         "youtubeId": null,
         "channelId": null,
         "quality": null,
-        "isPrimary": true
+        "isPrimary": false
       }
     ],
     "epg": [
@@ -5453,7 +5883,7 @@
     "descriptionBn": "বাংলাদেশের শীর্ষস্থানীয় বেসরকারি টিভি চ্যানেল — নাটক, সংবাদ ও টেলিফিল্ম।",
     "badge": "BD TV",
     "themeColor": "#16A34A",
-    "defaultSourceId": "channeli-live1",
+    "defaultSourceId": "rh-channel-i-hd",
     "tags": [
       "channeli",
       "bangla",
@@ -5463,6 +5893,16 @@
     ],
     "sources": [
       {
+        "id": "rh-channel-i-hd",
+        "name": "Roserhari HD Stream (HLS)",
+        "type": "hls",
+        "url": "https://tv.roserhari.com:8443/CHANNEL.I.HD/index.m3u8?session=fde0859e141752846e0c593b2b3f9e08b8399958-2d49c794bcc0f570f99bdbe7-1798842818-1798821218",
+        "youtubeId": null,
+        "channelId": null,
+        "quality": "HD",
+        "isPrimary": true
+      },
+      {
         "id": "channeli-live1",
         "name": "Live HD Stream (HLS)",
         "type": "proxy",
@@ -5470,7 +5910,7 @@
         "youtubeId": null,
         "channelId": null,
         "quality": null,
-        "isPrimary": true
+        "isPrimary": false
       },
       {
         "id": "channeli-live2",
@@ -5505,7 +5945,7 @@
     "descriptionBn": "সুলতান সুলেমান ও জনপ্রিয় বাংলা মেগা সিরিয়ালের চ্যানেল।",
     "badge": "BD DRAMA",
     "themeColor": "#059669",
-    "defaultSourceId": "deeptotv-hls",
+    "defaultSourceId": "rh-deeptotv-hd",
     "tags": [
       "deepto",
       "bangla",
@@ -5515,6 +5955,16 @@
     ],
     "sources": [
       {
+        "id": "rh-deeptotv-hd",
+        "name": "Roserhari HD Stream (HLS)",
+        "type": "hls",
+        "url": "https://tv.roserhari.com:8443/DEEPTOTV.HD/index.m3u8?session=c60877e61268bdc40e7805b33c1e962e256f6576-8e900386b3a1a9dd6c079f07-1798842818-1798821218",
+        "youtubeId": null,
+        "channelId": null,
+        "quality": "HD",
+        "isPrimary": true
+      },
+      {
         "id": "deeptotv-hls",
         "name": "GPCDN Stream (HLS)",
         "type": "proxy",
@@ -5522,7 +5972,7 @@
         "youtubeId": null,
         "channelId": null,
         "quality": null,
-        "isPrimary": true
+        "isPrimary": false
       }
     ],
     "epg": [
@@ -5547,7 +5997,7 @@
     "descriptionBn": "বাংলাদেশের বিনোদন, খেলা ও সমসাময়িক টক-শো চ্যানেল।",
     "badge": "BD TV",
     "themeColor": "#0891B2",
-    "defaultSourceId": "nagorik-yt",
+    "defaultSourceId": "rh-nagorik-tv-hd",
     "tags": [
       "nagorik",
       "bangla",
@@ -5556,6 +6006,16 @@
     ],
     "sources": [
       {
+        "id": "rh-nagorik-tv-hd",
+        "name": "Roserhari HD Stream (HLS)",
+        "type": "hls",
+        "url": "https://tv.roserhari.com:8443/NAGORIK.TV.HD/index.m3u8?session=5a0c399cdbb0bae37ef34c098b0b7383ffd2e254-8cee548190942020506ef85a-1798842818-1798821218",
+        "youtubeId": null,
+        "channelId": null,
+        "quality": "HD",
+        "isPrimary": true
+      },
+      {
         "id": "nagorik-yt",
         "name": "Nagorik TV Official YouTube",
         "type": "youtube",
@@ -5563,7 +6023,7 @@
         "youtubeId": null,
         "channelId": "UCig6MgICx3g8p3IHZM45oEA",
         "quality": null,
-        "isPrimary": true
+        "isPrimary": false
       }
     ],
     "epg": [
@@ -5640,7 +6100,7 @@
     "descriptionBn": "২৪ ঘণ্টার বাংলাদেশের তাজা সংবাদ ও সরাসরি টক-শো।",
     "badge": "BD NEWS",
     "themeColor": "#DC2626",
-    "defaultSourceId": "dbcnews-live1",
+    "defaultSourceId": "rh-dbc-news-hd",
     "tags": [
       "dbc",
       "news",
@@ -5649,6 +6109,16 @@
     ],
     "sources": [
       {
+        "id": "rh-dbc-news-hd",
+        "name": "Roserhari HD Stream (HLS)",
+        "type": "hls",
+        "url": "https://tv.roserhari.com:8443/DBC.NEWS.HD/index.m3u8?session=e2b55cd7855cf435a7a036c8fa506b4dffbc4f6e-a69ac009f13aeaa8497a739c-1798842818-1798821218",
+        "youtubeId": null,
+        "channelId": null,
+        "quality": "HD",
+        "isPrimary": true
+      },
+      {
         "id": "dbcnews-live1",
         "name": "DBC News Live (HLS)",
         "type": "proxy",
@@ -5656,7 +6126,7 @@
         "youtubeId": null,
         "channelId": null,
         "quality": null,
-        "isPrimary": true
+        "isPrimary": false
       },
       {
         "id": "dbcnews-yt",
@@ -5691,7 +6161,7 @@
     "descriptionBn": "২৪ ঘণ্টার জাতীয় ও আন্তর্জাতিক সংবাদ বুলেটিন।",
     "badge": "BD NEWS",
     "themeColor": "#B91C1C",
-    "defaultSourceId": "atnnews-live1",
+    "defaultSourceId": "rh-bangla-tv-hd",
     "tags": [
       "atn",
       "news",
@@ -5700,6 +6170,16 @@
     ],
     "sources": [
       {
+        "id": "rh-bangla-tv-hd",
+        "name": "Roserhari HD Stream (HLS)",
+        "type": "hls",
+        "url": "https://tv.roserhari.com:8443/ATN.NEWS.HD/index.m3u8?session=977bfbb974fe633be53e5d16dd418c818929c1e3-5a7c0efa8e068445ee485abc-1798842818-1798821218",
+        "youtubeId": null,
+        "channelId": null,
+        "quality": "HD",
+        "isPrimary": true
+      },
+      {
         "id": "atnnews-live1",
         "name": "Live HD Stream (HLS)",
         "type": "proxy",
@@ -5707,7 +6187,7 @@
         "youtubeId": null,
         "channelId": null,
         "quality": null,
-        "isPrimary": true
+        "isPrimary": false
       },
       {
         "id": "atnnews-yt",
@@ -5742,7 +6222,7 @@
     "descriptionBn": "আন্তর্জাতিক তাজা খবর ও অনুসন্ধানী প্রামাণ্যচিত্র।",
     "badge": "WORLD NEWS",
     "themeColor": "#D97706",
-    "defaultSourceId": "aljazeera-hls",
+    "defaultSourceId": "rh-aljazeera-hd",
     "tags": [
       "aljazeera",
       "news",
@@ -5751,6 +6231,16 @@
     ],
     "sources": [
       {
+        "id": "rh-aljazeera-hd",
+        "name": "Roserhari HD Stream (HLS)",
+        "type": "hls",
+        "url": "https://tv.roserhari.com:8443/ALJAZEERA.HD/index.m3u8?session=276d4079a8575ad903e4249139f8756e31e11418-17630e61897b2a1a10e9ee3e-1798842818-1798821218",
+        "youtubeId": null,
+        "channelId": null,
+        "quality": "HD",
+        "isPrimary": true
+      },
+      {
         "id": "aljazeera-hls",
         "name": "Al Jazeera Official CDN",
         "type": "proxy",
@@ -5758,7 +6248,7 @@
         "youtubeId": null,
         "channelId": null,
         "quality": null,
-        "isPrimary": true
+        "isPrimary": false
       }
     ],
     "epg": [
@@ -5885,7 +6375,7 @@
     "descriptionBn": "আন্তর্জাতিক ক্রিকেট, পিএসএল ও ফুটবল সরাসরি সম্প্রচার।",
     "badge": "CRICKET",
     "themeColor": "#15803D",
-    "defaultSourceId": "ptvsports-live1",
+    "defaultSourceId": "rh-ptv-sports-hd",
     "tags": [
       "ptv",
       "sports",
@@ -5895,6 +6385,16 @@
     ],
     "sources": [
       {
+        "id": "rh-ptv-sports-hd",
+        "name": "Roserhari HD Stream (HLS)",
+        "type": "hls",
+        "url": "https://tv.roserhari.com:8443/PTV-SPORTS-HD/index.m3u8?session=ed1b52a739f7638e5f4ff1f279871d2a4b9c37c4-7dd1a5dc1e987495b3d5a5d7-1798842818-1798821218",
+        "youtubeId": null,
+        "channelId": null,
+        "quality": "HD",
+        "isPrimary": true
+      },
+      {
         "id": "ptvsports-live1",
         "name": "Live HD Stream (HLS)",
         "type": "proxy",
@@ -5902,7 +6402,7 @@
         "youtubeId": null,
         "channelId": null,
         "quality": null,
-        "isPrimary": true
+        "isPrimary": false
       },
       {
         "id": "ptvsports-live2",
@@ -5937,7 +6437,7 @@
     "descriptionBn": "টেনিস, সাইক্লিং, মোটরস্পোর্টস ও ইউরোপীয় ক্রীড়া।",
     "badge": "EURO SPORTS",
     "themeColor": "#1D4ED8",
-    "defaultSourceId": "eurosport-hls",
+    "defaultSourceId": "rh-eurosports-hd",
     "tags": [
       "eurosport",
       "sports",
@@ -5946,6 +6446,16 @@
     ],
     "sources": [
       {
+        "id": "rh-eurosports-hd",
+        "name": "Roserhari HD Stream (HLS)",
+        "type": "hls",
+        "url": "https://tv.roserhari.com:8443/EUROSPORTS.HD/index.m3u8?session=effc8f70e61eaf7360460e7b7e46b8b06bbf49b1-ab05b906a28e067f8d15d268-1798842818-1798821218",
+        "youtubeId": null,
+        "channelId": null,
+        "quality": "HD",
+        "isPrimary": true
+      },
+      {
         "id": "eurosport-hls",
         "name": "Redge Media CDN (HLS)",
         "type": "proxy",
@@ -5953,7 +6463,7 @@
         "youtubeId": null,
         "channelId": null,
         "quality": null,
-        "isPrimary": true
+        "isPrimary": false
       }
     ],
     "epg": [
@@ -6178,6 +6688,16 @@
         "channelId": null,
         "quality": "1080p",
         "isPrimary": true
+      },
+      {
+        "id": "scn-beinsportsxtra",
+        "name": "SCNBD Stream (Backup)",
+        "type": "hls",
+        "url": "https://bein-esp-xumo.amagi.tv/playlistR1080p.m3u8",
+        "youtubeId": null,
+        "channelId": null,
+        "quality": "HD",
+        "isPrimary": false
       }
     ],
     "epg": [
@@ -6202,7 +6722,7 @@
     "descriptionBn": "ডিসকভারি ইন্টারন্যাশনাল: বিজ্ঞান, প্রকৃতি, অ্যাডভেঞ্চার ও প্রামাণ্যচিত্র।",
     "badge": "DOCUMENTARY",
     "themeColor": "#0284C7",
-    "defaultSourceId": "discovery-live1",
+    "defaultSourceId": "rh-discovery-hd",
     "tags": [
       "discovery",
       "documentary",
@@ -6212,6 +6732,16 @@
     ],
     "sources": [
       {
+        "id": "rh-discovery-hd",
+        "name": "Roserhari HD Stream (HLS)",
+        "type": "hls",
+        "url": "https://tv.roserhari.com:8443/DISCOVERY.HD/index.m3u8?session=b21f9f875efe6033305d2563b47b44067a2d058e-d093c9d1eb671673778935d1-1798842818-1798821218",
+        "youtubeId": null,
+        "channelId": null,
+        "quality": "HD",
+        "isPrimary": true
+      },
+      {
         "id": "discovery-live1",
         "name": "Live HD Stream (HLS)",
         "type": "proxy",
@@ -6219,7 +6749,7 @@
         "youtubeId": null,
         "channelId": null,
         "quality": null,
-        "isPrimary": true
+        "isPrimary": false
       },
       {
         "id": "discovery-live2",
@@ -6312,6 +6842,16 @@
         "channelId": null,
         "quality": null,
         "isPrimary": true
+      },
+      {
+        "id": "scn-discovery",
+        "name": "SCNBD Stream (Backup)",
+        "type": "hls",
+        "url": "https://wildearth-plex.amagi.tv/master.m3u8",
+        "youtubeId": null,
+        "channelId": null,
+        "quality": "HD",
+        "isPrimary": false
       }
     ],
     "epg": [
@@ -6336,7 +6876,7 @@
     "descriptionBn": "প্রকৃতি, বন্যপ্রাণী ও পৃথিবীর অজানা রহস্য নিয়ে বিবিসি-র ডকুমেন্টারি।",
     "badge": "NATURE",
     "themeColor": "#059669",
-    "defaultSourceId": "bbcearth-hls",
+    "defaultSourceId": "rh-bbc-news",
     "tags": [
       "bbc",
       "earth",
@@ -6346,6 +6886,16 @@
     ],
     "sources": [
       {
+        "id": "rh-bbc-news",
+        "name": "Roserhari HD Stream (HLS)",
+        "type": "hls",
+        "url": "https://tv.roserhari.com:8443/SONY.BBC.EARTH.HD/index.m3u8?session=c95bb9ba3b51bf211f3e8bbfef967b871a405821-c70605acb3e43833d6c363da-1798842818-1798821218",
+        "youtubeId": null,
+        "channelId": null,
+        "quality": "HD",
+        "isPrimary": true
+      },
+      {
         "id": "bbcearth-hls",
         "name": "Amagi Official CDN (HLS)",
         "type": "proxy",
@@ -6353,7 +6903,7 @@
         "youtubeId": null,
         "channelId": null,
         "quality": null,
-        "isPrimary": true
+        "isPrimary": false
       }
     ],
     "epg": [
@@ -6364,6 +6914,3296 @@
         "endTime": "23:59",
         "description": "প্রকৃতি, বন্যপ্রাণী ও পৃথিবীর অজানা রহস্য নিয়ে বিবিসি-র ডকুমেন্টারি।",
         "descriptionEn": "Breathtaking natural history, wildlife and planet Earth documentaries from BBC."
+      }
+    ]
+  },
+  {
+    "id": "rh-fast-sports-hd",
+    "name": "FAST SPORTS",
+    "nameBn": "FAST SPORTS",
+    "category": "sports",
+    "country": "INT",
+    "logo": "assets/logos/fast-sports-hd.png",
+    "description": "FAST SPORTS Live HD broadcast from Roserhari TV.",
+    "descriptionBn": "FAST SPORTS লাইভ এইচডি সম্প্রচার (Roserhari TV)।",
+    "badge": "LIVE",
+    "themeColor": "#7C6FFF",
+    "defaultSourceId": "rh-fast-sports-hd",
+    "tags": [
+      "roserhari",
+      "live",
+      "fast.sports.hd"
+    ],
+    "sources": [
+      {
+        "id": "rh-fast-sports-hd",
+        "name": "Roserhari HD Stream (HLS)",
+        "type": "hls",
+        "url": "https://tv.roserhari.com:8443/FAST.SPORTS.HD/index.m3u8?session=a5cd0a237e2a94d9a275cd5a36e1ca83bc2e321a-ddeb7825bb3e042c1e084542-1798842818-1798821218",
+        "youtubeId": null,
+        "channelId": null,
+        "quality": "HD",
+        "isPrimary": true
+      }
+    ]
+  },
+  {
+    "id": "rh-sony-sports-4",
+    "name": "SONY SPORTS 4",
+    "nameBn": "SONY SPORTS 4",
+    "category": "sports",
+    "country": "INT",
+    "logo": "assets/logos/sony-sports-4.png",
+    "description": "SONY SPORTS 4 Live HD broadcast from Roserhari TV.",
+    "descriptionBn": "SONY SPORTS 4 লাইভ এইচডি সম্প্রচার (Roserhari TV)।",
+    "badge": "LIVE",
+    "themeColor": "#7C6FFF",
+    "defaultSourceId": "rh-sony-sports-4",
+    "tags": [
+      "roserhari",
+      "live",
+      "sony.sports.4"
+    ],
+    "sources": [
+      {
+        "id": "rh-sony-sports-4",
+        "name": "Roserhari HD Stream (HLS)",
+        "type": "hls",
+        "url": "https://tv.roserhari.com:8443/SONY.SPORTS.4/index.m3u8?session=589504743253ff549444e0a5288c8650bc2f8933-179f7b326f0b8fde9d49a353-1798842818-1798821218",
+        "youtubeId": null,
+        "channelId": null,
+        "quality": "HD",
+        "isPrimary": true
+      }
+    ]
+  },
+  {
+    "id": "rh-star-sports-3",
+    "name": "STAR-SPORTS 3",
+    "nameBn": "STAR-SPORTS 3",
+    "category": "sports",
+    "country": "INT",
+    "logo": "assets/logos/star-sports-3.png",
+    "description": "STAR-SPORTS 3 Live HD broadcast from Roserhari TV.",
+    "descriptionBn": "STAR-SPORTS 3 লাইভ এইচডি সম্প্রচার (Roserhari TV)।",
+    "badge": "LIVE",
+    "themeColor": "#7C6FFF",
+    "defaultSourceId": "rh-star-sports-3",
+    "tags": [
+      "roserhari",
+      "live",
+      "star-sports.3"
+    ],
+    "sources": [
+      {
+        "id": "rh-star-sports-3",
+        "name": "Roserhari HD Stream (HLS)",
+        "type": "hls",
+        "url": "https://tv.roserhari.com:8443/STAR-SPORTS.3/index.m3u8?session=1bdc84da14b03f881a12083b4e99a1c36b815521-4ca5645b753ac7892a439186-1798842818-1798821218",
+        "youtubeId": null,
+        "channelId": null,
+        "quality": "HD",
+        "isPrimary": true
+      }
+    ]
+  },
+  {
+    "id": "rh-bijoy-tv-hd",
+    "name": "BIJOY TV",
+    "nameBn": "BIJOY TV",
+    "category": "entertainment",
+    "country": "BD",
+    "logo": "assets/logos/bijoy-tv-hd.png",
+    "description": "BIJOY TV Live HD broadcast from Roserhari TV.",
+    "descriptionBn": "BIJOY TV লাইভ এইচডি সম্প্রচার (Roserhari TV)।",
+    "badge": "LIVE",
+    "themeColor": "#7C6FFF",
+    "defaultSourceId": "rh-bijoy-tv-hd",
+    "tags": [
+      "roserhari",
+      "live",
+      "bijoy.tv.hd"
+    ],
+    "sources": [
+      {
+        "id": "rh-bijoy-tv-hd",
+        "name": "Roserhari HD Stream (HLS)",
+        "type": "hls",
+        "url": "https://tv.roserhari.com:8443/BIJOY.TV.HD/index.m3u8?session=85719f4c0162c0ba5cb6c945f79fc39390ad1f9d-e4432a0f47545ceda600035e-1798842818-1798821218",
+        "youtubeId": null,
+        "channelId": null,
+        "quality": "HD",
+        "isPrimary": true
+      }
+    ]
+  },
+  {
+    "id": "rh-dw-news-hd",
+    "name": "DW NEWS",
+    "nameBn": "DW NEWS",
+    "category": "news",
+    "country": "BD",
+    "logo": "assets/logos/dw-news-hd.png",
+    "description": "DW NEWS Live HD broadcast from Roserhari TV.",
+    "descriptionBn": "DW NEWS লাইভ এইচডি সম্প্রচার (Roserhari TV)।",
+    "badge": "LIVE",
+    "themeColor": "#7C6FFF",
+    "defaultSourceId": "rh-dw-news-hd",
+    "tags": [
+      "roserhari",
+      "live",
+      "dw.news.hd"
+    ],
+    "sources": [
+      {
+        "id": "rh-dw-news-hd",
+        "name": "Roserhari HD Stream (HLS)",
+        "type": "hls",
+        "url": "https://tv.roserhari.com:8443/DW.NEWS.HD/index.m3u8?session=561626cf9213c81887c412e54cd0bb559dab02f2-21e051714d0550d5d922875f-1798842818-1798821218",
+        "youtubeId": null,
+        "channelId": null,
+        "quality": "HD",
+        "isPrimary": true
+      },
+      {
+        "id": "scn-dw",
+        "name": "SCNBD Stream (Backup)",
+        "type": "hls",
+        "url": "https://dwamdstream102.akamaized.net/hls/live/2015525/dwstream102/master.m3u8",
+        "youtubeId": null,
+        "channelId": null,
+        "quality": "HD",
+        "isPrimary": false
+      }
+    ]
+  },
+  {
+    "id": "rh-geo-news-hd",
+    "name": "GEO NEWS",
+    "nameBn": "GEO NEWS",
+    "category": "news",
+    "country": "BD",
+    "logo": "assets/logos/geo-news-hd.png",
+    "description": "GEO NEWS Live HD broadcast from Roserhari TV.",
+    "descriptionBn": "GEO NEWS লাইভ এইচডি সম্প্রচার (Roserhari TV)।",
+    "badge": "LIVE",
+    "themeColor": "#7C6FFF",
+    "defaultSourceId": "rh-geo-news-hd",
+    "tags": [
+      "roserhari",
+      "live",
+      "geo.news.hd"
+    ],
+    "sources": [
+      {
+        "id": "rh-geo-news-hd",
+        "name": "Roserhari HD Stream (HLS)",
+        "type": "hls",
+        "url": "https://tv.roserhari.com:8443/GEO.NEWS.HD/index.m3u8?session=6997b7c8f0f835d5501297f48863e7761f1ad303-81052306595e97a428e832fd-1798842818-1798821218",
+        "youtubeId": null,
+        "channelId": null,
+        "quality": "HD",
+        "isPrimary": true
+      }
+    ]
+  },
+  {
+    "id": "rh-axn-hd",
+    "name": "AXN",
+    "nameBn": "AXN",
+    "category": "entertainment",
+    "country": "INT",
+    "logo": "assets/logos/axn-hd.png",
+    "description": "AXN Live HD broadcast from Roserhari TV.",
+    "descriptionBn": "AXN লাইভ এইচডি সম্প্রচার (Roserhari TV)।",
+    "badge": "LIVE",
+    "themeColor": "#7C6FFF",
+    "defaultSourceId": "rh-axn-hd",
+    "tags": [
+      "roserhari",
+      "live",
+      "axn.hd"
+    ],
+    "sources": [
+      {
+        "id": "rh-axn-hd",
+        "name": "Roserhari HD Stream (HLS)",
+        "type": "hls",
+        "url": "https://tv.roserhari.com:8443/AXN.HD/index.m3u8?session=701e752e4043cfbb28d46198877207ccb85ae7f6-d10b35f673f384f5c56c4ae3-1798842818-1798821218",
+        "youtubeId": null,
+        "channelId": null,
+        "quality": "HD",
+        "isPrimary": true
+      }
+    ]
+  },
+  {
+    "id": "rh-enter10-bangla",
+    "name": "ENTER10 BANGLA",
+    "nameBn": "ENTER10 BANGLA",
+    "category": "entertainment",
+    "country": "INT",
+    "logo": "assets/logos/enter10-bangla.png",
+    "description": "ENTER10 BANGLA Live HD broadcast from Roserhari TV.",
+    "descriptionBn": "ENTER10 BANGLA লাইভ এইচডি সম্প্রচার (Roserhari TV)।",
+    "badge": "LIVE",
+    "themeColor": "#7C6FFF",
+    "defaultSourceId": "rh-enter10-bangla",
+    "tags": [
+      "roserhari",
+      "live",
+      "enter10.bangla"
+    ],
+    "sources": [
+      {
+        "id": "rh-enter10-bangla",
+        "name": "Roserhari HD Stream (HLS)",
+        "type": "hls",
+        "url": "https://tv.roserhari.com:8443/ENTER10.BANGLA/index.m3u8?session=df89e94bb8c863866a78eefe0d92e0dce4d4964d-79209de3aa02c4d963b7b2ac-1798842818-1798821218",
+        "youtubeId": null,
+        "channelId": null,
+        "quality": "HD",
+        "isPrimary": true
+      }
+    ]
+  },
+  {
+    "id": "rh-etv-bangla-hd",
+    "name": "ETV BANGLA",
+    "nameBn": "ETV BANGLA",
+    "category": "entertainment",
+    "country": "INT",
+    "logo": "assets/logos/etv-bangla-hd.png",
+    "description": "ETV BANGLA Live HD broadcast from Roserhari TV.",
+    "descriptionBn": "ETV BANGLA লাইভ এইচডি সম্প্রচার (Roserhari TV)।",
+    "badge": "LIVE",
+    "themeColor": "#7C6FFF",
+    "defaultSourceId": "rh-etv-bangla-hd",
+    "tags": [
+      "roserhari",
+      "live",
+      "etv.bangla.hd"
+    ],
+    "sources": [
+      {
+        "id": "rh-etv-bangla-hd",
+        "name": "Roserhari HD Stream (HLS)",
+        "type": "hls",
+        "url": "https://tv.roserhari.com:8443/ETV.BANGLA.HD/index.m3u8?session=8d143094038020610719da7ba709027bf5e57bb5-8db954efeee87c7100b9e2e6-1798842818-1798821218",
+        "youtubeId": null,
+        "channelId": null,
+        "quality": "HD",
+        "isPrimary": true
+      }
+    ]
+  },
+  {
+    "id": "rh-hum-masala-tv",
+    "name": "HUM MASALA TV",
+    "nameBn": "HUM MASALA TV",
+    "category": "entertainment",
+    "country": "INT",
+    "logo": "assets/logos/hum-masala-tv.png",
+    "description": "HUM MASALA TV Live HD broadcast from Roserhari TV.",
+    "descriptionBn": "HUM MASALA TV লাইভ এইচডি সম্প্রচার (Roserhari TV)।",
+    "badge": "LIVE",
+    "themeColor": "#7C6FFF",
+    "defaultSourceId": "rh-hum-masala-tv",
+    "tags": [
+      "roserhari",
+      "live",
+      "hum.masala.tv"
+    ],
+    "sources": [
+      {
+        "id": "rh-hum-masala-tv",
+        "name": "Roserhari HD Stream (HLS)",
+        "type": "hls",
+        "url": "https://tv.roserhari.com:8443/HUM.MASALA.TV/index.m3u8?session=5922f02636c298067bf1cbb3e938522a7035e92c-c65b4158cb9caeff1694390f-1798842818-1798821218",
+        "youtubeId": null,
+        "channelId": null,
+        "quality": "HD",
+        "isPrimary": true
+      }
+    ]
+  },
+  {
+    "id": "rh-lotus-tv-hd",
+    "name": "Lotus TV",
+    "nameBn": "Lotus TV",
+    "category": "entertainment",
+    "country": "INT",
+    "logo": "assets/logos/lotus-tv-hd.png",
+    "description": "Lotus TV Live HD broadcast from Roserhari TV.",
+    "descriptionBn": "Lotus TV লাইভ এইচডি সম্প্রচার (Roserhari TV)।",
+    "badge": "LIVE",
+    "themeColor": "#7C6FFF",
+    "defaultSourceId": "rh-lotus-tv-hd",
+    "tags": [
+      "roserhari",
+      "live",
+      "lotus.tv.hd"
+    ],
+    "sources": [
+      {
+        "id": "rh-lotus-tv-hd",
+        "name": "Roserhari HD Stream (HLS)",
+        "type": "hls",
+        "url": "https://tv.roserhari.com:8443/Lotus.TV.HD/index.m3u8?session=64c27843f7130bb02b3ffed17fdab4337375dc41-b00b797ae9bd7a2ea704dd1f-1798842818-1798821218",
+        "youtubeId": null,
+        "channelId": null,
+        "quality": "HD",
+        "isPrimary": true
+      }
+    ]
+  },
+  {
+    "id": "rh-sony-aat",
+    "name": "SONY AAT",
+    "nameBn": "SONY AAT",
+    "category": "entertainment",
+    "country": "INT",
+    "logo": "assets/logos/sony-aat.png",
+    "description": "SONY AAT Live HD broadcast from Roserhari TV.",
+    "descriptionBn": "SONY AAT লাইভ এইচডি সম্প্রচার (Roserhari TV)।",
+    "badge": "LIVE",
+    "themeColor": "#7C6FFF",
+    "defaultSourceId": "rh-sony-aat",
+    "tags": [
+      "roserhari",
+      "live",
+      "sony.aat"
+    ],
+    "sources": [
+      {
+        "id": "rh-sony-aat",
+        "name": "Roserhari HD Stream (HLS)",
+        "type": "hls",
+        "url": "https://tv.roserhari.com:8443/SONY.AAT/index.m3u8?session=7c41bb80d36608a12db8acf3d6057673c584dea2-3202579215ce04fd1551da68-1798842818-1798821218",
+        "youtubeId": null,
+        "channelId": null,
+        "quality": "HD",
+        "isPrimary": true
+      }
+    ]
+  },
+  {
+    "id": "rh-sony-ent-hd",
+    "name": "SONY ENT",
+    "nameBn": "SONY ENT",
+    "category": "entertainment",
+    "country": "INT",
+    "logo": "assets/logos/sony-ent-hd.png",
+    "description": "SONY ENT Live HD broadcast from Roserhari TV.",
+    "descriptionBn": "SONY ENT লাইভ এইচডি সম্প্রচার (Roserhari TV)।",
+    "badge": "LIVE",
+    "themeColor": "#7C6FFF",
+    "defaultSourceId": "rh-sony-ent-hd",
+    "tags": [
+      "roserhari",
+      "live",
+      "sony.ent.hd"
+    ],
+    "sources": [
+      {
+        "id": "rh-sony-ent-hd",
+        "name": "Roserhari HD Stream (HLS)",
+        "type": "hls",
+        "url": "https://tv.roserhari.com:8443/SONY.ENT.HD/index.m3u8?session=afa485b3b9b2cda4eab5b57db12f48d4dc96035a-5995829965998fa73fd1accf-1798842818-1798821218",
+        "youtubeId": null,
+        "channelId": null,
+        "quality": "HD",
+        "isPrimary": true
+      }
+    ]
+  },
+  {
+    "id": "rh-star-bharat-hd",
+    "name": "STAR BHARAT",
+    "nameBn": "STAR BHARAT",
+    "category": "entertainment",
+    "country": "INT",
+    "logo": "assets/logos/star-bharat-hd.png",
+    "description": "STAR BHARAT Live HD broadcast from Roserhari TV.",
+    "descriptionBn": "STAR BHARAT লাইভ এইচডি সম্প্রচার (Roserhari TV)।",
+    "badge": "LIVE",
+    "themeColor": "#7C6FFF",
+    "defaultSourceId": "rh-star-bharat-hd",
+    "tags": [
+      "roserhari",
+      "live",
+      "star.bharat.hd"
+    ],
+    "sources": [
+      {
+        "id": "rh-star-bharat-hd",
+        "name": "Roserhari HD Stream (HLS)",
+        "type": "hls",
+        "url": "https://tv.roserhari.com:8443/STAR.BHARAT.HD/index.m3u8?session=f170b7127b0a07b8e07711aa981c13e5a5ae9876-bef37b3e6a553ffb6548cfa6-1798842818-1798821218",
+        "youtubeId": null,
+        "channelId": null,
+        "quality": "HD",
+        "isPrimary": true
+      }
+    ]
+  },
+  {
+    "id": "rh-sun-bangla-hd",
+    "name": "SUN BANGLA",
+    "nameBn": "SUN BANGLA",
+    "category": "entertainment",
+    "country": "INT",
+    "logo": "assets/logos/sun-bangla-hd.png",
+    "description": "SUN BANGLA Live HD broadcast from Roserhari TV.",
+    "descriptionBn": "SUN BANGLA লাইভ এইচডি সম্প্রচার (Roserhari TV)।",
+    "badge": "LIVE",
+    "themeColor": "#7C6FFF",
+    "defaultSourceId": "rh-sun-bangla-hd",
+    "tags": [
+      "roserhari",
+      "live",
+      "sun.bangla.hd"
+    ],
+    "sources": [
+      {
+        "id": "rh-sun-bangla-hd",
+        "name": "Roserhari HD Stream (HLS)",
+        "type": "hls",
+        "url": "https://tv.roserhari.com:8443/SUN.BANGLA.HD/index.m3u8?session=ec3a057887519e3e54f035f43cce9119e83a8744-7995f288169c1db4e5ac3a23-1798842818-1798821218",
+        "youtubeId": null,
+        "channelId": null,
+        "quality": "HD",
+        "isPrimary": true
+      }
+    ]
+  },
+  {
+    "id": "rh-zee-cafe-hd",
+    "name": "ZEE CAFE",
+    "nameBn": "ZEE CAFE",
+    "category": "entertainment",
+    "country": "INT",
+    "logo": "assets/logos/zee-cafe-hd.png",
+    "description": "ZEE CAFE Live HD broadcast from Roserhari TV.",
+    "descriptionBn": "ZEE CAFE লাইভ এইচডি সম্প্রচার (Roserhari TV)।",
+    "badge": "LIVE",
+    "themeColor": "#7C6FFF",
+    "defaultSourceId": "rh-zee-cafe-hd",
+    "tags": [
+      "roserhari",
+      "live",
+      "zee.cafe.hd"
+    ],
+    "sources": [
+      {
+        "id": "rh-zee-cafe-hd",
+        "name": "Roserhari HD Stream (HLS)",
+        "type": "hls",
+        "url": "https://tv.roserhari.com:8443/ZEE.CAFE.HD/index.m3u8?session=a54ddc3bf53addcb7de0ca55b38107ef57016620-48cc3af6a4f40d70f54324fe-1798842818-1798821218",
+        "youtubeId": null,
+        "channelId": null,
+        "quality": "HD",
+        "isPrimary": true
+      }
+    ]
+  },
+  {
+    "id": "rh-and-flix-hd",
+    "name": "AND FLIX",
+    "nameBn": "AND FLIX",
+    "category": "movies",
+    "country": "INT",
+    "logo": "assets/logos/and-flix-hd.png",
+    "description": "AND FLIX Live HD broadcast from Roserhari TV.",
+    "descriptionBn": "AND FLIX লাইভ এইচডি সম্প্রচার (Roserhari TV)।",
+    "badge": "LIVE",
+    "themeColor": "#7C6FFF",
+    "defaultSourceId": "rh-and-flix-hd",
+    "tags": [
+      "roserhari",
+      "live",
+      "and.flix.hd"
+    ],
+    "sources": [
+      {
+        "id": "rh-and-flix-hd",
+        "name": "Roserhari HD Stream (HLS)",
+        "type": "hls",
+        "url": "https://tv.roserhari.com:8443/AND.FLIX.HD/index.m3u8?session=0ddf9a33a7bb1e438b9c69f40846d60c6ff0236c-95793bc6ad85d51dbbac9303-1798842818-1798821218",
+        "youtubeId": null,
+        "channelId": null,
+        "quality": "HD",
+        "isPrimary": true
+      }
+    ]
+  },
+  {
+    "id": "rh-and-prive-hd",
+    "name": "AND PRIVE",
+    "nameBn": "AND PRIVE",
+    "category": "movies",
+    "country": "INT",
+    "logo": "assets/logos/and-prive-hd.png",
+    "description": "AND PRIVE Live HD broadcast from Roserhari TV.",
+    "descriptionBn": "AND PRIVE লাইভ এইচডি সম্প্রচার (Roserhari TV)।",
+    "badge": "LIVE",
+    "themeColor": "#7C6FFF",
+    "defaultSourceId": "rh-and-prive-hd",
+    "tags": [
+      "roserhari",
+      "live",
+      "and.prive.hd"
+    ],
+    "sources": [
+      {
+        "id": "rh-and-prive-hd",
+        "name": "Roserhari HD Stream (HLS)",
+        "type": "hls",
+        "url": "https://tv.roserhari.com:8443/AND.PRIVE.HD/index.m3u8?session=98e68d0cc25de4ba27f3d59bbafa9486a881a9d5-d6913a3551a9224b3fc2a874-1798842818-1798821218",
+        "youtubeId": null,
+        "channelId": null,
+        "quality": "HD",
+        "isPrimary": true
+      }
+    ]
+  },
+  {
+    "id": "rh-ant-picturs-hd",
+    "name": "ANT PICTURS",
+    "nameBn": "ANT PICTURS",
+    "category": "movies",
+    "country": "INT",
+    "logo": "assets/logos/ant-picturs-hd.png",
+    "description": "ANT PICTURS Live HD broadcast from Roserhari TV.",
+    "descriptionBn": "ANT PICTURS লাইভ এইচডি সম্প্রচার (Roserhari TV)।",
+    "badge": "LIVE",
+    "themeColor": "#7C6FFF",
+    "defaultSourceId": "rh-ant-picturs-hd",
+    "tags": [
+      "roserhari",
+      "live",
+      "ant.picturs.hd"
+    ],
+    "sources": [
+      {
+        "id": "rh-ant-picturs-hd",
+        "name": "Roserhari HD Stream (HLS)",
+        "type": "hls",
+        "url": "https://tv.roserhari.com:8443/ANT.PICTURS.HD/index.m3u8?session=6944c638752add864fcc7da6a7e529d7c70f3c4d-8c4f90159cba33c4164d0102-1798842818-1798821218",
+        "youtubeId": null,
+        "channelId": null,
+        "quality": "HD",
+        "isPrimary": true
+      }
+    ]
+  },
+  {
+    "id": "rh-mnx-hd",
+    "name": "MNX",
+    "nameBn": "MNX",
+    "category": "movies",
+    "country": "INT",
+    "logo": "assets/logos/mnx-hd.png",
+    "description": "MNX Live HD broadcast from Roserhari TV.",
+    "descriptionBn": "MNX লাইভ এইচডি সম্প্রচার (Roserhari TV)।",
+    "badge": "LIVE",
+    "themeColor": "#7C6FFF",
+    "defaultSourceId": "rh-mnx-hd",
+    "tags": [
+      "roserhari",
+      "live",
+      "mnx.hd"
+    ],
+    "sources": [
+      {
+        "id": "rh-mnx-hd",
+        "name": "Roserhari HD Stream (HLS)",
+        "type": "hls",
+        "url": "https://tv.roserhari.com:8443/MNX.HD/index.m3u8?session=b9dad99d512c6a3b7060d0d766b19d7d2583998d-8860c441ac74409c6dd3a908-1798842818-1798821218",
+        "youtubeId": null,
+        "channelId": null,
+        "quality": "HD",
+        "isPrimary": true
+      }
+    ]
+  },
+  {
+    "id": "rh-movies-now-hd",
+    "name": "MOVIES NOW",
+    "nameBn": "MOVIES NOW",
+    "category": "movies",
+    "country": "INT",
+    "logo": "assets/logos/movies-now-hd.png",
+    "description": "MOVIES NOW Live HD broadcast from Roserhari TV.",
+    "descriptionBn": "MOVIES NOW লাইভ এইচডি সম্প্রচার (Roserhari TV)।",
+    "badge": "LIVE",
+    "themeColor": "#7C6FFF",
+    "defaultSourceId": "rh-movies-now-hd",
+    "tags": [
+      "roserhari",
+      "live",
+      "movies.now.hd"
+    ],
+    "sources": [
+      {
+        "id": "rh-movies-now-hd",
+        "name": "Roserhari HD Stream (HLS)",
+        "type": "hls",
+        "url": "https://tv.roserhari.com:8443/MOVIES.NOW.HD/index.m3u8?session=3dd6e530d61500eb5cd917ad8877be96cf11a2a6-554464e96f74757a69fb703a-1798842818-1798821218",
+        "youtubeId": null,
+        "channelId": null,
+        "quality": "HD",
+        "isPrimary": true
+      }
+    ]
+  },
+  {
+    "id": "rh-romedy-now",
+    "name": "ROMEDY NOW",
+    "nameBn": "ROMEDY NOW",
+    "category": "movies",
+    "country": "INT",
+    "logo": "assets/logos/romedy-now.png",
+    "description": "ROMEDY NOW Live HD broadcast from Roserhari TV.",
+    "descriptionBn": "ROMEDY NOW লাইভ এইচডি সম্প্রচার (Roserhari TV)।",
+    "badge": "LIVE",
+    "themeColor": "#7C6FFF",
+    "defaultSourceId": "rh-romedy-now",
+    "tags": [
+      "roserhari",
+      "live",
+      "romedy.now"
+    ],
+    "sources": [
+      {
+        "id": "rh-romedy-now",
+        "name": "Roserhari HD Stream (HLS)",
+        "type": "hls",
+        "url": "https://tv.roserhari.com:8443/ROMEDY.NOW/index.m3u8?session=0fa5dc35de9e3705e385692c45891495a0003067-cf770b66ed3ce080c675d4ba-1798842818-1798821218",
+        "youtubeId": null,
+        "channelId": null,
+        "quality": "HD",
+        "isPrimary": true
+      }
+    ]
+  },
+  {
+    "id": "rh-star-gold-2hd",
+    "name": "STAR GOLD 2HD",
+    "nameBn": "STAR GOLD 2HD",
+    "category": "movies",
+    "country": "INT",
+    "logo": "assets/logos/star-gold-2hd.png",
+    "description": "STAR GOLD 2HD Live HD broadcast from Roserhari TV.",
+    "descriptionBn": "STAR GOLD 2HD লাইভ এইচডি সম্প্রচার (Roserhari TV)।",
+    "badge": "LIVE",
+    "themeColor": "#7C6FFF",
+    "defaultSourceId": "rh-star-gold-2hd",
+    "tags": [
+      "roserhari",
+      "live",
+      "star.gold.2hd"
+    ],
+    "sources": [
+      {
+        "id": "rh-star-gold-2hd",
+        "name": "Roserhari HD Stream (HLS)",
+        "type": "hls",
+        "url": "https://tv.roserhari.com:8443/STAR.GOLD.2HD/index.m3u8?session=3f8e5be7218de54328736b97bc20b4073855a925-4da79b43f8380c843717d382-1798842818-1798821218",
+        "youtubeId": null,
+        "channelId": null,
+        "quality": "HD",
+        "isPrimary": true
+      }
+    ]
+  },
+  {
+    "id": "rh-star-gold-hd",
+    "name": "STAR GOLD",
+    "nameBn": "STAR GOLD",
+    "category": "movies",
+    "country": "INT",
+    "logo": "assets/logos/star-gold-hd.png",
+    "description": "STAR GOLD Live HD broadcast from Roserhari TV.",
+    "descriptionBn": "STAR GOLD লাইভ এইচডি সম্প্রচার (Roserhari TV)।",
+    "badge": "LIVE",
+    "themeColor": "#7C6FFF",
+    "defaultSourceId": "rh-star-gold-hd",
+    "tags": [
+      "roserhari",
+      "live",
+      "star.gold.hd"
+    ],
+    "sources": [
+      {
+        "id": "rh-star-gold-hd",
+        "name": "Roserhari HD Stream (HLS)",
+        "type": "hls",
+        "url": "https://tv.roserhari.com:8443/STAR.GOLD.HD/index.m3u8?session=781631519e3c648764dad58fc74ae6185fc5b441-01430743ffa90fe8dd03719d-1798842818-1798821218",
+        "youtubeId": null,
+        "channelId": null,
+        "quality": "HD",
+        "isPrimary": true
+      }
+    ]
+  },
+  {
+    "id": "rh-star-gold-sel-hd",
+    "name": "STAR GOLD SEL",
+    "nameBn": "STAR GOLD SEL",
+    "category": "movies",
+    "country": "INT",
+    "logo": "assets/logos/star-gold-sel-hd.png",
+    "description": "STAR GOLD SEL Live HD broadcast from Roserhari TV.",
+    "descriptionBn": "STAR GOLD SEL লাইভ এইচডি সম্প্রচার (Roserhari TV)।",
+    "badge": "LIVE",
+    "themeColor": "#7C6FFF",
+    "defaultSourceId": "rh-star-gold-sel-hd",
+    "tags": [
+      "roserhari",
+      "live",
+      "star.gold.sel.hd"
+    ],
+    "sources": [
+      {
+        "id": "rh-star-gold-sel-hd",
+        "name": "Roserhari HD Stream (HLS)",
+        "type": "hls",
+        "url": "https://tv.roserhari.com:8443/STAR.GOLD.SEL.HD/index.m3u8?session=1305bf5e3d2938d6cec939f928f0bfb0e3b990dc-cab5a7cadfa6620efb934427-1798842818-1798821218",
+        "youtubeId": null,
+        "channelId": null,
+        "quality": "HD",
+        "isPrimary": true
+      }
+    ]
+  },
+  {
+    "id": "rh-star-movies-sel-hd",
+    "name": "STAR MOVIES SEL",
+    "nameBn": "STAR MOVIES SEL",
+    "category": "movies",
+    "country": "INT",
+    "logo": "assets/logos/star-movies-sel-hd.png",
+    "description": "STAR MOVIES SEL Live HD broadcast from Roserhari TV.",
+    "descriptionBn": "STAR MOVIES SEL লাইভ এইচডি সম্প্রচার (Roserhari TV)।",
+    "badge": "LIVE",
+    "themeColor": "#7C6FFF",
+    "defaultSourceId": "rh-star-movies-sel-hd",
+    "tags": [
+      "roserhari",
+      "live",
+      "star.movies.sel.hd"
+    ],
+    "sources": [
+      {
+        "id": "rh-star-movies-sel-hd",
+        "name": "Roserhari HD Stream (HLS)",
+        "type": "hls",
+        "url": "https://tv.roserhari.com:8443/STAR.MOVIES.SEL.HD/index.m3u8?session=b7f8f5d1803206e2e4c95058caf1bb5846a11051-89772f934b431029e442574c-1798842818-1798821218",
+        "youtubeId": null,
+        "channelId": null,
+        "quality": "HD",
+        "isPrimary": true
+      }
+    ]
+  },
+  {
+    "id": "rh-animal-planet-hd",
+    "name": "ANIMAL PLANET",
+    "nameBn": "ANIMAL PLANET",
+    "category": "culture",
+    "country": "INT",
+    "logo": "assets/logos/animal-planet-hd.png",
+    "description": "ANIMAL PLANET Live HD broadcast from Roserhari TV.",
+    "descriptionBn": "ANIMAL PLANET লাইভ এইচডি সম্প্রচার (Roserhari TV)।",
+    "badge": "LIVE",
+    "themeColor": "#7C6FFF",
+    "defaultSourceId": "rh-animal-planet-hd",
+    "tags": [
+      "roserhari",
+      "live",
+      "animal.planet.hd"
+    ],
+    "sources": [
+      {
+        "id": "rh-animal-planet-hd",
+        "name": "Roserhari HD Stream (HLS)",
+        "type": "hls",
+        "url": "https://tv.roserhari.com:8443/ANIMAL.PLANET.HD/index.m3u8?session=93dec1db67123a9ae6b459d3d741bb07e32e5bde-e724a2229db475df0d2ac872-1798842818-1798821218",
+        "youtubeId": null,
+        "channelId": null,
+        "quality": "HD",
+        "isPrimary": true
+      },
+      {
+        "id": "scn-animalplanet",
+        "name": "SCNBD Stream (Backup)",
+        "type": "hls",
+        "url": "https://tiger-hub.vercel.app@vodzong.mjunoon.tv:8087/streamtest/Animal-Planet-158-3/playlist.m3u8",
+        "youtubeId": null,
+        "channelId": null,
+        "quality": "HD",
+        "isPrimary": false
+      }
+    ]
+  },
+  {
+    "id": "rh-history-tv-18-hd",
+    "name": "HISTORY TV 18",
+    "nameBn": "HISTORY TV 18",
+    "category": "culture",
+    "country": "INT",
+    "logo": "assets/logos/history-tv-18-hd.png",
+    "description": "HISTORY TV 18 Live HD broadcast from Roserhari TV.",
+    "descriptionBn": "HISTORY TV 18 লাইভ এইচডি সম্প্রচার (Roserhari TV)।",
+    "badge": "LIVE",
+    "themeColor": "#7C6FFF",
+    "defaultSourceId": "rh-history-tv-18-hd",
+    "tags": [
+      "roserhari",
+      "live",
+      "history.tv.18.hd"
+    ],
+    "sources": [
+      {
+        "id": "rh-history-tv-18-hd",
+        "name": "Roserhari HD Stream (HLS)",
+        "type": "hls",
+        "url": "https://tv.roserhari.com:8443/HISTORY.TV.18.HD/index.m3u8?session=acb420fe88a11077a9a3c683abdba7c239ae8d3d-c732da39455e21c2dd1de777-1798842818-1798821218",
+        "youtubeId": null,
+        "channelId": null,
+        "quality": "HD",
+        "isPrimary": true
+      },
+      {
+        "id": "scn-history",
+        "name": "SCNBD Stream (Backup)",
+        "type": "hls",
+        "url": "https://cdn1.logichost.in/ajmantv/live/playlist.m3u8",
+        "youtubeId": null,
+        "channelId": null,
+        "quality": "HD",
+        "isPrimary": false
+      }
+    ]
+  },
+  {
+    "id": "rh-love-nature-hd",
+    "name": "LOVE NATURE",
+    "nameBn": "LOVE NATURE",
+    "category": "culture",
+    "country": "INT",
+    "logo": "assets/logos/love-nature-hd.png",
+    "description": "LOVE NATURE Live HD broadcast from Roserhari TV.",
+    "descriptionBn": "LOVE NATURE লাইভ এইচডি সম্প্রচার (Roserhari TV)।",
+    "badge": "LIVE",
+    "themeColor": "#7C6FFF",
+    "defaultSourceId": "rh-love-nature-hd",
+    "tags": [
+      "roserhari",
+      "live",
+      "love.nature.hd"
+    ],
+    "sources": [
+      {
+        "id": "rh-love-nature-hd",
+        "name": "Roserhari HD Stream (HLS)",
+        "type": "hls",
+        "url": "https://tv.roserhari.com:8443/LOVE.NATURE.HD/index.m3u8?session=2e59ea9aec4bf93780bc7f1ce0a89dd753d1a9f9-0aa366d9e6f4a734d7522478-1798842818-1798821218",
+        "youtubeId": null,
+        "channelId": null,
+        "quality": "HD",
+        "isPrimary": true
+      }
+    ]
+  },
+  {
+    "id": "rh-natgeo-hd",
+    "name": "NATGEO",
+    "nameBn": "NATGEO",
+    "category": "culture",
+    "country": "INT",
+    "logo": "assets/logos/natgeo-hd.png",
+    "description": "NATGEO Live HD broadcast from Roserhari TV.",
+    "descriptionBn": "NATGEO লাইভ এইচডি সম্প্রচার (Roserhari TV)।",
+    "badge": "LIVE",
+    "themeColor": "#7C6FFF",
+    "defaultSourceId": "rh-natgeo-hd",
+    "tags": [
+      "roserhari",
+      "live",
+      "natgeo.hd"
+    ],
+    "sources": [
+      {
+        "id": "rh-natgeo-hd",
+        "name": "Roserhari HD Stream (HLS)",
+        "type": "hls",
+        "url": "https://tv.roserhari.com:8443/NATGEO.HD/index.m3u8?session=bdcb6ba9b3919b0f14a21c5b752fd5bed2d17bd4-7a1ada2aa000efd8185a06ab-1798842818-1798821218",
+        "youtubeId": null,
+        "channelId": null,
+        "quality": "HD",
+        "isPrimary": true
+      },
+      {
+        "id": "scn-natgeo",
+        "name": "SCNBD Stream (Backup)",
+        "type": "hls",
+        "url": "https://tvsen6.aynaott.com/natgeo/index.m3u8",
+        "youtubeId": null,
+        "channelId": null,
+        "quality": "HD",
+        "isPrimary": false
+      }
+    ]
+  },
+  {
+    "id": "rh-natgeo-wild-hd",
+    "name": "NATGEO WILD",
+    "nameBn": "NATGEO WILD",
+    "category": "culture",
+    "country": "INT",
+    "logo": "assets/logos/natgeo-wild-hd.png",
+    "description": "NATGEO WILD Live HD broadcast from Roserhari TV.",
+    "descriptionBn": "NATGEO WILD লাইভ এইচডি সম্প্রচার (Roserhari TV)।",
+    "badge": "LIVE",
+    "themeColor": "#7C6FFF",
+    "defaultSourceId": "rh-natgeo-wild-hd",
+    "tags": [
+      "roserhari",
+      "live",
+      "natgeo.wild.hd"
+    ],
+    "sources": [
+      {
+        "id": "rh-natgeo-wild-hd",
+        "name": "Roserhari HD Stream (HLS)",
+        "type": "hls",
+        "url": "https://tv.roserhari.com:8443/NATGEO.WILD.HD/index.m3u8?session=acd5edcc46dea3e7630308a10f7b9fedc3a5a6bb-5168d88aa0893665f3a4d5c8-1798842818-1798821218",
+        "youtubeId": null,
+        "channelId": null,
+        "quality": "HD",
+        "isPrimary": true
+      }
+    ]
+  },
+  {
+    "id": "rh-tlc-hd",
+    "name": "TLC",
+    "nameBn": "TLC",
+    "category": "culture",
+    "country": "INT",
+    "logo": "assets/logos/tlc-hd.png",
+    "description": "TLC Live HD broadcast from Roserhari TV.",
+    "descriptionBn": "TLC লাইভ এইচডি সম্প্রচার (Roserhari TV)।",
+    "badge": "LIVE",
+    "themeColor": "#7C6FFF",
+    "defaultSourceId": "rh-tlc-hd",
+    "tags": [
+      "roserhari",
+      "live",
+      "tlc.hd"
+    ],
+    "sources": [
+      {
+        "id": "rh-tlc-hd",
+        "name": "Roserhari HD Stream (HLS)",
+        "type": "hls",
+        "url": "https://tv.roserhari.com:8443/TLC.HD/index.m3u8?session=c3b34f7cc795731be4f4db5ee63d3703f90aa501-77a3d635ff476c823ac06c51-1798842818-1798821218",
+        "youtubeId": null,
+        "channelId": null,
+        "quality": "HD",
+        "isPrimary": true
+      }
+    ]
+  },
+  {
+    "id": "rh-travelxp-hd",
+    "name": "TRAVELXP",
+    "nameBn": "TRAVELXP",
+    "category": "culture",
+    "country": "INT",
+    "logo": "assets/logos/travelxp-hd.png",
+    "description": "TRAVELXP Live HD broadcast from Roserhari TV.",
+    "descriptionBn": "TRAVELXP লাইভ এইচডি সম্প্রচার (Roserhari TV)।",
+    "badge": "LIVE",
+    "themeColor": "#7C6FFF",
+    "defaultSourceId": "rh-travelxp-hd",
+    "tags": [
+      "roserhari",
+      "live",
+      "travelxp.hd"
+    ],
+    "sources": [
+      {
+        "id": "rh-travelxp-hd",
+        "name": "Roserhari HD Stream (HLS)",
+        "type": "hls",
+        "url": "https://tv.roserhari.com:8443/TRAVELXP.HD/index.m3u8?session=1ea6011d8d23e52d18683baa3e7f7eb4a4f46e11-de4079dd999d787fb8ef82c5-1798842818-1798821218",
+        "youtubeId": null,
+        "channelId": null,
+        "quality": "HD",
+        "isPrimary": true
+      },
+      {
+        "id": "scn-travelxp",
+        "name": "SCNBD Stream (Backup)",
+        "type": "hls",
+        "url": "https://27c980761ff9437d929e64647afe183a.mediatailor.us-east-1.amazonaws.com/v1/master/44f73ba4d03e9607dcd9bebdcb8494d86964f1d8/RakutenTV-eu_TravelXP/playlist.m3u8",
+        "youtubeId": null,
+        "channelId": null,
+        "quality": "HD",
+        "isPrimary": false
+      }
+    ]
+  },
+  {
+    "id": "rh-xplor-hd",
+    "name": "XPLOR",
+    "nameBn": "XPLOR",
+    "category": "culture",
+    "country": "INT",
+    "logo": "assets/logos/xplor-hd.png",
+    "description": "XPLOR Live HD broadcast from Roserhari TV.",
+    "descriptionBn": "XPLOR লাইভ এইচডি সম্প্রচার (Roserhari TV)।",
+    "badge": "LIVE",
+    "themeColor": "#7C6FFF",
+    "defaultSourceId": "rh-xplor-hd",
+    "tags": [
+      "roserhari",
+      "live",
+      "xplor.hd"
+    ],
+    "sources": [
+      {
+        "id": "rh-xplor-hd",
+        "name": "Roserhari HD Stream (HLS)",
+        "type": "hls",
+        "url": "https://tv.roserhari.com:8443/XPLOR.HD/index.m3u8?session=d58116ee84b1215cdd5ab25f4f48ec71d972b524-5c33bdd2d6b1f40f52338fc5-1798842818-1798821218",
+        "youtubeId": null,
+        "channelId": null,
+        "quality": "HD",
+        "isPrimary": true
+      }
+    ]
+  },
+  {
+    "id": "rh-carton-network-hd",
+    "name": "CARTON NETWORK",
+    "nameBn": "CARTON NETWORK",
+    "category": "kids",
+    "country": "INT",
+    "logo": "assets/logos/carton-network-hd.png",
+    "description": "CARTON NETWORK Live HD broadcast from Roserhari TV.",
+    "descriptionBn": "CARTON NETWORK লাইভ এইচডি সম্প্রচার (Roserhari TV)।",
+    "badge": "LIVE",
+    "themeColor": "#7C6FFF",
+    "defaultSourceId": "rh-carton-network-hd",
+    "tags": [
+      "roserhari",
+      "live",
+      "carton.network.hd"
+    ],
+    "sources": [
+      {
+        "id": "rh-carton-network-hd",
+        "name": "Roserhari HD Stream (HLS)",
+        "type": "hls",
+        "url": "https://tv.roserhari.com:8443/CARTON.NETWORK.HD/index.m3u8?session=cb22dc87d39289e72a8ba0292630893bbb1dd457-90b6deba961e29439e585081-1798842818-1798821218",
+        "youtubeId": null,
+        "channelId": null,
+        "quality": "HD",
+        "isPrimary": true
+      }
+    ]
+  },
+  {
+    "id": "rh-etv-bal-bharat",
+    "name": "ETV BAL BHARAT",
+    "nameBn": "ETV BAL BHARAT",
+    "category": "kids",
+    "country": "INT",
+    "logo": "assets/logos/etv-bal-bharat.png",
+    "description": "ETV BAL BHARAT Live HD broadcast from Roserhari TV.",
+    "descriptionBn": "ETV BAL BHARAT লাইভ এইচডি সম্প্রচার (Roserhari TV)।",
+    "badge": "LIVE",
+    "themeColor": "#7C6FFF",
+    "defaultSourceId": "rh-etv-bal-bharat",
+    "tags": [
+      "roserhari",
+      "live",
+      "etv.bal.bharat"
+    ],
+    "sources": [
+      {
+        "id": "rh-etv-bal-bharat",
+        "name": "Roserhari HD Stream (HLS)",
+        "type": "hls",
+        "url": "https://tv.roserhari.com:8443/ETV.BAL.BHARAT/index.m3u8?session=c9c43fb27870a4c9cd791dcd32e63d4ef69f9674-3e5686d72dca8c0379e654ea-1798842818-1798821218",
+        "youtubeId": null,
+        "channelId": null,
+        "quality": "HD",
+        "isPrimary": true
+      }
+    ]
+  },
+  {
+    "id": "rh-hungama",
+    "name": "HUNGAMA",
+    "nameBn": "HUNGAMA",
+    "category": "kids",
+    "country": "INT",
+    "logo": "assets/logos/hungama.png",
+    "description": "HUNGAMA Live HD broadcast from Roserhari TV.",
+    "descriptionBn": "HUNGAMA লাইভ এইচডি সম্প্রচার (Roserhari TV)।",
+    "badge": "LIVE",
+    "themeColor": "#7C6FFF",
+    "defaultSourceId": "rh-hungama",
+    "tags": [
+      "roserhari",
+      "live",
+      "hungama"
+    ],
+    "sources": [
+      {
+        "id": "rh-hungama",
+        "name": "Roserhari HD Stream (HLS)",
+        "type": "hls",
+        "url": "https://tv.roserhari.com:8443/HUNGAMA/index.m3u8?session=abf4b86810e2bfc2116bdab557ce4e158062d3b1-61e76543df1ef7de87756426-1798842818-1798821218",
+        "youtubeId": null,
+        "channelId": null,
+        "quality": "HD",
+        "isPrimary": true
+      }
+    ]
+  },
+  {
+    "id": "rh-nick",
+    "name": "NICK",
+    "nameBn": "NICK",
+    "category": "kids",
+    "country": "INT",
+    "logo": "assets/logos/nick.png",
+    "description": "NICK Live HD broadcast from Roserhari TV.",
+    "descriptionBn": "NICK লাইভ এইচডি সম্প্রচার (Roserhari TV)।",
+    "badge": "LIVE",
+    "themeColor": "#7C6FFF",
+    "defaultSourceId": "rh-nick",
+    "tags": [
+      "roserhari",
+      "live",
+      "nick"
+    ],
+    "sources": [
+      {
+        "id": "rh-nick",
+        "name": "Roserhari HD Stream (HLS)",
+        "type": "hls",
+        "url": "https://tv.roserhari.com:8443/NICK/index.m3u8?session=e38784ce0ad649134994f856a87111653c77695f-5b2ecc4ad969041618119694-1798842818-1798821218",
+        "youtubeId": null,
+        "channelId": null,
+        "quality": "HD",
+        "isPrimary": true
+      }
+    ]
+  },
+  {
+    "id": "rh-nick-jr",
+    "name": "NICK JR",
+    "nameBn": "NICK JR",
+    "category": "kids",
+    "country": "INT",
+    "logo": "assets/logos/nick-jr.png",
+    "description": "NICK JR Live HD broadcast from Roserhari TV.",
+    "descriptionBn": "NICK JR লাইভ এইচডি সম্প্রচার (Roserhari TV)।",
+    "badge": "LIVE",
+    "themeColor": "#7C6FFF",
+    "defaultSourceId": "rh-nick-jr",
+    "tags": [
+      "roserhari",
+      "live",
+      "nick.jr"
+    ],
+    "sources": [
+      {
+        "id": "rh-nick-jr",
+        "name": "Roserhari HD Stream (HLS)",
+        "type": "hls",
+        "url": "https://tv.roserhari.com:8443/NICK.JR/index.m3u8?session=90934a7aec4bb6eaffa6748f7823b5451a3afff4-fd7c7639633cb3ce4cfbabf4-1798842818-1798821218",
+        "youtubeId": null,
+        "channelId": null,
+        "quality": "HD",
+        "isPrimary": true
+      },
+      {
+        "id": "scn-nickjr",
+        "name": "SCNBD Stream (Backup)",
+        "type": "hls",
+        "url": "https://tvsen5.aynaott.com/nickjr/index.m3u8",
+        "youtubeId": null,
+        "channelId": null,
+        "quality": "HD",
+        "isPrimary": false
+      }
+    ]
+  },
+  {
+    "id": "rh-pogo",
+    "name": "POGO",
+    "nameBn": "POGO",
+    "category": "kids",
+    "country": "INT",
+    "logo": "assets/logos/pogo.png",
+    "description": "POGO Live HD broadcast from Roserhari TV.",
+    "descriptionBn": "POGO লাইভ এইচডি সম্প্রচার (Roserhari TV)।",
+    "badge": "LIVE",
+    "themeColor": "#7C6FFF",
+    "defaultSourceId": "rh-pogo",
+    "tags": [
+      "roserhari",
+      "live",
+      "pogo"
+    ],
+    "sources": [
+      {
+        "id": "rh-pogo",
+        "name": "Roserhari HD Stream (HLS)",
+        "type": "hls",
+        "url": "https://tv.roserhari.com:8443/POGO/index.m3u8?session=93c2fcfa14cd396a9ee26eae4976e67ffe6718c4-104013d0d3e373a12619a3c0-1798842818-1798821218",
+        "youtubeId": null,
+        "channelId": null,
+        "quality": "HD",
+        "isPrimary": true
+      }
+    ]
+  },
+  {
+    "id": "rh-sonic",
+    "name": "SONIC",
+    "nameBn": "SONIC",
+    "category": "kids",
+    "country": "INT",
+    "logo": "assets/logos/sonic.png",
+    "description": "SONIC Live HD broadcast from Roserhari TV.",
+    "descriptionBn": "SONIC লাইভ এইচডি সম্প্রচার (Roserhari TV)।",
+    "badge": "LIVE",
+    "themeColor": "#7C6FFF",
+    "defaultSourceId": "rh-sonic",
+    "tags": [
+      "roserhari",
+      "live",
+      "sonic"
+    ],
+    "sources": [
+      {
+        "id": "rh-sonic",
+        "name": "Roserhari HD Stream (HLS)",
+        "type": "hls",
+        "url": "https://tv.roserhari.com:8443/SONIC/index.m3u8?session=06e116f56baa4b018d220b97d1a46322bd25f3c3-d23278c1d33962f2831ef281-1798842818-1798821218",
+        "youtubeId": null,
+        "channelId": null,
+        "quality": "HD",
+        "isPrimary": true
+      }
+    ]
+  },
+  {
+    "id": "rh-sony-yay",
+    "name": "SONY YAY",
+    "nameBn": "SONY YAY",
+    "category": "kids",
+    "country": "INT",
+    "logo": "assets/logos/sony-yay.png",
+    "description": "SONY YAY Live HD broadcast from Roserhari TV.",
+    "descriptionBn": "SONY YAY লাইভ এইচডি সম্প্রচার (Roserhari TV)।",
+    "badge": "LIVE",
+    "themeColor": "#7C6FFF",
+    "defaultSourceId": "rh-sony-yay",
+    "tags": [
+      "roserhari",
+      "live",
+      "sony.yay"
+    ],
+    "sources": [
+      {
+        "id": "rh-sony-yay",
+        "name": "Roserhari HD Stream (HLS)",
+        "type": "hls",
+        "url": "https://tv.roserhari.com:8443/SONY.YAY/index.m3u8?session=ef09aa6f07a5c4f35a5710e8631568974dc697e3-6bb39b8dc1a0f34613e0a0bc-1798842818-1798821218",
+        "youtubeId": null,
+        "channelId": null,
+        "quality": "HD",
+        "isPrimary": true
+      },
+      {
+        "id": "scn-sonyyay",
+        "name": "SCNBD Stream (Backup)",
+        "type": "hls",
+        "url": "https://cc-4bhi5osabejc9.akamaized.net/v1/master/3722c60a815c199d9c0ef36c5b73da68a62b09d1/cc-4bhi5osabejc9/junglebook.m3u8",
+        "youtubeId": null,
+        "channelId": null,
+        "quality": "HD",
+        "isPrimary": false
+      }
+    ]
+  },
+  {
+    "id": "rh-super-hungama",
+    "name": "SUPER HUNGAMA",
+    "nameBn": "SUPER HUNGAMA",
+    "category": "kids",
+    "country": "INT",
+    "logo": "assets/logos/super-hungama.png",
+    "description": "SUPER HUNGAMA Live HD broadcast from Roserhari TV.",
+    "descriptionBn": "SUPER HUNGAMA লাইভ এইচডি সম্প্রচার (Roserhari TV)।",
+    "badge": "LIVE",
+    "themeColor": "#7C6FFF",
+    "defaultSourceId": "rh-super-hungama",
+    "tags": [
+      "roserhari",
+      "live",
+      "super.hungama"
+    ],
+    "sources": [
+      {
+        "id": "rh-super-hungama",
+        "name": "Roserhari HD Stream (HLS)",
+        "type": "hls",
+        "url": "https://tv.roserhari.com:8443/SUPER.HUNGAMA/index.m3u8?session=a47fecb3921d23766394ed4212dc79335ca3b363-74e059e56feb1a6b432381be-1798842818-1798821218",
+        "youtubeId": null,
+        "channelId": null,
+        "quality": "HD",
+        "isPrimary": true
+      }
+    ]
+  },
+  {
+    "id": "rh-zing-music",
+    "name": "ZING MUSIC",
+    "nameBn": "ZING MUSIC",
+    "category": "music",
+    "country": "INT",
+    "logo": "assets/logos/zing-music.png",
+    "description": "ZING MUSIC Live HD broadcast from Roserhari TV.",
+    "descriptionBn": "ZING MUSIC লাইভ এইচডি সম্প্রচার (Roserhari TV)।",
+    "badge": "LIVE",
+    "themeColor": "#7C6FFF",
+    "defaultSourceId": "rh-zing-music",
+    "tags": [
+      "roserhari",
+      "live",
+      "zing.music"
+    ],
+    "sources": [
+      {
+        "id": "rh-zing-music",
+        "name": "Roserhari HD Stream (HLS)",
+        "type": "hls",
+        "url": "https://tv.roserhari.com:8443/ZING.MUSIC/index.m3u8?session=61e2c5d8451d02637a801b691985191190f4af3f-ebdf243f3a539d0bc4bc8c0e-1798842818-1798821218",
+        "youtubeId": null,
+        "channelId": null,
+        "quality": "HD",
+        "isPrimary": true
+      }
+    ]
+  },
+  {
+    "id": "rh-zoom-music",
+    "name": "ZOOM MUSIC",
+    "nameBn": "ZOOM MUSIC",
+    "category": "music",
+    "country": "INT",
+    "logo": "assets/logos/zoom-music.png",
+    "description": "ZOOM MUSIC Live HD broadcast from Roserhari TV.",
+    "descriptionBn": "ZOOM MUSIC লাইভ এইচডি সম্প্রচার (Roserhari TV)।",
+    "badge": "LIVE",
+    "themeColor": "#7C6FFF",
+    "defaultSourceId": "rh-zoom-music",
+    "tags": [
+      "roserhari",
+      "live",
+      "zoom.music"
+    ],
+    "sources": [
+      {
+        "id": "rh-zoom-music",
+        "name": "Roserhari HD Stream (HLS)",
+        "type": "hls",
+        "url": "https://tv.roserhari.com:8443/ZOOM.MUSIC/index.m3u8?session=770cff37843bf3ef08800b4fe162de5320083055-2157726600ed3039192b2bc3-1798842818-1798821218",
+        "youtubeId": null,
+        "channelId": null,
+        "quality": "HD",
+        "isPrimary": true
+      }
+    ]
+  },
+  {
+    "id": "rh-madani-tv-hd",
+    "name": "MADANI TV",
+    "nameBn": "MADANI TV",
+    "category": "religious",
+    "country": "INT",
+    "logo": "assets/logos/madani-tv-hd.png",
+    "description": "MADANI TV Live HD broadcast from Roserhari TV.",
+    "descriptionBn": "MADANI TV লাইভ এইচডি সম্প্রচার (Roserhari TV)।",
+    "badge": "LIVE",
+    "themeColor": "#7C6FFF",
+    "defaultSourceId": "rh-madani-tv-hd",
+    "tags": [
+      "roserhari",
+      "live",
+      "madani.tv.hd"
+    ],
+    "sources": [
+      {
+        "id": "rh-madani-tv-hd",
+        "name": "Roserhari HD Stream (HLS)",
+        "type": "hls",
+        "url": "https://tv.roserhari.com:8443/MADANI.TV.HD/index.m3u8?session=a5355af99cc6cc99659c5e72a9916731b23bd6c6-cc9badfa8e43c3d4e810606c-1798842818-1798821218",
+        "youtubeId": null,
+        "channelId": null,
+        "quality": "HD",
+        "isPrimary": true
+      }
+    ]
+  },
+  {
+    "id": "rh-peace-tv-bangla-hd",
+    "name": "PEACE TV BANGLA",
+    "nameBn": "PEACE TV BANGLA",
+    "category": "religious",
+    "country": "INT",
+    "logo": "assets/logos/peace-tv-bangla-hd.png",
+    "description": "PEACE TV BANGLA Live HD broadcast from Roserhari TV.",
+    "descriptionBn": "PEACE TV BANGLA লাইভ এইচডি সম্প্রচার (Roserhari TV)।",
+    "badge": "LIVE",
+    "themeColor": "#7C6FFF",
+    "defaultSourceId": "rh-peace-tv-bangla-hd",
+    "tags": [
+      "roserhari",
+      "live",
+      "peace.tv.bangla.hd"
+    ],
+    "sources": [
+      {
+        "id": "rh-peace-tv-bangla-hd",
+        "name": "Roserhari HD Stream (HLS)",
+        "type": "hls",
+        "url": "https://tv.roserhari.com:8443/PEACE.TV.BANGLA.HD/index.m3u8?session=797e6ded9101ff5039a9c54b27cf92db67b5907b-c88ab93533e84afd05d2a344-1798842818-1798821218",
+        "youtubeId": null,
+        "channelId": null,
+        "quality": "HD",
+        "isPrimary": true
+      },
+      {
+        "id": "scn-peacetvbangla",
+        "name": "SCNBD Stream (Backup)",
+        "type": "hls",
+        "url": "https://dzkyvlfyge.erbvr.com/PeaceTvBangla/tracks-v2a1/mono.m3u8",
+        "youtubeId": null,
+        "channelId": null,
+        "quality": "HD",
+        "isPrimary": false
+      }
+    ]
+  },
+  {
+    "id": "scn-xtrem",
+    "name": "XTREM SPORTS",
+    "nameBn": "XTREM SPORTS",
+    "category": "sports",
+    "country": "INT",
+    "logo": "assets/logos/xtrem.png",
+    "description": "XTREM SPORTS Live stream from SCNBD network.",
+    "descriptionBn": "XTREM SPORTS লাইভ স্ট্রিম (SCNBD network)।",
+    "badge": "LIVE",
+    "themeColor": "#10B981",
+    "defaultSourceId": "scn-xtrem",
+    "tags": [
+      "scnbd",
+      "live",
+      "xtrem"
+    ],
+    "sources": [
+      {
+        "id": "scn-xtrem",
+        "name": "SCNBD Stream (Backup)",
+        "type": "hls",
+        "url": "https://streams2.sofast.tv/ptnr-yupptv/title-XTREM-SPORTS-ENG_yupptv/v1/master/611d79b11b77e2f571934fd80ca1413453772ac7/e0b81a5c-6ab5-48cd-aaa9-f82de4ab5bf9/manifest.m3u8",
+        "youtubeId": null,
+        "channelId": null,
+        "quality": "HD",
+        "isPrimary": true
+      }
+    ]
+  },
+  {
+    "id": "scn-thehockeynetworkit",
+    "name": "The Hockey Network (IT TV)",
+    "nameBn": "The Hockey Network (IT TV)",
+    "category": "sports",
+    "country": "INT",
+    "logo": "assets/logos/thehockeynetworkit.png",
+    "description": "The Hockey Network (IT TV) Live stream from SCNBD network.",
+    "descriptionBn": "The Hockey Network (IT TV) লাইভ স্ট্রিম (SCNBD network)।",
+    "badge": "LIVE",
+    "themeColor": "#10B981",
+    "defaultSourceId": "scn-thehockeynetworkit",
+    "tags": [
+      "scnbd",
+      "live",
+      "thehockeynetworkit"
+    ],
+    "sources": [
+      {
+        "id": "scn-thehockeynetworkit",
+        "name": "SCNBD Stream (Backup)",
+        "type": "hls",
+        "url": "https://thm-it-roku.otteravision.com/thm/it/it_720p_high.m3u8",
+        "youtubeId": null,
+        "channelId": null,
+        "quality": "HD",
+        "isPrimary": true
+      }
+    ]
+  },
+  {
+    "id": "scn-sonytencricket",
+    "name": "Sony Ten Cricket",
+    "nameBn": "Sony Ten Cricket",
+    "category": "sports",
+    "country": "INT",
+    "logo": "assets/logos/sonytencricket.png",
+    "description": "Sony Ten Cricket Live stream from SCNBD network.",
+    "descriptionBn": "Sony Ten Cricket লাইভ স্ট্রিম (SCNBD network)।",
+    "badge": "LIVE",
+    "themeColor": "#10B981",
+    "defaultSourceId": "scn-sonytencricket",
+    "tags": [
+      "scnbd",
+      "live",
+      "sonytencricket"
+    ],
+    "sources": [
+      {
+        "id": "scn-sonytencricket",
+        "name": "SCNBD Stream (Backup)",
+        "type": "hls",
+        "url": "https://d3qs3d2rkhfqrt.cloudfront.net/out/v1/b17adfe543354fdd8d189b110617cddd/index.m3u8",
+        "youtubeId": null,
+        "channelId": null,
+        "quality": "HD",
+        "isPrimary": true
+      }
+    ]
+  },
+  {
+    "id": "scn-sportstars",
+    "name": "Sport Stars",
+    "nameBn": "Sport Stars",
+    "category": "sports",
+    "country": "INT",
+    "logo": "assets/logos/sportsgrid.png",
+    "description": "Sport Stars Live stream from SCNBD network.",
+    "descriptionBn": "Sport Stars লাইভ স্ট্রিম (SCNBD network)।",
+    "badge": "LIVE",
+    "themeColor": "#10B981",
+    "defaultSourceId": "scn-sportstars",
+    "tags": [
+      "scnbd",
+      "live",
+      "sportstars"
+    ],
+    "sources": [
+      {
+        "id": "scn-sportstars",
+        "name": "SCNBD Stream (Backup)",
+        "type": "hls",
+        "url": "https://tracesportstars-klowdtv.amagi.tv/playlist.m3u8",
+        "youtubeId": null,
+        "channelId": null,
+        "quality": "HD",
+        "isPrimary": true
+      }
+    ]
+  },
+  {
+    "id": "scn-nbc",
+    "name": "NBC Sports",
+    "nameBn": "NBC Sports",
+    "category": "sports",
+    "country": "INT",
+    "logo": "assets/logos/nbc.png",
+    "description": "NBC Sports Live stream from SCNBD network.",
+    "descriptionBn": "NBC Sports লাইভ স্ট্রিম (SCNBD network)।",
+    "badge": "LIVE",
+    "themeColor": "#10B981",
+    "defaultSourceId": "scn-nbc",
+    "tags": [
+      "scnbd",
+      "live",
+      "nbc"
+    ],
+    "sources": [
+      {
+        "id": "scn-nbc",
+        "name": "SCNBD Stream (Backup)",
+        "type": "hls",
+        "url": "https://xumo-xumoent-vc-122-sjv70.fast.nbcuni.com/live/master.m3u8",
+        "youtubeId": null,
+        "channelId": null,
+        "quality": "HD",
+        "isPrimary": true
+      }
+    ]
+  },
+  {
+    "id": "scn-sportsfirst",
+    "name": "SPORTS FIRST",
+    "nameBn": "SPORTS FIRST",
+    "category": "sports",
+    "country": "INT",
+    "logo": "assets/logos/sportsfirst.png",
+    "description": "SPORTS FIRST Live stream from SCNBD network.",
+    "descriptionBn": "SPORTS FIRST লাইভ স্ট্রিম (SCNBD network)।",
+    "badge": "LIVE",
+    "themeColor": "#10B981",
+    "defaultSourceId": "scn-sportsfirst",
+    "tags": [
+      "scnbd",
+      "live",
+      "sportsfirst"
+    ],
+    "sources": [
+      {
+        "id": "scn-sportsfirst",
+        "name": "SCNBD Stream (Backup)",
+        "type": "hls",
+        "url": "https://d4ddgdmj1cvnm.cloudfront.net/scheduler/scheduleMaster/409.m3u8",
+        "youtubeId": null,
+        "channelId": null,
+        "quality": "HD",
+        "isPrimary": true
+      }
+    ]
+  },
+  {
+    "id": "scn-xtream",
+    "name": "Xtream Sports",
+    "nameBn": "Xtream Sports",
+    "category": "sports",
+    "country": "INT",
+    "logo": "assets/logos/xtream.png",
+    "description": "Xtream Sports Live stream from SCNBD network.",
+    "descriptionBn": "Xtream Sports লাইভ স্ট্রিম (SCNBD network)।",
+    "badge": "LIVE",
+    "themeColor": "#10B981",
+    "defaultSourceId": "scn-xtream",
+    "tags": [
+      "scnbd",
+      "live",
+      "xtream"
+    ],
+    "sources": [
+      {
+        "id": "scn-xtream",
+        "name": "SCNBD Stream (Backup)",
+        "type": "hls",
+        "url": "https://streams2.sofast.tv/v1/master/611d79b11b77e2f571934fd80ca1413453772ac7/e0b81a5c-6ab5-48cd-aaa9-f82de4ab5bf9/manifest.m3u8",
+        "youtubeId": null,
+        "channelId": null,
+        "quality": "HD",
+        "isPrimary": true
+      }
+    ]
+  },
+  {
+    "id": "scn-bahrain",
+    "name": "Bahrain Sports",
+    "nameBn": "Bahrain Sports",
+    "category": "sports",
+    "country": "INT",
+    "logo": "assets/logos/bahrain.png",
+    "description": "Bahrain Sports Live stream from SCNBD network.",
+    "descriptionBn": "Bahrain Sports লাইভ স্ট্রিম (SCNBD network)।",
+    "badge": "LIVE",
+    "themeColor": "#10B981",
+    "defaultSourceId": "scn-bahrain",
+    "tags": [
+      "scnbd",
+      "live",
+      "bahrain"
+    ],
+    "sources": [
+      {
+        "id": "scn-bahrain",
+        "name": "SCNBD Stream (Backup)",
+        "type": "hls",
+        "url": "https://5c7b683162943.streamlock.net/live/ngrp:sportsone_all/playlist.m3u8",
+        "youtubeId": null,
+        "channelId": null,
+        "quality": "HD",
+        "isPrimary": true
+      }
+    ]
+  },
+  {
+    "id": "scn-wof",
+    "name": "WOF",
+    "nameBn": "WOF",
+    "category": "sports",
+    "country": "INT",
+    "logo": "assets/logos/wof.png",
+    "description": "WOF Live stream from SCNBD network.",
+    "descriptionBn": "WOF লাইভ স্ট্রিম (SCNBD network)।",
+    "badge": "LIVE",
+    "themeColor": "#10B981",
+    "defaultSourceId": "scn-wof",
+    "tags": [
+      "scnbd",
+      "live",
+      "wof"
+    ],
+    "sources": [
+      {
+        "id": "scn-wof",
+        "name": "SCNBD Stream (Backup)",
+        "type": "hls",
+        "url": "https://mainstreammedia-worldoffreesportsintl-rakuten.amagi.tv/hls/amagi_hls_data_rakutenAA-mainstreammediafreesportsintl-rakuten/CDN/master.m3u8",
+        "youtubeId": null,
+        "channelId": null,
+        "quality": "HD",
+        "isPrimary": true
+      }
+    ]
+  },
+  {
+    "id": "scn-speed",
+    "name": "speed sports",
+    "nameBn": "speed sports",
+    "category": "sports",
+    "country": "INT",
+    "logo": "assets/logos/speed.png",
+    "description": "speed sports Live stream from SCNBD network.",
+    "descriptionBn": "speed sports লাইভ স্ট্রিম (SCNBD network)।",
+    "badge": "LIVE",
+    "themeColor": "#10B981",
+    "defaultSourceId": "scn-speed",
+    "tags": [
+      "scnbd",
+      "live",
+      "speed"
+    ],
+    "sources": [
+      {
+        "id": "scn-speed",
+        "name": "SCNBD Stream (Backup)",
+        "type": "hls",
+        "url": "https://linear-599.frequency.stream/dist/stirr/599/hls/master/playlist.m3u8",
+        "youtubeId": null,
+        "channelId": null,
+        "quality": "HD",
+        "isPrimary": true
+      }
+    ]
+  },
+  {
+    "id": "scn-morethan",
+    "name": "MORE THAN SPORTS",
+    "nameBn": "MORE THAN SPORTS",
+    "category": "sports",
+    "country": "INT",
+    "logo": "assets/logos/morethan.png",
+    "description": "MORE THAN SPORTS Live stream from SCNBD network.",
+    "descriptionBn": "MORE THAN SPORTS লাইভ স্ট্রিম (SCNBD network)।",
+    "badge": "LIVE",
+    "themeColor": "#10B981",
+    "defaultSourceId": "scn-morethan",
+    "tags": [
+      "scnbd",
+      "live",
+      "morethan"
+    ],
+    "sources": [
+      {
+        "id": "scn-morethan",
+        "name": "SCNBD Stream (Backup)",
+        "type": "hls",
+        "url": "https://mts1.iptv-playoutcenter.de/mts/mts-web/playlist.m3u8",
+        "youtubeId": null,
+        "channelId": null,
+        "quality": "HD",
+        "isPrimary": true
+      }
+    ]
+  },
+  {
+    "id": "scn-oman",
+    "name": "Oman Sports TV",
+    "nameBn": "Oman Sports TV",
+    "category": "sports",
+    "country": "INT",
+    "logo": "assets/logos/oman.png",
+    "description": "Oman Sports TV Live stream from SCNBD network.",
+    "descriptionBn": "Oman Sports TV লাইভ স্ট্রিম (SCNBD network)।",
+    "badge": "LIVE",
+    "themeColor": "#10B981",
+    "defaultSourceId": "scn-oman",
+    "tags": [
+      "scnbd",
+      "live",
+      "oman"
+    ],
+    "sources": [
+      {
+        "id": "scn-oman",
+        "name": "SCNBD Stream (Backup)",
+        "type": "hls",
+        "url": "https://partneta.cdn.mgmlcdn.com/omsport/smil:omsport.stream.smil/chunklist.m3u8",
+        "youtubeId": null,
+        "channelId": null,
+        "quality": "HD",
+        "isPrimary": true
+      }
+    ]
+  },
+  {
+    "id": "scn-sportsfishing",
+    "name": "Sports Fishing TV",
+    "nameBn": "Sports Fishing TV",
+    "category": "sports",
+    "country": "INT",
+    "logo": "assets/logos/sportsfishing.png",
+    "description": "Sports Fishing TV Live stream from SCNBD network.",
+    "descriptionBn": "Sports Fishing TV লাইভ স্ট্রিম (SCNBD network)।",
+    "badge": "LIVE",
+    "themeColor": "#10B981",
+    "defaultSourceId": "scn-sportsfishing",
+    "tags": [
+      "scnbd",
+      "live",
+      "sportsfishing"
+    ],
+    "sources": [
+      {
+        "id": "scn-sportsfishing",
+        "name": "SCNBD Stream (Backup)",
+        "type": "hls",
+        "url": "https://streams2.sofast.tv/v1/master/611d79b11b77e2f571934fd80ca1413453772ac7/eea68b79-bfe2-451e-a227-d637a5b9548a/manifest.m3u8",
+        "youtubeId": null,
+        "channelId": null,
+        "quality": "HD",
+        "isPrimary": true
+      }
+    ]
+  },
+  {
+    "id": "scn-rajdhani",
+    "name": "Rajdhani TV",
+    "nameBn": "Rajdhani TV",
+    "category": "entertainment",
+    "country": "INT",
+    "logo": "assets/logos/rajdhani.png",
+    "description": "Rajdhani TV Live stream from SCNBD network.",
+    "descriptionBn": "Rajdhani TV লাইভ স্ট্রিম (SCNBD network)।",
+    "badge": "LIVE",
+    "themeColor": "#10B981",
+    "defaultSourceId": "scn-rajdhani",
+    "tags": [
+      "scnbd",
+      "live",
+      "rajdhani"
+    ],
+    "sources": [
+      {
+        "id": "scn-rajdhani",
+        "name": "SCNBD Stream (Backup)",
+        "type": "hls",
+        "url": "https://stream.shariarsuvo.com/hls5/rajdhanicable.m3u8",
+        "youtubeId": null,
+        "channelId": null,
+        "quality": "HD",
+        "isPrimary": true
+      }
+    ]
+  },
+  {
+    "id": "scn-thikana",
+    "name": "Thikana",
+    "nameBn": "Thikana",
+    "category": "entertainment",
+    "country": "INT",
+    "logo": "assets/logos/thikana.png",
+    "description": "Thikana Live stream from SCNBD network.",
+    "descriptionBn": "Thikana লাইভ স্ট্রিম (SCNBD network)।",
+    "badge": "LIVE",
+    "themeColor": "#10B981",
+    "defaultSourceId": "scn-thikana",
+    "tags": [
+      "scnbd",
+      "live",
+      "thikana"
+    ],
+    "sources": [
+      {
+        "id": "scn-thikana",
+        "name": "SCNBD Stream (Backup)",
+        "type": "hls",
+        "url": "https://5dd3981940faa.streamlock.net:443/thikanatv/thikanatv/playlist.m3u8",
+        "youtubeId": null,
+        "channelId": null,
+        "quality": "HD",
+        "isPrimary": true
+      }
+    ]
+  },
+  {
+    "id": "scn-enterbangla",
+    "name": "Enter Bangla",
+    "nameBn": "Enter Bangla",
+    "category": "entertainment",
+    "country": "INT",
+    "logo": "assets/logos/enterbangla.png",
+    "description": "Enter Bangla Live stream from SCNBD network.",
+    "descriptionBn": "Enter Bangla লাইভ স্ট্রিম (SCNBD network)।",
+    "badge": "LIVE",
+    "themeColor": "#10B981",
+    "defaultSourceId": "scn-enterbangla",
+    "tags": [
+      "scnbd",
+      "live",
+      "enterbangla"
+    ],
+    "sources": [
+      {
+        "id": "scn-enterbangla",
+        "name": "SCNBD Stream (Backup)",
+        "type": "hls",
+        "url": "https://live-bangla.akamaized.net/liveabr/playlist.m3u8",
+        "youtubeId": null,
+        "channelId": null,
+        "quality": "HD",
+        "isPrimary": true
+      }
+    ]
+  },
+  {
+    "id": "scn-deshebideshe",
+    "name": "Deshe Bideshe",
+    "nameBn": "Deshe Bideshe",
+    "category": "entertainment",
+    "country": "INT",
+    "logo": "assets/logos/deshebideshe.png",
+    "description": "Deshe Bideshe Live stream from SCNBD network.",
+    "descriptionBn": "Deshe Bideshe লাইভ স্ট্রিম (SCNBD network)।",
+    "badge": "LIVE",
+    "themeColor": "#10B981",
+    "defaultSourceId": "scn-deshebideshe",
+    "tags": [
+      "scnbd",
+      "live",
+      "deshebideshe"
+    ],
+    "sources": [
+      {
+        "id": "scn-deshebideshe",
+        "name": "SCNBD Stream (Backup)",
+        "type": "hls",
+        "url": "https://dbcanada.sonarbanglatv.com/deshebideshe/dbtv/index.m3u8",
+        "youtubeId": null,
+        "channelId": null,
+        "quality": "HD",
+        "isPrimary": true
+      }
+    ]
+  },
+  {
+    "id": "scn-abc",
+    "name": "ABC News",
+    "nameBn": "ABC News",
+    "category": "news",
+    "country": "INT",
+    "logo": "assets/logos/abc.png",
+    "description": "ABC News Live stream from SCNBD network.",
+    "descriptionBn": "ABC News লাইভ স্ট্রিম (SCNBD network)।",
+    "badge": "LIVE",
+    "themeColor": "#10B981",
+    "defaultSourceId": "scn-abc",
+    "tags": [
+      "scnbd",
+      "live",
+      "abc"
+    ],
+    "sources": [
+      {
+        "id": "scn-abc",
+        "name": "SCNBD Stream (Backup)",
+        "type": "hls",
+        "url": "https://tvsen6.aynaott.com/AbcNews/index.m3u8",
+        "youtubeId": null,
+        "channelId": null,
+        "quality": "HD",
+        "isPrimary": true
+      }
+    ]
+  },
+  {
+    "id": "scn-trtworld",
+    "name": "TRT World",
+    "nameBn": "TRT World",
+    "category": "news",
+    "country": "INT",
+    "logo": "assets/logos/trtworld.png",
+    "description": "TRT World Live stream from SCNBD network.",
+    "descriptionBn": "TRT World লাইভ স্ট্রিম (SCNBD network)।",
+    "badge": "LIVE",
+    "themeColor": "#10B981",
+    "defaultSourceId": "scn-trtworld",
+    "tags": [
+      "scnbd",
+      "live",
+      "trtworld"
+    ],
+    "sources": [
+      {
+        "id": "scn-trtworld",
+        "name": "SCNBD Stream (Backup)",
+        "type": "hls",
+        "url": "https://tv-trtworld.medya.trt.com.tr/master.m3u8",
+        "youtubeId": null,
+        "channelId": null,
+        "quality": "HD",
+        "isPrimary": true
+      }
+    ]
+  },
+  {
+    "id": "scn-sky",
+    "name": "Sky News",
+    "nameBn": "Sky News",
+    "category": "news",
+    "country": "INT",
+    "logo": "assets/logos/sky.png",
+    "description": "Sky News Live stream from SCNBD network.",
+    "descriptionBn": "Sky News লাইভ স্ট্রিম (SCNBD network)।",
+    "badge": "LIVE",
+    "themeColor": "#10B981",
+    "defaultSourceId": "scn-sky",
+    "tags": [
+      "scnbd",
+      "live",
+      "sky"
+    ],
+    "sources": [
+      {
+        "id": "scn-sky",
+        "name": "SCNBD Stream (Backup)",
+        "type": "hls",
+        "url": "https://tvsen5.aynaott.com/skynews/index.m3u8",
+        "youtubeId": null,
+        "channelId": null,
+        "quality": "HD",
+        "isPrimary": true
+      }
+    ]
+  },
+  {
+    "id": "scn-newsnation",
+    "name": "News Nation",
+    "nameBn": "News Nation",
+    "category": "news",
+    "country": "INT",
+    "logo": "assets/logos/newsnation.png",
+    "description": "News Nation Live stream from SCNBD network.",
+    "descriptionBn": "News Nation লাইভ স্ট্রিম (SCNBD network)।",
+    "badge": "LIVE",
+    "themeColor": "#10B981",
+    "defaultSourceId": "scn-newsnation",
+    "tags": [
+      "scnbd",
+      "live",
+      "newsnation"
+    ],
+    "sources": [
+      {
+        "id": "scn-newsnation",
+        "name": "SCNBD Stream (Backup)",
+        "type": "hls",
+        "url": "https://d3qs3d2rkhfqrt.cloudfront.net/out/v1/6cd2f649739a45ca9de1daf81cc7d0f2/index.m3u8",
+        "youtubeId": null,
+        "channelId": null,
+        "quality": "HD",
+        "isPrimary": true
+      }
+    ]
+  },
+  {
+    "id": "scn-oan",
+    "name": "OAN",
+    "nameBn": "OAN",
+    "category": "news",
+    "country": "INT",
+    "logo": "assets/logos/oan.png",
+    "description": "OAN Live stream from SCNBD network.",
+    "descriptionBn": "OAN লাইভ স্ট্রিম (SCNBD network)।",
+    "badge": "LIVE",
+    "themeColor": "#10B981",
+    "defaultSourceId": "scn-oan",
+    "tags": [
+      "scnbd",
+      "live",
+      "oan"
+    ],
+    "sources": [
+      {
+        "id": "scn-oan",
+        "name": "SCNBD Stream (Backup)",
+        "type": "hls",
+        "url": "https://a-cdn.klowdtv.com/live1/oan_720p/playlist.m3u8",
+        "youtubeId": null,
+        "channelId": null,
+        "quality": "HD",
+        "isPrimary": true
+      }
+    ]
+  },
+  {
+    "id": "scn-nationalgeographic",
+    "name": "National Geographic",
+    "nameBn": "National Geographic",
+    "category": "entertainment",
+    "country": "INT",
+    "logo": "assets/logos/natgeo.png",
+    "description": "National Geographic Live stream from SCNBD network.",
+    "descriptionBn": "National Geographic লাইভ স্ট্রিম (SCNBD network)।",
+    "badge": "LIVE",
+    "themeColor": "#10B981",
+    "defaultSourceId": "scn-nationalgeographic",
+    "tags": [
+      "scnbd",
+      "live",
+      "nationalgeographic"
+    ],
+    "sources": [
+      {
+        "id": "scn-nationalgeographic",
+        "name": "SCNBD Stream (Backup)",
+        "type": "hls",
+        "url": "https://tvsen6.aynaott.com/natgeo/tracks-v1a1/mono.ts.m3u8",
+        "youtubeId": null,
+        "channelId": null,
+        "quality": "HD",
+        "isPrimary": true
+      }
+    ]
+  },
+  {
+    "id": "scn-sonybbcearth",
+    "name": "Sony BBC Earth",
+    "nameBn": "Sony BBC Earth",
+    "category": "entertainment",
+    "country": "INT",
+    "logo": "assets/logos/bbcearth.png",
+    "description": "Sony BBC Earth Live stream from SCNBD network.",
+    "descriptionBn": "Sony BBC Earth লাইভ স্ট্রিম (SCNBD network)।",
+    "badge": "LIVE",
+    "themeColor": "#10B981",
+    "defaultSourceId": "scn-sonybbcearth",
+    "tags": [
+      "scnbd",
+      "live",
+      "sonybbcearth"
+    ],
+    "sources": [
+      {
+        "id": "scn-sonybbcearth",
+        "name": "SCNBD Stream (Backup)",
+        "type": "hls",
+        "url": "https://wildearth-plex.amagi.tv/master.m3u8",
+        "youtubeId": null,
+        "channelId": null,
+        "quality": "HD",
+        "isPrimary": true
+      }
+    ]
+  },
+  {
+    "id": "scn-nicktoons",
+    "name": "Nicktoons",
+    "nameBn": "Nicktoons",
+    "category": "kids",
+    "country": "INT",
+    "logo": "assets/logos/nicktoons.png",
+    "description": "Nicktoons Live stream from SCNBD network.",
+    "descriptionBn": "Nicktoons লাইভ স্ট্রিম (SCNBD network)।",
+    "badge": "LIVE",
+    "themeColor": "#10B981",
+    "defaultSourceId": "scn-nicktoons",
+    "tags": [
+      "scnbd",
+      "live",
+      "nicktoons"
+    ],
+    "sources": [
+      {
+        "id": "scn-nicktoons",
+        "name": "SCNBD Stream (Backup)",
+        "type": "hls",
+        "url": "https://tvsen5.aynaott.com/nicktoons/index.m3u8",
+        "youtubeId": null,
+        "channelId": null,
+        "quality": "HD",
+        "isPrimary": true
+      }
+    ]
+  },
+  {
+    "id": "scn-moonbugkids",
+    "name": "Moonbug Kids",
+    "nameBn": "Moonbug Kids",
+    "category": "kids",
+    "country": "INT",
+    "logo": "assets/logos/moonbugkids.png",
+    "description": "Moonbug Kids Live stream from SCNBD network.",
+    "descriptionBn": "Moonbug Kids লাইভ স্ট্রিম (SCNBD network)।",
+    "badge": "LIVE",
+    "themeColor": "#10B981",
+    "defaultSourceId": "scn-moonbugkids",
+    "tags": [
+      "scnbd",
+      "live",
+      "moonbugkids"
+    ],
+    "sources": [
+      {
+        "id": "scn-moonbugkids",
+        "name": "SCNBD Stream (Backup)",
+        "type": "hls",
+        "url": "https://tvsen6.aynaott.com/MoonbugKids/index.m3u8",
+        "youtubeId": null,
+        "channelId": null,
+        "quality": "HD",
+        "isPrimary": true
+      }
+    ]
+  },
+  {
+    "id": "scn-junglebook",
+    "name": "Jungle Book",
+    "nameBn": "Jungle Book",
+    "category": "kids",
+    "country": "INT",
+    "logo": "assets/logos/junglebook.png",
+    "description": "Jungle Book Live stream from SCNBD network.",
+    "descriptionBn": "Jungle Book লাইভ স্ট্রিম (SCNBD network)।",
+    "badge": "LIVE",
+    "themeColor": "#10B981",
+    "defaultSourceId": "scn-junglebook",
+    "tags": [
+      "scnbd",
+      "live",
+      "junglebook"
+    ],
+    "sources": [
+      {
+        "id": "scn-junglebook",
+        "name": "SCNBD Stream (Backup)",
+        "type": "hls",
+        "url": "https://cc-4bhi5osabejc9.akamaized.net/v1/master/3722c60a815c199d9c0ef36c5b73da68a62b09d1/cc-4bhi5osabejc9/junglebook.m3u8",
+        "youtubeId": null,
+        "channelId": null,
+        "quality": "HD",
+        "isPrimary": true
+      }
+    ]
+  },
+  {
+    "id": "scn-rongeen",
+    "name": "Rongeen TV",
+    "nameBn": "Rongeen TV",
+    "category": "kids",
+    "country": "INT",
+    "logo": "assets/logos/rongeen.png",
+    "description": "Rongeen TV Live stream from SCNBD network.",
+    "descriptionBn": "Rongeen TV লাইভ স্ট্রিম (SCNBD network)।",
+    "badge": "LIVE",
+    "themeColor": "#10B981",
+    "defaultSourceId": "scn-rongeen",
+    "tags": [
+      "scnbd",
+      "live",
+      "rongeen"
+    ],
+    "sources": [
+      {
+        "id": "scn-rongeen",
+        "name": "SCNBD Stream (Backup)",
+        "type": "hls",
+        "url": "https://server.thelegitpro.in/rongeentv/rongeentv/tracks-v1a1/mono.m3u8",
+        "youtubeId": null,
+        "channelId": null,
+        "quality": "HD",
+        "isPrimary": true
+      }
+    ]
+  },
+  {
+    "id": "scn-3abnkids",
+    "name": "3ABN Kids",
+    "nameBn": "3ABN Kids",
+    "category": "kids",
+    "country": "INT",
+    "logo": "assets/logos/3abnkids.png",
+    "description": "3ABN Kids Live stream from SCNBD network.",
+    "descriptionBn": "3ABN Kids লাইভ স্ট্রিম (SCNBD network)।",
+    "badge": "LIVE",
+    "themeColor": "#10B981",
+    "defaultSourceId": "scn-3abnkids",
+    "tags": [
+      "scnbd",
+      "live",
+      "3abnkids"
+    ],
+    "sources": [
+      {
+        "id": "scn-3abnkids",
+        "name": "SCNBD Stream (Backup)",
+        "type": "hls",
+        "url": "https://tvsen6.aynaott.com/3abnkids/index.m3u8",
+        "youtubeId": null,
+        "channelId": null,
+        "quality": "HD",
+        "isPrimary": true
+      }
+    ]
+  },
+  {
+    "id": "scn-diostevekids",
+    "name": "Dios Te Ve Kids",
+    "nameBn": "Dios Te Ve Kids",
+    "category": "kids",
+    "country": "INT",
+    "logo": "assets/logos/diostevekids.png",
+    "description": "Dios Te Ve Kids Live stream from SCNBD network.",
+    "descriptionBn": "Dios Te Ve Kids লাইভ স্ট্রিম (SCNBD network)।",
+    "badge": "LIVE",
+    "themeColor": "#10B981",
+    "defaultSourceId": "scn-diostevekids",
+    "tags": [
+      "scnbd",
+      "live",
+      "diostevekids"
+    ],
+    "sources": [
+      {
+        "id": "scn-diostevekids",
+        "name": "SCNBD Stream (Backup)",
+        "type": "hls",
+        "url": "https://s.emisoras.tv:8081/diostevekids/index.m3u8",
+        "youtubeId": null,
+        "channelId": null,
+        "quality": "HD",
+        "isPrimary": true
+      }
+    ]
+  },
+  {
+    "id": "scn-y",
+    "name": "YTV",
+    "nameBn": "YTV",
+    "category": "kids",
+    "country": "INT",
+    "logo": "assets/logos/y.png",
+    "description": "YTV Live stream from SCNBD network.",
+    "descriptionBn": "YTV লাইভ স্ট্রিম (SCNBD network)।",
+    "badge": "LIVE",
+    "themeColor": "#10B981",
+    "defaultSourceId": "scn-y",
+    "tags": [
+      "scnbd",
+      "live",
+      "y"
+    ],
+    "sources": [
+      {
+        "id": "scn-y",
+        "name": "SCNBD Stream (Backup)",
+        "type": "hls",
+        "url": "https://tvsen6.aynaott.com/ytv/index.m3u8",
+        "youtubeId": null,
+        "channelId": null,
+        "quality": "HD",
+        "isPrimary": true
+      }
+    ]
+  },
+  {
+    "id": "scn-caribkids",
+    "name": "TVCARiB Kids",
+    "nameBn": "TVCARiB Kids",
+    "category": "kids",
+    "country": "INT",
+    "logo": "assets/logos/caribkids.png",
+    "description": "TVCARiB Kids Live stream from SCNBD network.",
+    "descriptionBn": "TVCARiB Kids লাইভ স্ট্রিম (SCNBD network)।",
+    "badge": "LIVE",
+    "themeColor": "#10B981",
+    "defaultSourceId": "scn-caribkids",
+    "tags": [
+      "scnbd",
+      "live",
+      "caribkids"
+    ],
+    "sources": [
+      {
+        "id": "scn-caribkids",
+        "name": "SCNBD Stream (Backup)",
+        "type": "hls",
+        "url": "https://cdn.mycloudstream.io/hls/live/broadcast/nro19k2h/index.m3u8",
+        "youtubeId": null,
+        "channelId": null,
+        "quality": "HD",
+        "isPrimary": true
+      }
+    ]
+  },
+  {
+    "id": "scn-srk",
+    "name": "SRK TV",
+    "nameBn": "SRK TV",
+    "category": "movies",
+    "country": "INT",
+    "logo": "",
+    "description": "SRK TV Live stream from SCNBD network.",
+    "descriptionBn": "SRK TV লাইভ স্ট্রিম (SCNBD network)।",
+    "badge": "LIVE",
+    "themeColor": "#10B981",
+    "defaultSourceId": "scn-srk",
+    "tags": [
+      "scnbd",
+      "live",
+      "srk"
+    ],
+    "sources": [
+      {
+        "id": "scn-srk",
+        "name": "SCNBD Stream (Backup)",
+        "type": "hls",
+        "url": "https://srknowapp.ncare.live/srktvhlswodrm/srktv.stream/playlist.m3u8",
+        "youtubeId": null,
+        "channelId": null,
+        "quality": "HD",
+        "isPrimary": true
+      }
+    ]
+  },
+  {
+    "id": "scn-gseriesdrama",
+    "name": "G Series Drama",
+    "nameBn": "G Series Drama",
+    "category": "movies",
+    "country": "INT",
+    "logo": "assets/logos/gseriesdrama.png",
+    "description": "G Series Drama Live stream from SCNBD network.",
+    "descriptionBn": "G Series Drama লাইভ স্ট্রিম (SCNBD network)।",
+    "badge": "LIVE",
+    "themeColor": "#10B981",
+    "defaultSourceId": "scn-gseriesdrama",
+    "tags": [
+      "scnbd",
+      "live",
+      "gseriesdrama"
+    ],
+    "sources": [
+      {
+        "id": "scn-gseriesdrama",
+        "name": "SCNBD Stream (Backup)",
+        "type": "hls",
+        "url": "https://vods2.aynaott.com/gseriesDrama/tracks-v1a1/mono.ts.m3u8",
+        "youtubeId": null,
+        "channelId": null,
+        "quality": "HD",
+        "isPrimary": true
+      }
+    ]
+  },
+  {
+    "id": "scn-hindimovieclsc",
+    "name": "Hindi Movie Clsc",
+    "nameBn": "Hindi Movie Clsc",
+    "category": "movies",
+    "country": "INT",
+    "logo": "assets/logos/hindimovieclsc.png",
+    "description": "Hindi Movie Clsc Live stream from SCNBD network.",
+    "descriptionBn": "Hindi Movie Clsc লাইভ স্ট্রিম (SCNBD network)।",
+    "badge": "LIVE",
+    "themeColor": "#10B981",
+    "defaultSourceId": "scn-hindimovieclsc",
+    "tags": [
+      "scnbd",
+      "live",
+      "hindimovieclsc"
+    ],
+    "sources": [
+      {
+        "id": "scn-hindimovieclsc",
+        "name": "SCNBD Stream (Backup)",
+        "type": "hls",
+        "url": "https://vods2.aynaott.com/hindimovies/index.m3u8",
+        "youtubeId": null,
+        "channelId": null,
+        "quality": "HD",
+        "isPrimary": true
+      }
+    ]
+  },
+  {
+    "id": "scn-axs",
+    "name": "AXS",
+    "nameBn": "AXS",
+    "category": "movies",
+    "country": "INT",
+    "logo": "assets/logos/axs.png",
+    "description": "AXS Live stream from SCNBD network.",
+    "descriptionBn": "AXS লাইভ স্ট্রিম (SCNBD network)।",
+    "badge": "LIVE",
+    "themeColor": "#10B981",
+    "defaultSourceId": "scn-axs",
+    "tags": [
+      "scnbd",
+      "live",
+      "axs"
+    ],
+    "sources": [
+      {
+        "id": "scn-axs",
+        "name": "SCNBD Stream (Backup)",
+        "type": "hls",
+        "url": "https://tvsen6.aynaott.com/axs/index.m3u8",
+        "youtubeId": null,
+        "channelId": null,
+        "quality": "HD",
+        "isPrimary": true
+      }
+    ]
+  },
+  {
+    "id": "scn-tbs",
+    "name": "TBS",
+    "nameBn": "TBS",
+    "category": "movies",
+    "country": "INT",
+    "logo": "assets/logos/tbs.png",
+    "description": "TBS Live stream from SCNBD network.",
+    "descriptionBn": "TBS লাইভ স্ট্রিম (SCNBD network)।",
+    "badge": "LIVE",
+    "themeColor": "#10B981",
+    "defaultSourceId": "scn-tbs",
+    "tags": [
+      "scnbd",
+      "live",
+      "tbs"
+    ],
+    "sources": [
+      {
+        "id": "scn-tbs",
+        "name": "SCNBD Stream (Backup)",
+        "type": "hls",
+        "url": "https://cdntv.tbs.seoul.kr/tbs/tbs_tv_web.smil/playlist.m3u8",
+        "youtubeId": null,
+        "channelId": null,
+        "quality": "HD",
+        "isPrimary": true
+      }
+    ]
+  },
+  {
+    "id": "scn-moviesphere",
+    "name": "MovieSphere",
+    "nameBn": "MovieSphere",
+    "category": "movies",
+    "country": "INT",
+    "logo": "assets/logos/moviesphere.png",
+    "description": "MovieSphere Live stream from SCNBD network.",
+    "descriptionBn": "MovieSphere লাইভ স্ট্রিম (SCNBD network)।",
+    "badge": "LIVE",
+    "themeColor": "#10B981",
+    "defaultSourceId": "scn-moviesphere",
+    "tags": [
+      "scnbd",
+      "live",
+      "moviesphere"
+    ],
+    "sources": [
+      {
+        "id": "scn-moviesphere",
+        "name": "SCNBD Stream (Backup)",
+        "type": "hls",
+        "url": "https://moviesphereuk-samsunguk.amagi.tv/playlist.m3u8",
+        "youtubeId": null,
+        "channelId": null,
+        "quality": "HD",
+        "isPrimary": true
+      }
+    ]
+  },
+  {
+    "id": "scn-worldwar",
+    "name": "World War TV",
+    "nameBn": "World War TV",
+    "category": "movies",
+    "country": "INT",
+    "logo": "assets/logos/worldwar.png",
+    "description": "World War TV Live stream from SCNBD network.",
+    "descriptionBn": "World War TV লাইভ স্ট্রিম (SCNBD network)।",
+    "badge": "LIVE",
+    "themeColor": "#10B981",
+    "defaultSourceId": "scn-worldwar",
+    "tags": [
+      "scnbd",
+      "live",
+      "worldwar"
+    ],
+    "sources": [
+      {
+        "id": "scn-worldwar",
+        "name": "SCNBD Stream (Backup)",
+        "type": "hls",
+        "url": "https://aenetworks-worldwartv-rakuten.amagi.tv/playlist.m3u8",
+        "youtubeId": null,
+        "channelId": null,
+        "quality": "HD",
+        "isPrimary": true
+      }
+    ]
+  },
+  {
+    "id": "scn-cowboymovie",
+    "name": "Cowboy Movie",
+    "nameBn": "Cowboy Movie",
+    "category": "movies",
+    "country": "INT",
+    "logo": "assets/logos/cowboymovie.png",
+    "description": "Cowboy Movie Live stream from SCNBD network.",
+    "descriptionBn": "Cowboy Movie লাইভ স্ট্রিম (SCNBD network)।",
+    "badge": "LIVE",
+    "themeColor": "#10B981",
+    "defaultSourceId": "scn-cowboymovie",
+    "tags": [
+      "scnbd",
+      "live",
+      "cowboymovie"
+    ],
+    "sources": [
+      {
+        "id": "scn-cowboymovie",
+        "name": "SCNBD Stream (Backup)",
+        "type": "hls",
+        "url": "https://streams2.sofast.tv/sofastplayout/32eb332e-f644-46e5-ad91-e55ad80d14f7_0_HLS/master.m3u8",
+        "youtubeId": null,
+        "channelId": null,
+        "quality": "HD",
+        "isPrimary": true
+      }
+    ]
+  },
+  {
+    "id": "scn-persianakore",
+    "name": "Persiana Kore",
+    "nameBn": "Persiana Kore",
+    "category": "movies",
+    "country": "INT",
+    "logo": "assets/logos/persianakore.png",
+    "description": "Persiana Kore Live stream from SCNBD network.",
+    "descriptionBn": "Persiana Kore লাইভ স্ট্রিম (SCNBD network)।",
+    "badge": "LIVE",
+    "themeColor": "#10B981",
+    "defaultSourceId": "scn-persianakore",
+    "tags": [
+      "scnbd",
+      "live",
+      "persianakore"
+    ],
+    "sources": [
+      {
+        "id": "scn-persianakore",
+        "name": "SCNBD Stream (Backup)",
+        "type": "hls",
+        "url": "https://korhls.persiana.live/hls/stream.m3u8",
+        "youtubeId": null,
+        "channelId": null,
+        "quality": "HD",
+        "isPrimary": true
+      }
+    ]
+  },
+  {
+    "id": "scn-powerturk",
+    "name": "Power Turk",
+    "nameBn": "Power Turk",
+    "category": "movies",
+    "country": "INT",
+    "logo": "assets/logos/powerturk.png",
+    "description": "Power Turk Live stream from SCNBD network.",
+    "descriptionBn": "Power Turk লাইভ স্ট্রিম (SCNBD network)।",
+    "badge": "LIVE",
+    "themeColor": "#10B981",
+    "defaultSourceId": "scn-powerturk",
+    "tags": [
+      "scnbd",
+      "live",
+      "powerturk"
+    ],
+    "sources": [
+      {
+        "id": "scn-powerturk",
+        "name": "SCNBD Stream (Backup)",
+        "type": "hls",
+        "url": "https://livetv.powerapp.com.tr/powerturkTV/powerturkhd.smil/playlist.m3u8",
+        "youtubeId": null,
+        "channelId": null,
+        "quality": "HD",
+        "isPrimary": true
+      }
+    ]
+  },
+  {
+    "id": "scn-advenearth",
+    "name": "Adven Earth",
+    "nameBn": "Adven Earth",
+    "category": "movies",
+    "country": "INT",
+    "logo": "assets/logos/advenearth.png",
+    "description": "Adven Earth Live stream from SCNBD network.",
+    "descriptionBn": "Adven Earth লাইভ স্ট্রিম (SCNBD network)।",
+    "badge": "LIVE",
+    "themeColor": "#10B981",
+    "defaultSourceId": "scn-advenearth",
+    "tags": [
+      "scnbd",
+      "live",
+      "advenearth"
+    ],
+    "sources": [
+      {
+        "id": "scn-advenearth",
+        "name": "SCNBD Stream (Backup)",
+        "type": "hls",
+        "url": "https://autentic-adventure-earth-1-eu.rakuten.wurl.tv/playlist.m3u8",
+        "youtubeId": null,
+        "channelId": null,
+        "quality": "HD",
+        "isPrimary": true
+      }
+    ]
+  },
+  {
+    "id": "scn-m",
+    "name": "MTV",
+    "nameBn": "MTV",
+    "category": "entertainment",
+    "country": "INT",
+    "logo": "assets/logos/m.png",
+    "description": "MTV Live stream from SCNBD network.",
+    "descriptionBn": "MTV লাইভ স্ট্রিম (SCNBD network)।",
+    "badge": "LIVE",
+    "themeColor": "#10B981",
+    "defaultSourceId": "scn-m",
+    "tags": [
+      "scnbd",
+      "live",
+      "m"
+    ],
+    "sources": [
+      {
+        "id": "scn-m",
+        "name": "SCNBD Stream (Backup)",
+        "type": "hls",
+        "url": "https://tvsen6.aynaott.com/mtv/index.m3u8?e=1779283879&u=78be6644-0a65-48ec-81a4-089ac65a2619&token=eabe7b33941d288d3e5759384db43d1c",
+        "youtubeId": null,
+        "channelId": null,
+        "quality": "HD",
+        "isPrimary": true
+      }
+    ]
+  },
+  {
+    "id": "scn-actionhwood",
+    "name": "Action H'wood",
+    "nameBn": "Action H'wood",
+    "category": "entertainment",
+    "country": "INT",
+    "logo": "assets/logos/actionhwood.png",
+    "description": "Action H'wood Live stream from SCNBD network.",
+    "descriptionBn": "Action H'wood লাইভ স্ট্রিম (SCNBD network)।",
+    "badge": "LIVE",
+    "themeColor": "#10B981",
+    "defaultSourceId": "scn-actionhwood",
+    "tags": [
+      "scnbd",
+      "live",
+      "actionhwood"
+    ],
+    "sources": [
+      {
+        "id": "scn-actionhwood",
+        "name": "SCNBD Stream (Backup)",
+        "type": "hls",
+        "url": "https://cdn-apse1-prod.tsv2.amagi.tv/linear/amg01076-lightningintern-actionhollywood-samsungnz/playlist.m3u8",
+        "youtubeId": null,
+        "channelId": null,
+        "quality": "HD",
+        "isPrimary": true
+      }
+    ]
+  },
+  {
+    "id": "scn-court",
+    "name": "Court TV",
+    "nameBn": "Court TV",
+    "category": "entertainment",
+    "country": "INT",
+    "logo": "assets/logos/court.png",
+    "description": "Court TV Live stream from SCNBD network.",
+    "descriptionBn": "Court TV লাইভ স্ট্রিম (SCNBD network)।",
+    "badge": "LIVE",
+    "themeColor": "#10B981",
+    "defaultSourceId": "scn-court",
+    "tags": [
+      "scnbd",
+      "live",
+      "court"
+    ],
+    "sources": [
+      {
+        "id": "scn-court",
+        "name": "SCNBD Stream (Backup)",
+        "type": "hls",
+        "url": "https://cdn-uw2-prod.tsv2.amagi.tv/linear/amg01438-ewscrippscompan-courttv-tablo/playlist.m3u8",
+        "youtubeId": null,
+        "channelId": null,
+        "quality": "HD",
+        "isPrimary": true
+      }
+    ]
+  },
+  {
+    "id": "scn-awaazindia",
+    "name": "Awaaz India",
+    "nameBn": "Awaaz India",
+    "category": "entertainment",
+    "country": "INT",
+    "logo": "assets/logos/awaazindia.png",
+    "description": "Awaaz India Live stream from SCNBD network.",
+    "descriptionBn": "Awaaz India লাইভ স্ট্রিম (SCNBD network)।",
+    "badge": "LIVE",
+    "themeColor": "#10B981",
+    "defaultSourceId": "scn-awaazindia",
+    "tags": [
+      "scnbd",
+      "live",
+      "awaazindia"
+    ],
+    "sources": [
+      {
+        "id": "scn-awaazindia",
+        "name": "SCNBD Stream (Backup)",
+        "type": "hls",
+        "url": "https://awaazindia.livebox.co.in/AwaazIndaTVhls/Live.m3u8",
+        "youtubeId": null,
+        "channelId": null,
+        "quality": "HD",
+        "isPrimary": true
+      }
+    ]
+  },
+  {
+    "id": "scn-rdssocial",
+    "name": "RDS Social TV",
+    "nameBn": "RDS Social TV",
+    "category": "entertainment",
+    "country": "INT",
+    "logo": "assets/logos/rdssocial.png",
+    "description": "RDS Social TV Live stream from SCNBD network.",
+    "descriptionBn": "RDS Social TV লাইভ স্ট্রিম (SCNBD network)।",
+    "badge": "LIVE",
+    "themeColor": "#10B981",
+    "defaultSourceId": "scn-rdssocial",
+    "tags": [
+      "scnbd",
+      "live",
+      "rdssocial"
+    ],
+    "sources": [
+      {
+        "id": "scn-rdssocial",
+        "name": "SCNBD Stream (Backup)",
+        "type": "hls",
+        "url": "https://tvsen6.aynaott.com/RDSSocialTV/index.m3u8",
+        "youtubeId": null,
+        "channelId": null,
+        "quality": "HD",
+        "isPrimary": true
+      }
+    ]
+  },
+  {
+    "id": "scn-intravel",
+    "name": "InTravel",
+    "nameBn": "InTravel",
+    "category": "entertainment",
+    "country": "INT",
+    "logo": "assets/logos/intravel.png",
+    "description": "InTravel Live stream from SCNBD network.",
+    "descriptionBn": "InTravel লাইভ স্ট্রিম (SCNBD network)।",
+    "badge": "LIVE",
+    "themeColor": "#10B981",
+    "defaultSourceId": "scn-intravel",
+    "tags": [
+      "scnbd",
+      "live",
+      "intravel"
+    ],
+    "sources": [
+      {
+        "id": "scn-intravel",
+        "name": "SCNBD Stream (Backup)",
+        "type": "hls",
+        "url": "https://amg00861-amg00861c10-rakuten-uk-3152.playouts.now.amagi.tv/playlist.m3u8",
+        "youtubeId": null,
+        "channelId": null,
+        "quality": "HD",
+        "isPrimary": true
+      }
+    ]
+  },
+  {
+    "id": "scn-persianatravel",
+    "name": "Persiana Travel",
+    "nameBn": "Persiana Travel",
+    "category": "entertainment",
+    "country": "INT",
+    "logo": "assets/logos/persianatravel.png",
+    "description": "Persiana Travel Live stream from SCNBD network.",
+    "descriptionBn": "Persiana Travel লাইভ স্ট্রিম (SCNBD network)।",
+    "badge": "LIVE",
+    "themeColor": "#10B981",
+    "defaultSourceId": "scn-persianatravel",
+    "tags": [
+      "scnbd",
+      "live",
+      "persianatravel"
+    ],
+    "sources": [
+      {
+        "id": "scn-persianatravel",
+        "name": "SCNBD Stream (Backup)",
+        "type": "hls",
+        "url": "https://ptravelhls.persiana.live/hls/stream.m3u8",
+        "youtubeId": null,
+        "channelId": null,
+        "quality": "HD",
+        "isPrimary": true
+      }
+    ]
+  },
+  {
+    "id": "scn-wild",
+    "name": "Wild TV",
+    "nameBn": "Wild TV",
+    "category": "entertainment",
+    "country": "INT",
+    "logo": "assets/logos/wild.png",
+    "description": "Wild TV Live stream from SCNBD network.",
+    "descriptionBn": "Wild TV লাইভ স্ট্রিম (SCNBD network)।",
+    "badge": "LIVE",
+    "themeColor": "#10B981",
+    "defaultSourceId": "scn-wild",
+    "tags": [
+      "scnbd",
+      "live",
+      "wild"
+    ],
+    "sources": [
+      {
+        "id": "scn-wild",
+        "name": "SCNBD Stream (Backup)",
+        "type": "hls",
+        "url": "https://dfhsahpa45kk2.cloudfront.net/scheduler/scheduleMaster/476.m3u8",
+        "youtubeId": null,
+        "channelId": null,
+        "quality": "HD",
+        "isPrimary": true
+      }
+    ]
+  },
+  {
+    "id": "scn-discoverpk",
+    "name": "Discover PK",
+    "nameBn": "Discover PK",
+    "category": "religious",
+    "country": "INT",
+    "logo": "assets/logos/discoverpk.png",
+    "description": "Discover PK Live stream from SCNBD network.",
+    "descriptionBn": "Discover PK লাইভ স্ট্রিম (SCNBD network)।",
+    "badge": "LIVE",
+    "themeColor": "#10B981",
+    "defaultSourceId": "scn-discoverpk",
+    "tags": [
+      "scnbd",
+      "live",
+      "discoverpk"
+    ],
+    "sources": [
+      {
+        "id": "scn-discoverpk",
+        "name": "SCNBD Stream (Backup)",
+        "type": "hls",
+        "url": "https://livecdn.live247stream.com/discoverpakistan/web/playlist.m3u8",
+        "youtubeId": null,
+        "channelId": null,
+        "quality": "HD",
+        "isPrimary": true
+      }
+    ]
+  },
+  {
+    "id": "scn-saudiquran",
+    "name": "Saudi Quran",
+    "nameBn": "Saudi Quran",
+    "category": "religious",
+    "country": "INT",
+    "logo": "",
+    "description": "Saudi Quran Live stream from SCNBD network.",
+    "descriptionBn": "Saudi Quran লাইভ স্ট্রিম (SCNBD network)।",
+    "badge": "LIVE",
+    "themeColor": "#10B981",
+    "defaultSourceId": "scn-saudiquran",
+    "tags": [
+      "scnbd",
+      "live",
+      "saudiquran"
+    ],
+    "sources": [
+      {
+        "id": "scn-saudiquran",
+        "name": "SCNBD Stream (Backup)",
+        "type": "hls",
+        "url": "https://cdn-globecast.akamaized.net/live/eds/saudi_quran/hls_roku/index.m3u8",
+        "youtubeId": null,
+        "channelId": null,
+        "quality": "HD",
+        "isPrimary": true
+      }
+    ]
+  },
+  {
+    "id": "scn-makka",
+    "name": "Makka",
+    "nameBn": "Makka",
+    "category": "religious",
+    "country": "INT",
+    "logo": "assets/logos/makka.png",
+    "description": "Makka Live stream from SCNBD network.",
+    "descriptionBn": "Makka লাইভ স্ট্রিম (SCNBD network)।",
+    "badge": "LIVE",
+    "themeColor": "#10B981",
+    "defaultSourceId": "scn-makka",
+    "tags": [
+      "scnbd",
+      "live",
+      "makka"
+    ],
+    "sources": [
+      {
+        "id": "scn-makka",
+        "name": "SCNBD Stream (Backup)",
+        "type": "hls",
+        "url": "https://cdn-globecast.akamaized.net/live/eds/saudi_sunnah/hls_roku/index.m3u8",
+        "youtubeId": null,
+        "channelId": null,
+        "quality": "HD",
+        "isPrimary": true
+      }
+    ]
+  },
+  {
+    "id": "scn-saudiaradio",
+    "name": "Saudia Radio",
+    "nameBn": "Saudia Radio",
+    "category": "religious",
+    "country": "INT",
+    "logo": "assets/logos/saudiaradio.png",
+    "description": "Saudia Radio Live stream from SCNBD network.",
+    "descriptionBn": "Saudia Radio লাইভ স্ট্রিম (SCNBD network)।",
+    "badge": "LIVE",
+    "themeColor": "#10B981",
+    "defaultSourceId": "scn-saudiaradio",
+    "tags": [
+      "scnbd",
+      "live",
+      "saudiaradio"
+    ],
+    "sources": [
+      {
+        "id": "scn-saudiaradio",
+        "name": "SCNBD Stream (Backup)",
+        "type": "hls",
+        "url": "https://live.kwikmotion.com/sbrksasaudiaradiolive/srpksasaudiaradio/playlist.m3u8",
+        "youtubeId": null,
+        "channelId": null,
+        "quality": "HD",
+        "isPrimary": true
+      }
+    ]
+  },
+  {
+    "id": "scn-abn",
+    "name": "ABN",
+    "nameBn": "ABN",
+    "category": "religious",
+    "country": "INT",
+    "logo": "assets/logos/abn.png",
+    "description": "ABN Live stream from SCNBD network.",
+    "descriptionBn": "ABN লাইভ স্ট্রিম (SCNBD network)।",
+    "badge": "LIVE",
+    "themeColor": "#10B981",
+    "defaultSourceId": "scn-abn",
+    "tags": [
+      "scnbd",
+      "live",
+      "abn"
+    ],
+    "sources": [
+      {
+        "id": "scn-abn",
+        "name": "SCNBD Stream (Backup)",
+        "type": "hls",
+        "url": "https://mediaserver.abnvideos.com/streams/abnurdu.m3u8",
+        "youtubeId": null,
+        "channelId": null,
+        "quality": "HD",
+        "isPrimary": true
+      }
+    ]
+  },
+  {
+    "id": "scn-accuweather",
+    "name": "AccuWeather",
+    "nameBn": "AccuWeather",
+    "category": "religious",
+    "country": "INT",
+    "logo": "assets/logos/accuweather.png",
+    "description": "AccuWeather Live stream from SCNBD network.",
+    "descriptionBn": "AccuWeather লাইভ স্ট্রিম (SCNBD network)।",
+    "badge": "LIVE",
+    "themeColor": "#10B981",
+    "defaultSourceId": "scn-accuweather",
+    "tags": [
+      "scnbd",
+      "live",
+      "accuweather"
+    ],
+    "sources": [
+      {
+        "id": "scn-accuweather",
+        "name": "SCNBD Stream (Backup)",
+        "type": "hls",
+        "url": "https://cdn-ue1-prod.tsv2.amagi.tv/linear/amg00684-accuweather-accuweather-plex/playlist.m3u8",
+        "youtubeId": null,
+        "channelId": null,
+        "quality": "HD",
+        "isPrimary": true
+      }
+    ]
+  },
+  {
+    "id": "scn-foxweather",
+    "name": "Fox Weather",
+    "nameBn": "Fox Weather",
+    "category": "religious",
+    "country": "INT",
+    "logo": "assets/logos/foxweather.png",
+    "description": "Fox Weather Live stream from SCNBD network.",
+    "descriptionBn": "Fox Weather লাইভ স্ট্রিম (SCNBD network)।",
+    "badge": "LIVE",
+    "themeColor": "#10B981",
+    "defaultSourceId": "scn-foxweather",
+    "tags": [
+      "scnbd",
+      "live",
+      "foxweather"
+    ],
+    "sources": [
+      {
+        "id": "scn-foxweather",
+        "name": "SCNBD Stream (Backup)",
+        "type": "hls",
+        "url": "https://247wlive.foxweather.com/stream/index.m3u8",
+        "youtubeId": null,
+        "channelId": null,
+        "quality": "HD",
+        "isPrimary": true
+      }
+    ]
+  },
+  {
+    "id": "scn-skyweather",
+    "name": "Sky Weather",
+    "nameBn": "Sky Weather",
+    "category": "religious",
+    "country": "INT",
+    "logo": "assets/logos/skyweather.png",
+    "description": "Sky Weather Live stream from SCNBD network.",
+    "descriptionBn": "Sky Weather লাইভ স্ট্রিম (SCNBD network)।",
+    "badge": "LIVE",
+    "themeColor": "#10B981",
+    "defaultSourceId": "scn-skyweather",
+    "tags": [
+      "scnbd",
+      "live",
+      "skyweather"
+    ],
+    "sources": [
+      {
+        "id": "scn-skyweather",
+        "name": "SCNBD Stream (Backup)",
+        "type": "hls",
+        "url": "https://distro001-gb-hls1-prd.delivery.skycdp.com/easel_cdn/ngrp:weather_loop.stream_all/playlist.m3u8",
+        "youtubeId": null,
+        "channelId": null,
+        "quality": "HD",
+        "isPrimary": true
+      }
+    ]
+  },
+  {
+    "id": "scn-weatherspy",
+    "name": "Weather SPY",
+    "nameBn": "Weather SPY",
+    "category": "religious",
+    "country": "INT",
+    "logo": "assets/logos/weatherspy.png",
+    "description": "Weather SPY Live stream from SCNBD network.",
+    "descriptionBn": "Weather SPY লাইভ স্ট্রিম (SCNBD network)।",
+    "badge": "LIVE",
+    "themeColor": "#10B981",
+    "defaultSourceId": "scn-weatherspy",
+    "tags": [
+      "scnbd",
+      "live",
+      "weatherspy"
+    ],
+    "sources": [
+      {
+        "id": "scn-weatherspy",
+        "name": "SCNBD Stream (Backup)",
+        "type": "hls",
+        "url": "https://jukin-weatherspy-2-in.samsung.wurl.tv/playlist.m3u8",
+        "youtubeId": null,
+        "channelId": null,
+        "quality": "HD",
+        "isPrimary": true
       }
     ]
   }
