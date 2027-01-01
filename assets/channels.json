@@ -10,7 +10,7 @@
     "descriptionBn": "পশ্চিমবঙ্গের এক নম্বর বাংলা বিনোদন ও জনপ্রিয় মেগা সিরিয়ালের চ্যানেল।",
     "badge": "BENGAL #1",
     "themeColor": "#0284C7",
-    "defaultSourceId": "rh-star-jalsha-hd",
+    "defaultSourceId": "sj-live1",
     "tags": [
       "star",
       "jalsha",
@@ -4641,7 +4641,7 @@
     "descriptionBn": "সারেগামাপা, দিদি নাম্বার ১ এবং সেরা বাংলা মেগা সিরিয়ালের ঐতিহ্যবাহী চ্যানেল।",
     "badge": "TOP DRAMA",
     "themeColor": "#EA580C",
-    "defaultSourceId": "rh-zee-bangla-hd",
+    "defaultSourceId": "zb-live1",
     "tags": [
       "zee",
       "bangla",
