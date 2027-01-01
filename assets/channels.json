@@ -22,16 +22,6 @@
     ],
     "sources": [
       {
-        "id": "rh-star-jalsha-hd",
-        "name": "Roserhari HD Stream (HLS)",
-        "type": "hls",
-        "url": "https://tv.roserhari.com:8443/STAR.JALSHA.HD/index.m3u8?session=f540810bf77b2a8040454b84c71b88bf3c47465d-cac1a7b61df428b00ac8da8e-1798842818-1798821218",
-        "youtubeId": null,
-        "channelId": null,
-        "quality": "HD",
-        "isPrimary": true
-      },
-      {
         "id": "sj-live1",
         "name": "Jalsha Cloud CDN (HLS 1080p)",
         "type": "proxy",
@@ -39,6 +29,16 @@
         "youtubeId": null,
         "channelId": null,
         "quality": null,
+        "isPrimary": true
+      },
+      {
+        "id": "rh-star-jalsha-hd",
+        "name": "Roserhari HD Stream (HLS)",
+        "type": "hls",
+        "url": "https://tv.roserhari.com:8443/STAR.JALSHA.HD/index.m3u8?session=f540810bf77b2a8040454b84c71b88bf3c47465d-cac1a7b61df428b00ac8da8e-1798842818-1798821218",
+        "youtubeId": null,
+        "channelId": null,
+        "quality": "HD",
         "isPrimary": false
       },
       {
@@ -4653,16 +4653,6 @@
     ],
     "sources": [
       {
-        "id": "rh-zee-bangla-hd",
-        "name": "Roserhari HD Stream (HLS)",
-        "type": "hls",
-        "url": "https://tv.roserhari.com:8443/ZEE.BANGLA.CINEMA/index.m3u8?session=68946fb66466e06d938a01ae25d2e57bc04d0274-b4aacbcd80942f4eb0bc3de2-1798842818-1798821218",
-        "youtubeId": null,
-        "channelId": null,
-        "quality": "HD",
-        "isPrimary": true
-      },
-      {
         "id": "zb-live1",
         "name": "Zee Bangla CloudFront CDN (HLS)",
         "type": "proxy",
@@ -4670,16 +4660,16 @@
         "youtubeId": null,
         "channelId": null,
         "quality": null,
-        "isPrimary": false
+        "isPrimary": true
       },
       {
-        "id": "zb-live2",
-        "name": "AynaOTT Edge Stream (HLS)",
-        "type": "proxy",
-        "url": "https://tvsen6.aynaott.com/ZeeBangla/index.m3u8",
+        "id": "rh-zee-bangla-hd",
+        "name": "Roserhari HD Stream (HLS)",
+        "type": "hls",
+        "url": "https://tv.roserhari.com:8443/ZEE.BANGLA.CINEMA/index.m3u8?session=68946fb66466e06d938a01ae25d2e57bc04d0274-b4aacbcd80942f4eb0bc3de2-1798842818-1798821218",
         "youtubeId": null,
         "channelId": null,
-        "quality": null,
+        "quality": "HD",
         "isPrimary": false
       },
       {
