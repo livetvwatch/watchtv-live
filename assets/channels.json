@@ -54,116 +54,300 @@
     ],
     "epg": [
       {
-        "title": "প্রভাতী জলসা (ভক্তিগীতি)",
-        "titleEn": "Morning Devotional & Bhakti",
+        "title": "তিলোত্তমা",
+        "titleEn": "Tilottoma",
+        "startTime": "00:00",
+        "endTime": "00:30",
+        "description": "শ্যামাপদ মালাকারের তিলোত্তমা এতিমখানার জমি নিয়ে পনেরো বছরের পুরোনো মামলা ও সাহসী লড়াইয়ের গল্প।",
+        "descriptionEn": "Shyamapad Malakar owns Tilottama Orphanage, but its land remains disputed. A court battle over ownership has continued for 15 years, with the opposing party absent from court for the last three years."
+      },
+      {
+        "title": "আশীর্বাদ",
+        "titleEn": "Ashirbad",
+        "startTime": "00:30",
+        "endTime": "01:00",
+        "description": "পারিবারিক সম্পর্ক, ভুল বোঝাবুঝি ও ভালোবাসার বন্ধন নিয়ে আবেগঘন ধারাবাহিক।",
+        "descriptionEn": "This family drama explores relationships, emotions and everyday struggles as its characters navigate personal challenges, misunderstandings and the bonds that hold them together."
+      },
+      {
+        "title": "পরশুরাম",
+        "titleEn": "Parashuram",
+        "startTime": "01:00",
+        "endTime": "01:30",
+        "description": "সামাজিক অন্যায়ের বিরুদ্ধে ন্যায় ও সত্যের সন্ধানে এক তীব্র লড়াইয়ের গল্প।",
+        "descriptionEn": "An intense narrative highlights the fight against societal evils as characters seek justice, truth, and hope amid challenging circumstances."
+      },
+      {
+        "title": "কুমকুম",
+        "titleEn": "Kumkum",
+        "startTime": "01:30",
+        "endTime": "02:00",
+        "description": "ভালোবাসা, পরিবার ও ত্যাগের পরীক্ষায় উতরে ওঠা এক নিবেদিত নায়িকার আবেগঘন কাহিনী।",
+        "descriptionEn": "An emotional Bengali drama following a devoted heroine through trials of love, family and sacrifice, weaving heartfelt relationships, tradition and dramatic turns into a moving, engaging tale."
+      },
+      {
+        "title": "গঙ্গা",
+        "titleEn": "Gangaa",
+        "startTime": "02:00",
+        "endTime": "02:30",
+        "description": "জন্মেই গঙ্গায় ভেসে যাওয়া গঙ্গার অন্যায়ের বিরুদ্ধে লড়াই ও সৎ পুলিশ অর্জুনের সঙ্গে তার নিয়তির টানাপোড়েন।",
+        "descriptionEn": "Flung into the Ganges at birth, Gangaa survives to fight injustice. When her path crosses righteous cop Arjun, will destiny spark love or divide them?"
+      },
+      {
+        "title": "মনসামঙ্গল",
+        "titleEn": "Manasamangal",
+        "startTime": "02:30",
+        "endTime": "03:00",
+        "description": "পূজা নিয়ে চাঁদ সদাগর ও দেবী মনসার সংঘাত এবং বেহুলার ভক্তির আবেগঘন কাহিনী।",
+        "descriptionEn": "Merchant Chand Sadagar clashes with serpent goddess Manasa over worship while Behula's devotion shapes the unfolding conflict before his stance shifts."
+      },
+      {
+        "title": "প্রাণের মাঝে আয়ে",
+        "titleEn": "Praner Majhe Aye",
+        "startTime": "03:00",
+        "endTime": "03:30",
+        "description": "চার বিচ্ছিন্ন বোনের একসঙ্গে ঘর গড়ার সংগ্রাম এবং তিস্তা ও সমুদ্রের ভালোবাসা ও দায়িত্বের গল্প।",
+        "descriptionEn": "Four estranged sisters reunite at their family home to rebuild their lives together while Tista and Samudra navigate family duties, love, and a food venture."
+      },
+      {
+        "title": "মা",
+        "titleEn": "Maa",
+        "startTime": "03:30",
+        "endTime": "06:00",
+        "description": "নিরপরাধ ঝিলিক দুই মায়ের মাঝে পড়ে যায়, আর ভালোবাসা ও ত্যাগের কাহিনী ফুটে ওঠে।",
+        "descriptionEn": "Jhilik, an innocent girl, is raised by a woman. Years later, Jhilik finds herself caught between two mothers."
+      },
+      {
+        "title": "সংসারের সংকীর্তন",
+        "titleEn": "Sangsarer Sangkirtan",
         "startTime": "06:00",
+        "endTime": "06:30",
+        "description": "ঐতিহ্য, ভক্তি ও পারিবারিক মূল্যবোধের মাঝে আধুনিক জীবনের চ্যালেঞ্জ নিয়ে এক পারিবারিক গল্প।",
+        "descriptionEn": "A traditional family navigates values, devotion and relationships, balancing modern challenges with cultural roots and emotional bonds."
+      },
+      {
+        "title": "কুমকুম",
+        "titleEn": "Kumkum",
+        "startTime": "06:30",
         "endTime": "07:00",
-        "description": "ভোরের ভক্তিগীতি ও আধ্যাত্মিক সুর।",
-        "descriptionEn": "Devotional morning melodies and hymns."
+        "description": "ভালোবাসা, পরিবার ও ত্যাগের পরীক্ষায় উতরে ওঠা এক নিবেদিত নায়িকার আবেগঘন কাহিনী।",
+        "descriptionEn": "An emotional Bengali drama following a devoted heroine through trials of love, family and sacrifice, weaving heartfelt relationships, tradition and dramatic turns into a moving, engaging tale."
       },
       {
-        "title": "সংসার সুখের হয় রমণীর গুণে",
-        "titleEn": "Classic Morning Drama",
+        "title": "পরশুরাম",
+        "titleEn": "Parashuram",
         "startTime": "07:00",
-        "endTime": "08:30",
-        "description": "সকালের ক্লাসিক পারিবারিক ধারাবাহিক।",
-        "descriptionEn": "Morning classic family drama serial."
+        "endTime": "07:30",
+        "description": "সামাজিক অন্যায়ের বিরুদ্ধে ন্যায় ও সত্যের সন্ধানে এক তীব্র লড়াইয়ের গল্প।",
+        "descriptionEn": "An intense narrative highlights the fight against societal evils as characters seek justice, truth, and hope amid challenging circumstances."
       },
       {
-        "title": "ওগো বধূ সুন্দরী",
-        "titleEn": "Ogo Bodhu Sundori",
+        "title": "শুধু তোমারই জন্য",
+        "titleEn": "Sudhu Tomari Jonyo",
+        "startTime": "07:30",
+        "endTime": "08:00",
+        "description": "দুই ভাঙা হৃদয়ের নতুন আশা, কিন্তু গোপনীয়তা, পারিবারিক চাপ ও নিয়তি তাদের প্রেমের পথে বাধা।",
+        "descriptionEn": "Two broken hearts find hope in each other, but secrets, family pressure and fate stand in their way, forcing them to fight for love against every odd."
+      },
+      {
+        "title": "আদরের নৌকো",
+        "titleEn": "Adorer Nouko",
+        "startTime": "08:00",
+        "endTime": "08:30",
+        "description": "রাজি ও সৌরজ্যের বন্ধুত্বের মাঝে বাড়তে থাকা ভালোবাসা, আর বন্ধুত্ব না প্রেম—এই দ্বিধার গল্প।",
+        "descriptionEn": "Raji and Sourjo's close friendship faces a test when growing feelings force them to choose between love and staying friends."
+      },
+      {
+        "title": "গঙ্গা",
+        "titleEn": "Gangaa",
         "startTime": "08:30",
+        "endTime": "09:00",
+        "description": "জন্মেই গঙ্গায় ভেসে যাওয়া গঙ্গার অন্যায়ের বিরুদ্ধে লড়াই ও সৎ পুলিশ অর্জুনের সঙ্গে তার নিয়তির টানাপোড়েন।",
+        "descriptionEn": "Flung into the Ganges at birth, Gangaa survives to fight injustice. When her path crosses righteous cop Arjun, will destiny spark love or divide them?"
+      },
+      {
+        "title": "তিলোত্তমা",
+        "titleEn": "Tilottoma",
+        "startTime": "09:00",
         "endTime": "09:30",
-        "description": "স্মরণীয় ভালোবাসার ও দাম্পত্যের কাহিনী।",
-        "descriptionEn": "Acclaimed romantic family drama."
+        "description": "শ্যামাপদ মালাকারের তিলোত্তমা এতিমখানার জমি নিয়ে পনেরো বছরের পুরোনো মামলা ও সাহসী লড়াইয়ের গল্প।",
+        "descriptionEn": "Shyamapad Malakar owns Tilottama Orphanage, but its land remains disputed. A court battle over ownership has continued for 15 years, with the opposing party absent from court for the last three years."
+      },
+      {
+        "title": "আশীর্বাদ",
+        "titleEn": "Ashirbad",
+        "startTime": "09:30",
+        "endTime": "10:00",
+        "description": "পারিবারিক সম্পর্ক, ভুল বোঝাবুঝি ও ভালোবাসার বন্ধন নিয়ে আবেগঘন ধারাবাহিক।",
+        "descriptionEn": "This family drama explores relationships, emotions and everyday struggles as its characters navigate personal challenges, misunderstandings and the bonds that hold them together."
+      },
+      {
+        "title": "কুমকুম",
+        "titleEn": "Kumkum",
+        "startTime": "10:00",
+        "endTime": "10:30",
+        "description": "ভালোবাসা, পরিবার ও ত্যাগের পরীক্ষায় উতরে ওঠা এক নিবেদিত নায়িকার আবেগঘন কাহিনী।",
+        "descriptionEn": "An emotional Bengali drama following a devoted heroine through trials of love, family and sacrifice, weaving heartfelt relationships, tradition and dramatic turns into a moving, engaging tale."
+      },
+      {
+        "title": "প্রতিজ্ঞা",
+        "titleEn": "Pratigga",
+        "startTime": "10:30",
+        "endTime": "11:00",
+        "description": "পরিবারের সম্মান রক্ষা ও অন্যায়ের বিরুদ্ধে দাঁড়ানো এক সাহসী নারীর সংগ্রাম ও আত্মত্যাগের গল্প।",
+        "descriptionEn": "A determined woman challenges injustice and social barriers while protecting her family's honor. Her courage, sacrifice and resilience inspire others as she fights for truth and dignity."
+      },
+      {
+        "title": "সংসারের সংকীর্তন",
+        "titleEn": "Sangsarer Sangkirtan",
+        "startTime": "11:00",
+        "endTime": "11:30",
+        "description": "ঐতিহ্য, ভক্তি ও পারিবারিক মূল্যবোধের মাঝে আধুনিক জীবনের চ্যালেঞ্জ নিয়ে এক পারিবারিক গল্প।",
+        "descriptionEn": "A traditional family navigates values, devotion and relationships, balancing modern challenges with cultural roots and emotional bonds."
+      },
+      {
+        "title": "প্রাণের মাঝে আয়ে",
+        "titleEn": "Praner Majhe Aye",
+        "startTime": "11:30",
+        "endTime": "12:00",
+        "description": "চার বিচ্ছিন্ন বোনের একসঙ্গে ঘর গড়ার সংগ্রাম এবং তিস্তা ও সমুদ্রের ভালোবাসা ও দায়িত্বের গল্প।",
+        "descriptionEn": "Four estranged sisters reunite at their family home to rebuild their lives together while Tista and Samudra navigate family duties, love, and a food venture."
+      },
+      {
+        "title": "মনসামঙ্গল",
+        "titleEn": "Manasamangal",
+        "startTime": "12:00",
+        "endTime": "12:30",
+        "description": "পূজা নিয়ে চাঁদ সদাগর ও দেবী মনসার সংঘাত এবং বেহুলার ভক্তির আবেগঘন কাহিনী।",
+        "descriptionEn": "Merchant Chand Sadagar clashes with serpent goddess Manasa over worship while Behula's devotion shapes the unfolding conflict before his stance shifts."
+      },
+      {
+        "title": "তিলোত্তমা",
+        "titleEn": "Tilottoma",
+        "startTime": "12:30",
+        "endTime": "13:00",
+        "description": "শ্যামাপদ মালাকারের তিলোত্তমা এতিমখানার জমি নিয়ে পনেরো বছরের পুরোনো মামলা ও সাহসী লড়াইয়ের গল্প।",
+        "descriptionEn": "Shyamapad Malakar owns Tilottama Orphanage, but its land remains disputed. A court battle over ownership has continued for 15 years, with the opposing party absent from court for the last three years."
       },
       {
         "title": "শ্রীময়ী",
         "titleEn": "Sreemoyee",
-        "startTime": "09:30",
-        "endTime": "10:30",
-        "description": "নারীর আত্মমর্যাদা ও ঘুরে দাঁড়ানোর সংগ্রাম।",
-        "descriptionEn": "Story of a woman finding her dignity and identity."
+        "startTime": "13:00",
+        "endTime": "15:00",
+        "description": "মধ্যবয়সী গৃহবধূ শ্রীময়ী বুঝতে পারে পরিবার তাকে সাধারণ হিসেবে দেখে; নিজের নতুন পরিচয় গড়ার তার লড়াই।",
+        "descriptionEn": "When Sreemoyee, a middle-aged housewife, realises that her family takes her for granted, she sets out to create a new identity for herself. A heartwarming second chance at life."
       },
       {
-        "title": "খড়কুটো",
-        "titleEn": "Khorkuto",
-        "startTime": "10:30",
-        "endTime": "11:30",
-        "description": "গুনগুন ও সৌজন্যর জমজমাট পারিবারিক কাহিনী।",
-        "descriptionEn": "Lively, witty joint-family mega hit drama."
-      },
-      {
-        "title": "গাঁটছড়া",
-        "titleEn": "Gatchhora",
-        "startTime": "11:30",
-        "endTime": "12:30",
-        "description": "খড়ি ও ঋদ্ধিমানের ভালোবাসা ও ভুল বোঝাবুঝির মেগা গল্প।",
-        "descriptionEn": "Top romantic clash and family saga."
-      },
-      {
-        "title": "জলসা সুপার সিনেমা",
-        "titleEn": "Jalsha Super Cinema",
-        "startTime": "12:30",
-        "endTime": "14:30",
-        "description": "দুপুরের জনপ্রিয় বাংলা ব্লকবাস্টার সিনেমা।",
-        "descriptionEn": "Blockbuster afternoon Bengali movie."
-      },
-      {
-        "title": "মোহর",
-        "titleEn": "Mohor",
-        "startTime": "14:30",
-        "endTime": "15:30",
-        "description": "গ্রাম্য ছাত্রী মোহরের শিক্ষা ও আত্মনির্ভরতার স্বপ্ন।",
-        "descriptionEn": "Determined female student education struggle drama."
-      },
-      {
-        "title": "এক্কা দোক্কা",
-        "titleEn": "Ekka Dokka",
-        "startTime": "15:30",
-        "endTime": "16:30",
-        "description": "চিকিৎসাবিজ্ঞানের ছাত্রছাত্রীদের প্রতিদ্বন্দ্বিতা ও প্রেম।",
-        "descriptionEn": "Medical student rivalry and romantic clashes."
-      },
-      {
-        "title": "সাধক রামপ্রসাদ",
-        "titleEn": "Sadhak Ramprasad",
-        "startTime": "16:30",
-        "endTime": "17:00",
-        "description": "ভক্ত সাধক রামপ্রসাদের অমর ভক্তিমূলক কাহিনী।",
-        "descriptionEn": "Spiritual biographical devotional drama."
-      },
-      {
-        "title": "লক্ষ্মী ঝাঁপি",
-        "titleEn": "Lokkhi Jhnapi",
-        "startTime": "17:00",
+        "title": "মা",
+        "titleEn": "Maa",
+        "startTime": "15:00",
         "endTime": "17:30",
-        "description": "পারিবারিক সমৃদ্ধি ও সম্পর্কের আন্তরিক ধারাবাহিক।",
-        "descriptionEn": "Family prosperity and heartwarming household drama."
+        "description": "নিরপরাধ ঝিলিক দুই মায়ের মাঝে পড়ে যায়, আর ভালোবাসা ও ত্যাগের কাহিনী ফুটে ওঠে।",
+        "descriptionEn": "Jhilik, an innocent girl, is raised by a woman. Years later, Jhilik finds herself caught between two mothers."
       },
       {
         "title": "শুধু তোমারই জন্য",
         "titleEn": "Sudhu Tomari Jonyo",
         "startTime": "17:30",
         "endTime": "18:00",
-        "description": "গভীর প্রেম ও ত্যাগের মেলোড্রামা।",
-        "descriptionEn": "Deep romantic melodrama of sacrifice and destiny."
+        "description": "দুই ভাঙা হৃদয়ের নতুন আশা, কিন্তু গোপনীয়তা, পারিবারিক চাপ ও নিয়তি তাদের প্রেমের পথে বাধা।",
+        "descriptionEn": "Two broken hearts find hope in each other, but secrets, family pressure and fate stand in their way, forcing them to fight for love against every odd."
       },
       {
         "title": "আশীর্বাদ",
         "titleEn": "Ashirbad",
         "startTime": "18:00",
         "endTime": "18:30",
-        "description": "পারিবারিক স্নেহ ও প্রবীণদের আশীর্বাদের কাহিনী।",
-        "descriptionEn": "Family bond and elder blessings emotional saga."
+        "description": "পারিবারিক সম্পর্ক, ভুল বোঝাবুঝি ও ভালোবাসার বন্ধন নিয়ে আবেগঘন ধারাবাহিক।",
+        "descriptionEn": "This family drama explores relationships, emotions and everyday struggles as its characters navigate personal challenges, misunderstandings and the bonds that hold them together."
       },
       {
         "title": "তিলোত্তমা",
-        "titleEn": "Tilottama",
+        "titleEn": "Tilottoma",
         "startTime": "18:30",
         "endTime": "19:00",
-        "description": "মেডিকেল থ্রিলার ও দুর্নীতির বিরুদ্ধে সাহসী চিকিৎসক তিলোত্তমার লড়াই।",
-        "descriptionEn": "Gripping medical thriller drama of courageous doctor Tilottama fighting hospital scams."
+        "description": "শ্যামাপদ মালাকারের তিলোত্তমা এতিমখানার জমি নিয়ে পনেরো বছরের পুরোনো মামলা ও সাহসী লড়াইয়ের গল্প।",
+        "descriptionEn": "Shyamapad Malakar owns Tilottama Orphanage, but its land remains disputed. A court battle over ownership has continued for 15 years, with the opposing party absent from court for the last three years."
+      },
+      {
+        "title": "কুমকুম",
+        "titleEn": "Kumkum",
+        "startTime": "19:00",
+        "endTime": "19:30",
+        "description": "ভালোবাসা, পরিবার ও ত্যাগের পরীক্ষায় উতরে ওঠা এক নিবেদিত নায়িকার আবেগঘন কাহিনী।",
+        "descriptionEn": "An emotional Bengali drama following a devoted heroine through trials of love, family and sacrifice, weaving heartfelt relationships, tradition and dramatic turns into a moving, engaging tale."
+      },
+      {
+        "title": "প্রতিজ্ঞা",
+        "titleEn": "Pratigga",
+        "startTime": "19:30",
+        "endTime": "20:00",
+        "description": "পরিবারের সম্মান রক্ষা ও অন্যায়ের বিরুদ্ধে দাঁড়ানো এক সাহসী নারীর সংগ্রাম ও আত্মত্যাগের গল্প।",
+        "descriptionEn": "A determined woman challenges injustice and social barriers while protecting her family's honor. Her courage, sacrifice and resilience inspire others as she fights for truth and dignity."
+      },
+      {
+        "title": "পরশুরাম",
+        "titleEn": "Parashuram",
+        "startTime": "20:00",
+        "endTime": "20:30",
+        "description": "সামাজিক অন্যায়ের বিরুদ্ধে ন্যায় ও সত্যের সন্ধানে এক তীব্র লড়াইয়ের গল্প।",
+        "descriptionEn": "An intense narrative highlights the fight against societal evils as characters seek justice, truth, and hope amid challenging circumstances."
+      },
+      {
+        "title": "আদরের নৌকো",
+        "titleEn": "Adorer Nouko",
+        "startTime": "20:30",
+        "endTime": "21:00",
+        "description": "রাজি ও সৌরজ্যের বন্ধুত্বের মাঝে বাড়তে থাকা ভালোবাসা, আর বন্ধুত্ব না প্রেম—এই দ্বিধার গল্প।",
+        "descriptionEn": "Raji and Sourjo's close friendship faces a test when growing feelings force them to choose between love and staying friends."
+      },
+      {
+        "title": "গঙ্গা",
+        "titleEn": "Gangaa",
+        "startTime": "21:00",
+        "endTime": "21:30",
+        "description": "জন্মেই গঙ্গায় ভেসে যাওয়া গঙ্গার অন্যায়ের বিরুদ্ধে লড়াই ও সৎ পুলিশ অর্জুনের সঙ্গে তার নিয়তির টানাপোড়েন।",
+        "descriptionEn": "Flung into the Ganges at birth, Gangaa survives to fight injustice. When her path crosses righteous cop Arjun, will destiny spark love or divide them?"
+      },
+      {
+        "title": "মনসামঙ্গল",
+        "titleEn": "Manasamangal",
+        "startTime": "21:30",
+        "endTime": "22:00",
+        "description": "পূজা নিয়ে চাঁদ সদাগর ও দেবী মনসার সংঘাত এবং বেহুলার ভক্তির আবেগঘন কাহিনী।",
+        "descriptionEn": "Merchant Chand Sadagar clashes with serpent goddess Manasa over worship while Behula's devotion shapes the unfolding conflict before his stance shifts."
+      },
+      {
+        "title": "প্রাণের মাঝে আয়ে",
+        "titleEn": "Praner Majhe Aye",
+        "startTime": "22:00",
+        "endTime": "22:30",
+        "description": "চার বিচ্ছিন্ন বোনের একসঙ্গে ঘর গড়ার সংগ্রাম এবং তিস্তা ও সমুদ্রের ভালোবাসা ও দায়িত্বের গল্প।",
+        "descriptionEn": "Four estranged sisters reunite at their family home to rebuild their lives together while Tista and Samudra navigate family duties, love, and a food venture."
+      },
+      {
+        "title": "সংসারের সংকীর্তন",
+        "titleEn": "Sangsarer Sangkirtan",
+        "startTime": "22:30",
+        "endTime": "23:00",
+        "description": "ঐতিহ্য, ভক্তি ও পারিবারিক মূল্যবোধের মাঝে আধুনিক জীবনের চ্যালেঞ্জ নিয়ে এক পারিবারিক গল্প।",
+        "descriptionEn": "A traditional family navigates values, devotion and relationships, balancing modern challenges with cultural roots and emotional bonds."
+      },
+      {
+        "title": "প্রতিজ্ঞা",
+        "titleEn": "Pratigga",
+        "startTime": "23:00",
+        "endTime": "23:30",
+        "description": "পরিবারের সম্মান রক্ষা ও অন্যায়ের বিরুদ্ধে দাঁড়ানো এক সাহসী নারীর সংগ্রাম ও আত্মত্যাগের গল্প।",
+        "descriptionEn": "A determined woman challenges injustice and social barriers while protecting her family's honor. Her courage, sacrifice and resilience inspire others as she fights for truth and dignity."
+      },
+      {
+        "title": "আদরের নৌকো",
+        "titleEn": "Adorer Nouko",
+        "startTime": "23:30",
+        "endTime": "23:59",
+        "description": "রাজি ও সৌরজ্যের বন্ধুত্বের মাঝে বাড়তে থাকা ভালোবাসা, আর বন্ধুত্ব না প্রেম—এই দ্বিধার গল্প।",
+        "descriptionEn": "Raji and Sourjo's close friendship faces a test when growing feelings force them to choose between love and staying friends."
       }
     ]
   },
@@ -4191,116 +4375,364 @@
     ],
     "epg": [
       {
-        "title": "ভোরের সুর ও ভক্তিগীতি",
-        "titleEn": "Morning Devotional & Bhakti",
+        "title": "অন্নপূর্ণার লক্ষ্মীরা",
+        "titleEn": "Annapurnar Lokkhira",
+        "startTime": "00:00",
+        "endTime": "00:30",
+        "description": "প্রতিদিনের কঠিন লড়াইয়ের মধ্যে একা তিন সন্তানকে আগলে বড় করে তোলা এক অভিভাবকের সংগ্রাম ও ভালোবাসার গল্প।",
+        "descriptionEn": "Facing tough challenges every day, a dedicated parent raises three kids alone, giving everything they have to build a brighter future for the whole family."
+      },
+      {
+        "title": "সাত পাকে বন্ধা",
+        "titleEn": "Saat Pake Bandha",
+        "startTime": "00:30",
+        "endTime": "01:00",
+        "description": "বাবার ইচ্ছে পূরণে রাহুল পল্লবীর সঙ্গে চুক্তিবদ্ধ বিয়েতে রাজি হয়, কিন্তু একটি দুর্ঘটনা তাদের সম্পর্ককে বদলে দেয়।",
+        "descriptionEn": "Rahul agrees to marry Pallavi to fulfill his father's wish, but only as a contract. Their relationship takes an unexpected turn when Rahul meets with a life-changing accident."
+      },
+      {
+        "title": "জোয়ার ভাটা",
+        "titleEn": "Joyar Bhata",
+        "startTime": "01:00",
+        "endTime": "01:30",
+        "description": "দুই বোন উজ্জ্বী ও নিশার ভিন্ন স্বভাব, বাবার মৃত্যুর পর প্রতিশোধ আর সম্পর্কের টানাপোড়েনের গল্প।",
+        "descriptionEn": "Sisters Uji and Nisha are close yet opposite. Uji is studious, Nisha turns to scams. After their father's death, revenge and Uji's marriage spark rising tensions."
+      },
+      {
+        "title": "পরিণীতা",
+        "titleEn": "Parineeta",
+        "startTime": "01:30",
+        "endTime": "02:00",
+        "description": "শেখার আগ্রহী গ্রামের মেয়ে পারুল ও শহরের ছেলে রায়ানের নিয়তি-নির্ধারিত ভালোবাসা ও সংগ্রামের গল্প।",
+        "descriptionEn": "Fate brings together Parul, a rural girl eager to learn, and Rayan, a sharp city boy. Though he rejects her, she must win his heart and face his grandfather Ashutosh's strict family."
+      },
+      {
+        "title": "দুলারী",
+        "titleEn": "Dulari",
+        "startTime": "02:00",
+        "endTime": "02:30",
+        "description": "রাজকীয় পরিচয় না জেনে কলকাতায় আসা এক সাধারণ গ্রামীণ মেয়ে দুলারীর আত্মপরিচয় ফিরে পাওয়ার লড়াই।",
+        "descriptionEn": "A simple village girl moves to Kolkata, completely unaware of her royal roots. Facing hostile foes, she must overcome conflict and reclaim her true identity."
+      },
+      {
+        "title": "তারে ধরি ধরি মনে করি",
+        "titleEn": "Tare Dhori Dhori Mone Kori",
+        "startTime": "02:30",
+        "endTime": "03:00",
+        "description": "প্রাচীন নবদ্বীপে ঈশ্বরের সন্ধানে এক তপস্বী ও ভালোবাসা-পরিবার খোঁজা এক তরুণীর অমর প্রেমের গল্প।",
+        "descriptionEn": "In ancient Nabadwip, a devout ascetic seeking divinity meets a wealthy young woman longing for love and family, sparking a rare, unforgettable romance that changes lives."
+      },
+      {
+        "title": "কুসুম",
+        "titleEn": "Kusum",
+        "startTime": "03:00",
+        "endTime": "03:30",
+        "description": "গাছ ও ছাগলের সঙ্গে কথা বলা খুশি মনের গ্রামের মেয়ে কুসুমের ইন্দ্রাণী গাঙ্গুলির মন জয় করার সংগ্রাম।",
+        "descriptionEn": "Kusum is a happy village girl. She loves to talk to her plant and goat. She wants to impress Indrani Ganguly. She will try hard to reach her goal, no matter what!"
+      },
+      {
+        "title": "কমলা নিবাস",
+        "titleEn": "Kamala Niwas",
+        "startTime": "03:30",
+        "endTime": "04:00",
+        "description": "পারিবারিক দ্বন্দ্ব ও গোপন রহস্যের মাঝে পূর্বপুরুষের ঘর রক্ষা করা এক সাহসী নারীর লড়াইয়ের গল্প।",
+        "descriptionEn": "Kamala, a resilient woman, safeguards her ancestral home while facing family conflicts, hidden secrets and emotional trials that test her courage, love and determination."
+      },
+      {
+        "title": "সাত পাকে বন্ধা",
+        "titleEn": "Saat Pake Bandha",
+        "startTime": "04:00",
+        "endTime": "04:30",
+        "description": "বাবার ইচ্ছে পূরণে রাহুল পল্লবীর সঙ্গে চুক্তিবদ্ধ বিয়েতে রাজি হয়, কিন্তু একটি দুর্ঘটনা তাদের সম্পর্ককে বদলে দেয়।",
+        "descriptionEn": "Rahul agrees to marry Pallavi to fulfill his father's wish, but only as a contract. Their relationship takes an unexpected turn when Rahul meets with a life-changing accident."
+      },
+      {
+        "title": "অন্নপূর্ণার লক্ষ্মীরা",
+        "titleEn": "Annapurnar Lokkhira",
+        "startTime": "04:30",
+        "endTime": "05:00",
+        "description": "প্রতিদিনের কঠিন লড়াইয়ের মধ্যে একা তিন সন্তানকে আগলে বড় করে তোলা এক অভিভাবকের সংগ্রাম ও ভালোবাসার গল্প।",
+        "descriptionEn": "Facing tough challenges every day, a dedicated parent raises three kids alone, giving everything they have to build a brighter future for the whole family."
+      },
+      {
+        "title": "পতঞ্জলি যোগ (স্বামী রামদেব)",
+        "titleEn": "Patanjali Yog - By Yog Rishi Swami Ramdev",
+        "startTime": "05:00",
+        "endTime": "06:00",
+        "description": "বাবা রামদেবের সঙ্গে যোগাসনের চর্চা ও সুস্থ জীবনের সহজ উপায়।",
+        "descriptionEn": "Baba Ramdev shows how yoga can help you. He explains different yoga poses. These poses can make your life healthier and less stressful. Learn yoga from Baba Ramdev!"
+      },
+      {
+        "title": "তারে ধরি ধরি মনে করি",
+        "titleEn": "Tare Dhori Dhori Mone Kori",
         "startTime": "06:00",
+        "endTime": "06:30",
+        "description": "প্রাচীন নবদ্বীপে ঈশ্বরের সন্ধানে এক তপস্বী ও ভালোবাসা-পরিবার খোঁজা এক তরুণীর অমর প্রেমের গল্প।",
+        "descriptionEn": "In ancient Nabadwip, a devout ascetic seeking divinity meets a wealthy young woman longing for love and family, sparking a rare, unforgettable romance that changes lives."
+      },
+      {
+        "title": "সাত পাকে বন্ধা",
+        "titleEn": "Saat Pake Bandha",
+        "startTime": "06:30",
         "endTime": "07:00",
-        "description": "ভোরবেলার আধ্যাত্মিক বন্দনা ও সুর।",
-        "descriptionEn": "Morning spiritual prayer and devotional music."
+        "description": "বাবার ইচ্ছে পূরণে রাহুল পল্লবীর সঙ্গে চুক্তিবদ্ধ বিয়েতে রাজি হয়, কিন্তু একটি দুর্ঘটনা তাদের সম্পর্ককে বদলে দেয়।",
+        "descriptionEn": "Rahul agrees to marry Pallavi to fulfill his father's wish, but only as a contract. Their relationship takes an unexpected turn when Rahul meets with a life-changing accident."
       },
       {
-        "title": "রান্নাঘর (Rannaghar Classic)",
-        "titleEn": "Rannaghar Classic",
+        "title": "কমলা নিবাস",
+        "titleEn": "Kamala Niwas",
         "startTime": "07:00",
+        "endTime": "07:30",
+        "description": "পারিবারিক দ্বন্দ্ব ও গোপন রহস্যের মাঝে পূর্বপুরুষের ঘর রক্ষা করা এক সাহসী নারীর লড়াইয়ের গল্প।",
+        "descriptionEn": "Kamala, a resilient woman, safeguards her ancestral home while facing family conflicts, hidden secrets and emotional trials that test her courage, love and determination."
+      },
+      {
+        "title": "কুসুম",
+        "titleEn": "Kusum",
+        "startTime": "07:30",
+        "endTime": "08:00",
+        "description": "গাছ ও ছাগলের সঙ্গে কথা বলা খুশি মনের গ্রামের মেয়ে কুসুমের ইন্দ্রাণী গাঙ্গুলির মন জয় করার সংগ্রাম।",
+        "descriptionEn": "Kusum is a happy village girl. She loves to talk to her plant and goat. She wants to impress Indrani Ganguly. She will try hard to reach her goal, no matter what!"
+      },
+      {
+        "title": "তারে ধরি ধরি মনে করি",
+        "titleEn": "Tare Dhori Dhori Mone Kori",
+        "startTime": "08:00",
         "endTime": "08:30",
-        "description": "বাংলার ঐতিহ্যবাহী রকমারি রান্নার স্বাদ ও রেসিপি।",
-        "descriptionEn": "Iconic traditional culinary show and recipes."
+        "description": "প্রাচীন নবদ্বীপে ঈশ্বরের সন্ধানে এক তপস্বী ও ভালোবাসা-পরিবার খোঁজা এক তরুণীর অমর প্রেমের গল্প।",
+        "descriptionEn": "In ancient Nabadwip, a devout ascetic seeking divinity meets a wealthy young woman longing for love and family, sparking a rare, unforgettable romance that changes lives."
       },
       {
-        "title": "মিঠাই",
-        "titleEn": "Mithai",
+        "title": "পরিণীতা",
+        "titleEn": "Parineeta",
         "startTime": "08:30",
+        "endTime": "09:00",
+        "description": "শেখার আগ্রহী গ্রামের মেয়ে পারুল ও শহরের ছেলে রায়ানের নিয়তি-নির্ধারিত ভালোবাসা ও সংগ্রামের গল্প।",
+        "descriptionEn": "Fate brings together Parul, a rural girl eager to learn, and Rayan, a sharp city boy. Though he rejects her, she must win his heart and face his grandfather Ashutosh's strict family."
+      },
+      {
+        "title": "সাত পাকে বন্ধা",
+        "titleEn": "Saat Pake Bandha",
+        "startTime": "09:00",
         "endTime": "09:30",
-        "description": "মিষ্টান্ন কারিগর মিঠাই ও সিদ্ধার্থের জনপ্রিয় মনকাড়া প্রেম।",
-        "descriptionEn": "Superhit sweet maker Mithai romantic household drama."
+        "description": "বাবার ইচ্ছে পূরণে রাহুল পল্লবীর সঙ্গে চুক্তিবদ্ধ বিয়েতে রাজি হয়, কিন্তু একটি দুর্ঘটনা তাদের সম্পর্ককে বদলে দেয়।",
+        "descriptionEn": "Rahul agrees to marry Pallavi to fulfill his father's wish, but only as a contract. Their relationship takes an unexpected turn when Rahul meets with a life-changing accident."
       },
       {
-        "title": "কৃষ্ণকলি",
-        "titleEn": "Krishnakoli",
+        "title": "সুন্দরবনের বাঘিনী",
+        "titleEn": "Sundorboner Baghini",
         "startTime": "09:30",
+        "endTime": "10:00",
+        "description": "সন্তানকে নিয়ে এক সাহসী নারী সুন্দরবন থেকে এসে এক জমিদার পরিবারে অতীতের সম্পর্কের রহস্য উন্মোচন করে।",
+        "descriptionEn": "A brave woman from the Sundarban delta arrives at an estate with her child, asserting a deep past connection to the heir, who claims not to know her."
+      },
+      {
+        "title": "জোয়ার ভাটা",
+        "titleEn": "Joyar Bhata",
+        "startTime": "10:00",
         "endTime": "10:30",
-        "description": "শ্যামার কন্ঠের জাদু ও সংগীতের সাধনার গল্প।",
-        "descriptionEn": "Musical struggle and romance of Shyama."
+        "description": "দুই বোন উজ্জ্বী ও নিশার ভিন্ন স্বভাব, বাবার মৃত্যুর পর প্রতিশোধ আর সম্পর্কের টানাপোড়েনের গল্প।",
+        "descriptionEn": "Sisters Uji and Nisha are close yet opposite. Uji is studious, Nisha turns to scams. After their father's death, revenge and Uji's marriage spark rising tensions."
       },
       {
-        "title": "করুণাময়ী রাণী রাসমণি",
-        "titleEn": "Karunamoyee Rani Rashmoni",
+        "title": "অন্নপূর্ণার লক্ষ্মীরা",
+        "titleEn": "Annapurnar Lokkhira",
         "startTime": "10:30",
+        "endTime": "11:00",
+        "description": "প্রতিদিনের কঠিন লড়াইয়ের মধ্যে একা তিন সন্তানকে আগলে বড় করে তোলা এক অভিভাবকের সংগ্রাম ও ভালোবাসার গল্প।",
+        "descriptionEn": "Facing tough challenges every day, a dedicated parent raises three kids alone, giving everything they have to build a brighter future for the whole family."
+      },
+      {
+        "title": "পরিণীতা",
+        "titleEn": "Parineeta",
+        "startTime": "11:00",
         "endTime": "11:30",
-        "description": "দক্ষিণেশ্বরের মা ভবতারিণীর সেবিকা রাণী রাসমণির মহিমান্বিত ইতিহাস।",
-        "descriptionEn": "Historic biographical drama of visionary Rani Rashmoni."
+        "description": "শেখার আগ্রহী গ্রামের মেয়ে পারুল ও শহরের ছেলে রায়ানের নিয়তি-নির্ধারিত ভালোবাসা ও সংগ্রামের গল্প।",
+        "descriptionEn": "Fate brings together Parul, a rural girl eager to learn, and Rayan, a sharp city boy. Though he rejects her, she must win his heart and face his grandfather Ashutosh's strict family."
       },
       {
-        "title": "দিদি নাম্বার ১ (দুপুর পর্ব)",
-        "titleEn": "Didi No. 1 (Noon Special)",
+        "title": "দুলারী",
+        "titleEn": "Dulari",
         "startTime": "11:30",
+        "endTime": "12:00",
+        "description": "রাজকীয় পরিচয় না জেনে কলকাতায় আসা এক সাধারণ গ্রামীণ মেয়ে দুলারীর আত্মপরিচয় ফিরে পাওয়ার লড়াই।",
+        "descriptionEn": "A simple village girl moves to Kolkata, completely unaware of her royal roots. Facing hostile foes, she must overcome conflict and reclaim her true identity."
+      },
+      {
+        "title": "জোয়ার ভাটা",
+        "titleEn": "Joyar Bhata",
+        "startTime": "12:00",
+        "endTime": "12:30",
+        "description": "দুই বোন উজ্জ্বী ও নিশার ভিন্ন স্বভাব, বাবার মৃত্যুর পর প্রতিশোধ আর সম্পর্কের টানাপোড়েনের গল্প।",
+        "descriptionEn": "Sisters Uji and Nisha are close yet opposite. Uji is studious, Nisha turns to scams. After their father's death, revenge and Uji's marriage spark rising tensions."
+      },
+      {
+        "title": "তারে ধরি ধরি মনে করি",
+        "titleEn": "Tare Dhori Dhori Mone Kori",
+        "startTime": "12:30",
         "endTime": "13:00",
-        "description": "বাংলার নারীদের অনুপ্রেরণামূলক গল্প ও মজাদার খেলা।",
-        "descriptionEn": "Inspiring women game show and entertainment."
+        "description": "প্রাচীন নবদ্বীপে ঈশ্বরের সন্ধানে এক তপস্বী ও ভালোবাসা-পরিবার খোঁজা এক তরুণীর অমর প্রেমের গল্প।",
+        "descriptionEn": "In ancient Nabadwip, a devout ascetic seeking divinity meets a wealthy young woman longing for love and family, sparking a rare, unforgettable romance that changes lives."
       },
       {
-        "title": "জী বাংলা মেগা সিনেমা",
-        "titleEn": "Zee Bangla Blockbuster Movie",
+        "title": "সুন্দরবনের বাঘিনী",
+        "titleEn": "Sundorboner Baghini",
         "startTime": "13:00",
+        "endTime": "13:30",
+        "description": "সন্তানকে নিয়ে এক সাহসী নারী সুন্দরবন থেকে এসে এক জমিদার পরিবারে অতীতের সম্পর্কের রহস্য উন্মোচন করে।",
+        "descriptionEn": "A brave woman from the Sundarban delta arrives at an estate with her child, asserting a deep past connection to the heir, who claims not to know her."
+      },
+      {
+        "title": "কমলা নিবাস",
+        "titleEn": "Kamala Niwas",
+        "startTime": "13:30",
+        "endTime": "14:00",
+        "description": "পারিবারিক দ্বন্দ্ব ও গোপন রহস্যের মাঝে পূর্বপুরুষের ঘর রক্ষা করা এক সাহসী নারীর লড়াইয়ের গল্প।",
+        "descriptionEn": "Kamala, a resilient woman, safeguards her ancestral home while facing family conflicts, hidden secrets and emotional trials that test her courage, love and determination."
+      },
+      {
+        "title": "সাত পাকে বন্ধা",
+        "titleEn": "Saat Pake Bandha",
+        "startTime": "14:00",
+        "endTime": "14:30",
+        "description": "বাবার ইচ্ছে পূরণে রাহুল পল্লবীর সঙ্গে চুক্তিবদ্ধ বিয়েতে রাজি হয়, কিন্তু একটি দুর্ঘটনা তাদের সম্পর্ককে বদলে দেয়।",
+        "descriptionEn": "Rahul agrees to marry Pallavi to fulfill his father's wish, but only as a contract. Their relationship takes an unexpected turn when Rahul meets with a life-changing accident."
+      },
+      {
+        "title": "পরিণীতা",
+        "titleEn": "Parineeta",
+        "startTime": "14:30",
+        "endTime": "15:00",
+        "description": "শেখার আগ্রহী গ্রামের মেয়ে পারুল ও শহরের ছেলে রায়ানের নিয়তি-নির্ধারিত ভালোবাসা ও সংগ্রামের গল্প।",
+        "descriptionEn": "Fate brings together Parul, a rural girl eager to learn, and Rayan, a sharp city boy. Though he rejects her, she must win his heart and face his grandfather Ashutosh's strict family."
+      },
+      {
+        "title": "জোয়ার ভাটা",
+        "titleEn": "Joyar Bhata",
+        "startTime": "15:00",
         "endTime": "15:30",
-        "description": "দুপুরের পারিবারিক বাংলা চলচ্চিত্র।",
-        "descriptionEn": "Afternoon family Bengali movie."
+        "description": "দুই বোন উজ্জ্বী ও নিশার ভিন্ন স্বভাব, বাবার মৃত্যুর পর প্রতিশোধ আর সম্পর্কের টানাপোড়েনের গল্প।",
+        "descriptionEn": "Sisters Uji and Nisha are close yet opposite. Uji is studious, Nisha turns to scams. After their father's death, revenge and Uji's marriage spark rising tensions."
       },
       {
-        "title": "মন দিতে চাই",
-        "titleEn": "Mon Dite Chai",
+        "title": "অন্নপূর্ণার লক্ষ্মীরা",
+        "titleEn": "Annapurnar Lokkhira",
         "startTime": "15:30",
+        "endTime": "16:00",
+        "description": "প্রতিদিনের কঠিন লড়াইয়ের মধ্যে একা তিন সন্তানকে আগলে বড় করে তোলা এক অভিভাবকের সংগ্রাম ও ভালোবাসার গল্প।",
+        "descriptionEn": "Facing tough challenges every day, a dedicated parent raises three kids alone, giving everything they have to build a brighter future for the whole family."
+      },
+      {
+        "title": "সুন্দরবনের বাঘিনী",
+        "titleEn": "Sundorboner Baghini",
+        "startTime": "16:00",
         "endTime": "16:30",
-        "description": "দরিদ্র তিতিরের স্বাবলম্বী হওয়ার কঠিন সংগ্রাম।",
-        "descriptionEn": "Struggle and dignity of self-made woman Titir."
+        "description": "সন্তানকে নিয়ে এক সাহসী নারী সুন্দরবন থেকে এসে এক জমিদার পরিবারে অতীতের সম্পর্কের রহস্য উন্মোচন করে।",
+        "descriptionEn": "A brave woman from the Sundarban delta arrives at an estate with her child, asserting a deep past connection to the heir, who claims not to know her."
       },
       {
-        "title": "দিদি নাম্বার ১ (বিকাল পর্ব)",
-        "titleEn": "Didi No. 1 Prime",
+        "title": "শাশুড়ি বউমার রান্নাঘর",
+        "titleEn": "Sasuri Boumar Rannaghar",
         "startTime": "16:30",
-        "endTime": "18:00",
-        "description": "রচনা ব্যানার্জির সঞ্চালনায় বাংলার জনপ্রিয়তম নারীকেন্দ্রিক গেম শো।",
-        "descriptionEn": "Bengal's longest running women's game show with Rachana Banerjee."
+        "endTime": "17:00",
+        "description": "শাশুড়ি ও বউয়ের ভালোবাসার বন্ধন নিয়ে মজার রান্না ও সুস্বাদু রেসিপির অনুষ্ঠান।",
+        "descriptionEn": "A charming cooking show packed with delicious recipes and laughter, showcasing the special, heartfelt bond between a loving mother-in-law and her daughter-in-law."
       },
       {
-        "title": "ইচ্ছে পুতুল",
-        "titleEn": "Icche Putul",
+        "title": "সাত পাকে বন্ধা",
+        "titleEn": "Saat Pake Bandha",
+        "startTime": "17:00",
+        "endTime": "17:30",
+        "description": "বাবার ইচ্ছে পূরণে রাহুল পল্লবীর সঙ্গে চুক্তিবদ্ধ বিয়েতে রাজি হয়, কিন্তু একটি দুর্ঘটনা তাদের সম্পর্ককে বদলে দেয়।",
+        "descriptionEn": "Rahul agrees to marry Pallavi to fulfill his father's wish, but only as a contract. Their relationship takes an unexpected turn when Rahul meets with a life-changing accident."
+      },
+      {
+        "title": "দুলারী",
+        "titleEn": "Dulari",
+        "startTime": "17:30",
+        "endTime": "18:00",
+        "description": "রাজকীয় পরিচয় না জেনে কলকাতায় আসা এক সাধারণ গ্রামীণ মেয়ে দুলারীর আত্মপরিচয় ফিরে পাওয়ার লড়াই।",
+        "descriptionEn": "A simple village girl moves to Kolkata, completely unaware of her royal roots. Facing hostile foes, she must overcome conflict and reclaim her true identity."
+      },
+      {
+        "title": "কুসুম",
+        "titleEn": "Kusum",
         "startTime": "18:00",
         "endTime": "18:30",
-        "description": "ময়ূরীর স্বার্থপরতা ও মেঘের ত্যাগের আবেগঘন মেগা ধারাবাহিক।",
-        "descriptionEn": "Emotional family drama of sisterhood sacrifice and love."
+        "description": "গাছ ও ছাগলের সঙ্গে কথা বলা খুশি মনের গ্রামের মেয়ে কুসুমের ইন্দ্রাণী গাঙ্গুলির মন জয় করার সংগ্রাম।",
+        "descriptionEn": "Kusum is a happy village girl. She loves to talk to her plant and goat. She wants to impress Indrani Ganguly. She will try hard to reach her goal, no matter what!"
       },
       {
-        "title": "কার কাছে কই মনের কথা",
-        "titleEn": "Kar Kache Koi Moner Katha",
+        "title": "কমলা নিবাস",
+        "titleEn": "Kamala Niwas",
         "startTime": "18:30",
         "endTime": "19:00",
-        "description": "শিমুল ও তার প্রতিবেশী সখীদের বন্ধুত্ব ও অধিকার আদায়ের লড়াই।",
-        "descriptionEn": "Shimul and neighborhood women bond and domestic struggle."
+        "description": "পারিবারিক দ্বন্দ্ব ও গোপন রহস্যের মাঝে পূর্বপুরুষের ঘর রক্ষা করা এক সাহসী নারীর লড়াইয়ের গল্প।",
+        "descriptionEn": "Kamala, a resilient woman, safeguards her ancestral home while facing family conflicts, hidden secrets and emotional trials that test her courage, love and determination."
       },
       {
         "title": "অন্নপূর্ণার লক্ষ্মীরা",
         "titleEn": "Annapurnar Lokkhira",
         "startTime": "19:00",
         "endTime": "19:30",
-        "description": "অন্নপূর্ণার চার কন্যার আত্মমর্যাদা ও পরিবার রক্ষার নতুন মেগা কাহিনী।",
-        "descriptionEn": "Family dignity, four daughters struggle and devotion drama."
+        "description": "প্রতিদিনের কঠিন লড়াইয়ের মধ্যে একা তিন সন্তানকে আগলে বড় করে তোলা এক অভিভাবকের সংগ্রাম ও ভালোবাসার গল্প।",
+        "descriptionEn": "Facing tough challenges every day, a dedicated parent raises three kids alone, giving everything they have to build a brighter future for the whole family."
       },
       {
         "title": "তারে ধরি ধরি মনে করি",
         "titleEn": "Tare Dhori Dhori Mone Kori",
         "startTime": "19:30",
         "endTime": "20:00",
-        "description": "অসমাপ্ত ভালোবাসা ও ভাগ্যের ফেরে নতুন সম্পর্কে বাঁধা পড়ার গল্প।",
-        "descriptionEn": "Romantic family twists and destiny trials."
+        "description": "প্রাচীন নবদ্বীপে ঈশ্বরের সন্ধানে এক তপস্বী ও ভালোবাসা-পরিবার খোঁজা এক তরুণীর অমর প্রেমের গল্প।",
+        "descriptionEn": "In ancient Nabadwip, a devout ascetic seeking divinity meets a wealthy young woman longing for love and family, sparking a rare, unforgettable romance that changes lives."
       },
       {
         "title": "পরিণীতা",
         "titleEn": "Parineeta",
         "startTime": "20:00",
         "endTime": "20:30",
-        "description": "ললিতা ও শেখরের অমলিন ভালোবাসা ও সামাজিক প্রতিকূলতা।",
-        "descriptionEn": "Classic romantic adaptation of Parineeta."
+        "description": "শেখার আগ্রহী গ্রামের মেয়ে পারুল ও শহরের ছেলে রায়ানের নিয়তি-নির্ধারিত ভালোবাসা ও সংগ্রামের গল্প।",
+        "descriptionEn": "Fate brings together Parul, a rural girl eager to learn, and Rayan, a sharp city boy. Though he rejects her, she must win his heart and face his grandfather Ashutosh's strict family."
+      },
+      {
+        "title": "জোয়ার ভাটা",
+        "titleEn": "Joyar Bhata",
+        "startTime": "20:30",
+        "endTime": "21:00",
+        "description": "দুই বোন উজ্জ্বী ও নিশার ভিন্ন স্বভাব, বাবার মৃত্যুর পর প্রতিশোধ আর সম্পর্কের টানাপোড়েনের গল্প।",
+        "descriptionEn": "Sisters Uji and Nisha are close yet opposite. Uji is studious, Nisha turns to scams. After their father's death, revenge and Uji's marriage spark rising tensions."
+      },
+      {
+        "title": "সুন্দরবনের বাঘিনী",
+        "titleEn": "Sundorboner Baghini",
+        "startTime": "21:00",
+        "endTime": "21:30",
+        "description": "সন্তানকে নিয়ে এক সাহসী নারী সুন্দরবন থেকে এসে এক জমিদার পরিবারে অতীতের সম্পর্কের রহস্য উন্মোচন করে।",
+        "descriptionEn": "A brave woman from the Sundarban delta arrives at an estate with her child, asserting a deep past connection to the heir, who claims not to know her."
+      },
+      {
+        "title": "সতীপীঠ কালীঘাট",
+        "titleEn": "Satipith Kalighat",
+        "startTime": "21:30",
+        "endTime": "22:15",
+        "description": "দুই সাধকের আধ্যাত্মিক যাত্রা ও কালীঘাটের পবিত্র ঐতিহ্য গড়ে ওঠার গল্প।",
+        "descriptionEn": "Driven by a sacred vision, two devout yogis embark on a spiritual journey that ultimately shapes the holy legacy of Kalighat and Kolkata's historic destiny."
+      },
+      {
+        "title": "দিদি নাম্বার ১ (সিজন ১০)",
+        "titleEn": "Didi No. 1 Season 10",
+        "startTime": "22:15",
+        "endTime": "23:30",
+        "description": "দশম সিজনে গৃহিণীদের অনুপ্রেরণামূলক জীবনকথা, মজাদার খেলা ও পুরস্কার জেতার সুযোগ।",
+        "descriptionEn": "Season 10 returns bigger than ever, celebrating incredible women, sharing their powerful real-life journeys, and offering life-changing opportunities to multiply their hard-earned rewards."
+      },
+      {
+        "title": "কমলা নিবাস",
+        "titleEn": "Kamala Niwas",
+        "startTime": "23:30",
+        "endTime": "23:59",
+        "description": "পারিবারিক দ্বন্দ্ব ও গোপন রহস্যের মাঝে পূর্বপুরুষের ঘর রক্ষা করা এক সাহসী নারীর লড়াইয়ের গল্প।",
+        "descriptionEn": "Kamala, a resilient woman, safeguards her ancestral home while facing family conflicts, hidden secrets and emotional trials that test her courage, love and determination."
       }
     ]
   },

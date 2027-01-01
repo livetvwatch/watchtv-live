@@ -322,7 +322,7 @@ class Channel {
           : currentMinutes;
       if (check >= start && check < end) return show;
     }
-    return epg.first;
+    return null;
   }
 
   static int? _parseMinutes(String time) {

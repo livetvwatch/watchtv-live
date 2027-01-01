@@ -1,7 +1,6 @@
 import 'dart:async';
 import 'package:flutter/foundation.dart';
-import 'package:flutter/material.dart';
-import 'package:video_player/video_player.dart';
+import 'package:material_ui/material_ui.dart';
 import 'package:http/http.dart' as http;
 import '../models/channel.dart';
 import '../services/channel_repository.dart';
@@ -64,11 +63,6 @@ class AppController extends ChangeNotifier {
   bool _autoFailover = true;
   bool _useListView = false;
   AspectMode _defaultAspect = AspectMode.fit;
-
-  VideoPlayerController? _homeVideo;
-  bool _homeIsMuted = kIsWeb;
-  double _homeVolume = 1.0;
-  int _homeInitToken = 0;
 
   bool _loading = true;
   bool _syncing = false;
@@ -351,12 +345,30 @@ class AppController extends ChangeNotifier {
     await refreshPlaylist();
   }
 
+  VoidCallback? _homePauseHandler;
+  VoidCallback? _homeResumeHandler;
+
+  /// Lets the home screen expose its inline player so pushed routes (such as
+  /// the full player opened from Guide) can pause/resume home playback.
+  void registerHomePlayback({
+    required VoidCallback onPause,
+    required VoidCallback onResume,
+  }) {
+    _homePauseHandler = onPause;
+    _homeResumeHandler = onResume;
+  }
+
+  void unregisterHomePlayback() {
+    _homePauseHandler = null;
+    _homeResumeHandler = null;
+  }
+
   void pauseHomeVideo() {
-    _homeVideo?.pause();
+    _homePauseHandler?.call();
   }
 
   void resumeHomeVideo() {
-    _homeVideo?.play();
+    _homeResumeHandler?.call();
     notifyListeners();
   }
 

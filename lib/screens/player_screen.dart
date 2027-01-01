@@ -9,6 +9,7 @@ import '../controllers/app_controller.dart';
 import '../models/channel.dart';
 import '../utils/app_helpers.dart';
 import '../utils/fullscreen_helper.dart';
+import '../utils/platform_view_passthrough.dart';
 import '../utils/screen_wake_lock.dart';
 import '../widgets/channel_card.dart';
 import '../widgets/glass.dart';
@@ -71,9 +72,9 @@ class _PlayerScreenState extends State<PlayerScreen>
   void initState() {
     super.initState();
     WidgetsBinding.instance.addObserver(this);
+    enablePlatformViewTapPassthrough();
     final lifecycle = WidgetsBinding.instance.lifecycleState;
-    _appResumed =
-        lifecycle == null || lifecycle == AppLifecycleState.resumed;
+    _appResumed = lifecycle == null || lifecycle == AppLifecycleState.resumed;
     _aspectMode = widget.controller.defaultAspect;
     _syncWakelock();
     if (kIsWeb) {
@@ -129,14 +130,33 @@ class _PlayerScreenState extends State<PlayerScreen>
     super.dispose();
   }
 
-  bool get _shouldKeepScreenOn =>
-      _appResumed && _wakeAllowed && !_hasError;
+  bool get _shouldKeepScreenOn => _appResumed && _wakeAllowed && !_hasError;
 
   void _syncWakelock() {
     ScreenWakeLock.update(this, _shouldKeepScreenOn);
   }
 
   bool get _isBangla => widget.controller.isBangla;
+
+  Future<void> _togglePlayPause() async {
+    if (_isYouTubeMode) {
+      _ytController
+          ?.runJavaScript('window.wtvTogglePlay && window.wtvTogglePlay();');
+      return;
+    }
+    final v = _video;
+    if (v == null || !v.value.isInitialized || _hasError) return;
+    if (v.value.isPlaying) {
+      await v.pause();
+    } else {
+      try {
+        await v.play();
+      } catch (_) {
+        return;
+      }
+    }
+    if (mounted) setState(() {});
+  }
 
   Future<void> _disposeVideo() async {
     final old = _video;
@@ -266,6 +286,11 @@ class _PlayerScreenState extends State<PlayerScreen>
                 wtvPlayer.setVolume(Math.round(v * 100));
                 if (muted || v === 0) { wtvPlayer.mute(); } else { wtvPlayer.unMute(); }
               };
+              window.wtvTogglePlay = function() {
+                if (!wtvPlayer || !wtvPlayer.getPlayerState) return;
+                var state = wtvPlayer.getPlayerState();
+                if (state === 1) { wtvPlayer.pauseVideo(); } else { wtvPlayer.playVideo(); }
+              };
             </script>
           </body>
         </html>
@@ -394,8 +419,9 @@ class _PlayerScreenState extends State<PlayerScreen>
 
     final video = VideoPlayerController.networkUrl(
       uri,
-        formatHint: uri.path.toLowerCase().endsWith('.m3u8') ? null : VideoFormat.hls,
-        httpHeaders: kIsWeb ? const {} : headers,
+      formatHint:
+          uri.path.toLowerCase().endsWith('.m3u8') ? null : VideoFormat.hls,
+      httpHeaders: kIsWeb ? const {} : headers,
       videoPlayerOptions: VideoPlayerOptions(mixWithOthers: false),
     );
     _video = video;
@@ -403,10 +429,10 @@ class _PlayerScreenState extends State<PlayerScreen>
 
     try {
       await video.initialize().timeout(const Duration(seconds: 14));
-        if (!mounted || token != _initToken || _video != video) {
-          await video.dispose();
-          return;
-        }
+      if (!mounted || token != _initToken || _video != video) {
+        await video.dispose();
+        return;
+      }
       await video.setVolume(_isMuted ? 0 : _volume);
       await video.play();
       setState(() {
@@ -417,7 +443,7 @@ class _PlayerScreenState extends State<PlayerScreen>
       _syncWakelock();
       _scheduleHideControls();
     } catch (_) {
-        if (!mounted || token != _initToken || _video != video) return;
+      if (!mounted || token != _initToken || _video != video) return;
       if (autoFailover) {
         _tryNextAvailableSource(source.id);
       } else {
@@ -1127,7 +1153,8 @@ class _PlayerScreenState extends State<PlayerScreen>
             context: context,
             isScrollControlled: true,
             backgroundColor: Colors.transparent,
-            constraints: const BoxConstraints(maxWidth: 640),
+            barrierColor: Colors.black.withValues(alpha: 0.62),
+            constraints: const BoxConstraints(maxWidth: 680),
             builder: (_) => EpgSheet(channel: _channel, isBangla: _isBangla),
           ),
         ),
@@ -1240,12 +1267,12 @@ class _PlayerScreenState extends State<PlayerScreen>
             _scheduleHideControls();
             return;
           }
-          setState(() => _showControls = !_showControls);
-          if (_showControls) {
-            _scheduleHideControls();
-          } else {
-            _hideTimer?.cancel();
+          _hideTimer?.cancel();
+          if (!_showControls) {
+            setState(() => _showControls = true);
           }
+          _scheduleHideControls();
+          _togglePlayPause();
         },
         onDoubleTap: _isLocked ? null : _cycleAspect,
         onVerticalDragUpdate: (details) =>
@@ -1255,256 +1282,259 @@ class _PlayerScreenState extends State<PlayerScreen>
           height: stageHeight,
           child: Stack(
             fit: StackFit.expand,
-          children: [
-            _buildVideoContent(),
-            if (_brightnessDim > 0)
-              IgnorePointer(
-                child: Container(
-                    color: Colors.black.withValues(alpha: _brightnessDim)),
-              ),
-            if (_isLoading)
-              Center(
-                child: Column(
-                  mainAxisSize: MainAxisSize.min,
-                  children: [
-                    const CircularProgressIndicator(color: AppColors.accent),
-                    if (_statusBanner.isNotEmpty)
-                      Padding(
-                        padding: const EdgeInsets.only(top: 12),
-                        child: Text(
-                          _statusBanner,
-                          style: const TextStyle(
-                              color: Colors.white70, fontSize: 12.5),
-                        ),
-                      ),
-                  ],
+            children: [
+              IgnorePointer(child: _buildVideoContent()),
+              if (_brightnessDim > 0)
+                IgnorePointer(
+                  child: Container(
+                      color: Colors.black.withValues(alpha: _brightnessDim)),
                 ),
-              ),
-            if (_hasError)
-              Center(
-                child: Padding(
-                  padding: const EdgeInsets.all(20),
+              if (_isLoading)
+                Center(
                   child: Column(
                     mainAxisSize: MainAxisSize.min,
                     children: [
-                      const Icon(Icons.error_outline_rounded,
-                          color: AppColors.accent, size: 36),
-                      const SizedBox(height: 8),
-                      Text(
-                        _errorMessage,
-                        textAlign: TextAlign.center,
-                        style: const TextStyle(
-                            color: Colors.white70, fontSize: 13),
-                      ),
-                      const SizedBox(height: 12),
-                      Wrap(
-                        spacing: 8,
-                        children: [
-                          if (_playableSources.isNotEmpty)
-                            FilledButton(
-                              style: FilledButton.styleFrom(
-                                  backgroundColor: AppColors.accent),
-                              onPressed: () => _initStream(
-                                (_sourceIndex + 1) % _playableSources.length,
-                                autoFailover: false,
-                              ),
-                              child: Text(
-                                  _isBangla ? 'আবার চেষ্টা' : 'Next Source'),
-                            ),
-                          if (_youtubeSources.isNotEmpty)
-                            OutlinedButton(
-                              style: OutlinedButton.styleFrom(
-                                  foregroundColor: Colors.white),
-                              onPressed: () =>
-                                  _openYouTube(_youtubeSources.first),
-                              child: const Text('YouTube Live'),
-                            ),
-                        ],
-                      ),
-                    ],
-                  ),
-                ),
-              ),
-            if (_gestureHudText != null)
-              Center(
-                child: Container(
-                  padding:
-                      const EdgeInsets.symmetric(horizontal: 18, vertical: 10),
-                  decoration: BoxDecoration(
-                    color: Colors.black.withValues(alpha: 0.72),
-                    borderRadius: BorderRadius.circular(14),
-                  ),
-                  child: Row(
-                    mainAxisSize: MainAxisSize.min,
-                    children: [
-                      if (_gestureHudIcon != null) ...[
-                        Icon(_gestureHudIcon, color: Colors.white, size: 20),
-                        const SizedBox(width: 8),
-                      ],
-                      Text(
-                        _gestureHudText!,
-                        style: const TextStyle(
-                          color: Colors.white,
-                          fontSize: 14,
-                          fontWeight: FontWeight.w600,
-                          fontFeatures: [FontFeature.tabularFigures()],
-                        ),
-                      ),
-                    ],
-                  ),
-                ),
-              ),
-            AnimatedOpacity(
-              opacity: _showControls || _hasError ? 1 : 0,
-              duration: const Duration(milliseconds: 180),
-              child: IgnorePointer(
-                ignoring: !_showControls && !_hasError,
-                child: _isLocked
-                    ? Align(
-                        alignment: Alignment.centerLeft,
-                        child: Padding(
-                          padding: const EdgeInsets.only(left: 14),
-                          child: IconButton.filled(
-                            style: IconButton.styleFrom(
-                              backgroundColor:
-                                  Colors.black.withValues(alpha: 0.65),
-                            ),
-                            onPressed: () {
-                              setState(() => _isLocked = false);
-                              _scheduleHideControls();
-                            },
-                            icon: const Icon(Icons.lock_open_rounded,
-                                color: Colors.white),
+                      const CircularProgressIndicator(color: AppColors.accent),
+                      if (_statusBanner.isNotEmpty)
+                        Padding(
+                          padding: const EdgeInsets.only(top: 12),
+                          child: Text(
+                            _statusBanner,
+                            style: const TextStyle(
+                                color: Colors.white70, fontSize: 12.5),
                           ),
                         ),
-                      )
-                    : DecoratedBox(
-                        decoration: BoxDecoration(
-                          gradient: LinearGradient(
-                            begin: Alignment.topCenter,
-                            end: Alignment.bottomCenter,
-                            colors: [
-                              Colors.black.withValues(alpha: 0.7),
-                              Colors.transparent,
-                              Colors.black.withValues(alpha: 0.75),
+                    ],
+                  ),
+                ),
+              if (_hasError)
+                Center(
+                  child: Padding(
+                    padding: const EdgeInsets.all(20),
+                    child: Column(
+                      mainAxisSize: MainAxisSize.min,
+                      children: [
+                        const Icon(Icons.error_outline_rounded,
+                            color: AppColors.accent, size: 36),
+                        const SizedBox(height: 8),
+                        Text(
+                          _errorMessage,
+                          textAlign: TextAlign.center,
+                          style: const TextStyle(
+                              color: Colors.white70, fontSize: 13),
+                        ),
+                        const SizedBox(height: 12),
+                        Wrap(
+                          spacing: 8,
+                          children: [
+                            if (_playableSources.isNotEmpty)
+                              FilledButton(
+                                style: FilledButton.styleFrom(
+                                    backgroundColor: AppColors.accent),
+                                onPressed: () => _initStream(
+                                  (_sourceIndex + 1) % _playableSources.length,
+                                  autoFailover: false,
+                                ),
+                                child: Text(
+                                    _isBangla ? 'আবার চেষ্টা' : 'Next Source'),
+                              ),
+                            if (_youtubeSources.isNotEmpty)
+                              OutlinedButton(
+                                style: OutlinedButton.styleFrom(
+                                    foregroundColor: Colors.white),
+                                onPressed: () =>
+                                    _openYouTube(_youtubeSources.first),
+                                child: const Text('YouTube Live'),
+                              ),
+                          ],
+                        ),
+                      ],
+                    ),
+                  ),
+                ),
+              if (_gestureHudText != null)
+                Center(
+                  child: Container(
+                    padding: const EdgeInsets.symmetric(
+                        horizontal: 18, vertical: 10),
+                    decoration: BoxDecoration(
+                      color: Colors.black.withValues(alpha: 0.72),
+                      borderRadius: BorderRadius.circular(14),
+                    ),
+                    child: Row(
+                      mainAxisSize: MainAxisSize.min,
+                      children: [
+                        if (_gestureHudIcon != null) ...[
+                          Icon(_gestureHudIcon, color: Colors.white, size: 20),
+                          const SizedBox(width: 8),
+                        ],
+                        Text(
+                          _gestureHudText!,
+                          style: const TextStyle(
+                            color: Colors.white,
+                            fontSize: 14,
+                            fontWeight: FontWeight.w600,
+                            fontFeatures: [FontFeature.tabularFigures()],
+                          ),
+                        ),
+                      ],
+                    ),
+                  ),
+                ),
+              AnimatedOpacity(
+                opacity: _showControls || _hasError ? 1 : 0,
+                duration: const Duration(milliseconds: 180),
+                child: IgnorePointer(
+                  ignoring: !_showControls && !_hasError,
+                  child: _isLocked
+                      ? Align(
+                          alignment: Alignment.centerLeft,
+                          child: Padding(
+                            padding: const EdgeInsets.only(left: 14),
+                            child: IconButton.filled(
+                              style: IconButton.styleFrom(
+                                backgroundColor:
+                                    Colors.black.withValues(alpha: 0.65),
+                              ),
+                              onPressed: () {
+                                setState(() => _isLocked = false);
+                                _scheduleHideControls();
+                              },
+                              icon: const Icon(Icons.lock_open_rounded,
+                                  color: Colors.white),
+                            ),
+                          ),
+                        )
+                      : DecoratedBox(
+                          decoration: BoxDecoration(
+                            gradient: LinearGradient(
+                              begin: Alignment.topCenter,
+                              end: Alignment.bottomCenter,
+                              colors: [
+                                Colors.black.withValues(alpha: 0.7),
+                                Colors.transparent,
+                                Colors.black.withValues(alpha: 0.75),
+                              ],
+                            ),
+                          ),
+                          child: Column(
+                            children: [
+                              Row(
+                                children: [
+                                  IconButton(
+                                    onPressed: () {
+                                      if (_isLandscape) {
+                                        _toggleFullscreen();
+                                      } else {
+                                        Navigator.of(context).pop();
+                                      }
+                                    },
+                                    icon: const Icon(Icons.arrow_back_rounded,
+                                        color: Colors.white),
+                                  ),
+                                  Expanded(
+                                    child: Text(
+                                      _channel.displayName(_isBangla),
+                                      maxLines: 1,
+                                      overflow: TextOverflow.ellipsis,
+                                      style: const TextStyle(
+                                        color: Colors.white,
+                                        fontWeight: FontWeight.w600,
+                                        fontSize: 14.5,
+                                      ),
+                                    ),
+                                  ),
+                                  IconButton(
+                                    tooltip: 'Lock Controls',
+                                    onPressed: () =>
+                                        setState(() => _isLocked = true),
+                                    icon: const Icon(Icons.lock_outline_rounded,
+                                        color: Colors.white, size: 20),
+                                  ),
+                                  IconButton(
+                                    tooltip: 'Switch Channel',
+                                    onPressed: _showQuickZapSheet,
+                                    icon: const Icon(
+                                        Icons.playlist_play_rounded,
+                                        color: Colors.white),
+                                  ),
+                                  IconButton(
+                                    tooltip: 'Aspect Ratio',
+                                    onPressed: _cycleAspect,
+                                    icon: const Icon(Icons.aspect_ratio_rounded,
+                                        color: Colors.white, size: 20),
+                                  ),
+                                ],
+                              ),
+                              const Spacer(),
+                              Row(
+                                children: [
+                                  IconButton(
+                                    tooltip: 'Previous Channel',
+                                    onPressed: () => _zapChannel(-1),
+                                    icon: const Icon(
+                                        Icons.skip_previous_rounded,
+                                        color: Colors.white),
+                                  ),
+                                  IconButton(
+                                    tooltip: 'Next Channel',
+                                    onPressed: () => _zapChannel(1),
+                                    icon: const Icon(Icons.skip_next_rounded,
+                                        color: Colors.white),
+                                  ),
+                                  const Text(
+                                    'LIVE',
+                                    style: TextStyle(
+                                      color: AppColors.accent,
+                                      fontSize: 11,
+                                      fontWeight: FontWeight.w700,
+                                      letterSpacing: 0.7,
+                                    ),
+                                  ),
+                                  const SizedBox(width: 8),
+                                  Expanded(
+                                    child: Text(
+                                      _playableSources.isNotEmpty
+                                          ? _playableSources[_sourceIndex].name
+                                          : '',
+                                      maxLines: 1,
+                                      overflow: TextOverflow.ellipsis,
+                                      style: const TextStyle(
+                                          color: Colors.white70,
+                                          fontSize: 11.5),
+                                    ),
+                                  ),
+                                  IconButton(
+                                    onPressed: _toggleMute,
+                                    icon: Icon(
+                                      _isMuted
+                                          ? Icons.volume_off_rounded
+                                          : Icons.volume_up_rounded,
+                                      color: Colors.white,
+                                    ),
+                                  ),
+                                  IconButton(
+                                    onPressed: _toggleFullscreen,
+                                    icon: Icon(
+                                      _isLandscape
+                                          ? Icons.fullscreen_exit_rounded
+                                          : Icons.fullscreen_rounded,
+                                      color: Colors.white,
+                                    ),
+                                  ),
+                                ],
+                              ),
                             ],
                           ),
                         ),
-                        child: Column(
-                          children: [
-                            Row(
-                              children: [
-                                IconButton(
-                                  onPressed: () {
-                                    if (_isLandscape) {
-                                      _toggleFullscreen();
-                                    } else {
-                                      Navigator.of(context).pop();
-                                    }
-                                  },
-                                  icon: const Icon(Icons.arrow_back_rounded,
-                                      color: Colors.white),
-                                ),
-                                Expanded(
-                                  child: Text(
-                                    _channel.displayName(_isBangla),
-                                    maxLines: 1,
-                                    overflow: TextOverflow.ellipsis,
-                                    style: const TextStyle(
-                                      color: Colors.white,
-                                      fontWeight: FontWeight.w600,
-                                      fontSize: 14.5,
-                                    ),
-                                  ),
-                                ),
-                                IconButton(
-                                  tooltip: 'Lock Controls',
-                                  onPressed: () =>
-                                      setState(() => _isLocked = true),
-                                  icon: const Icon(Icons.lock_outline_rounded,
-                                      color: Colors.white, size: 20),
-                                ),
-                                IconButton(
-                                  tooltip: 'Switch Channel',
-                                  onPressed: _showQuickZapSheet,
-                                  icon: const Icon(Icons.playlist_play_rounded,
-                                      color: Colors.white),
-                                ),
-                                IconButton(
-                                  tooltip: 'Aspect Ratio',
-                                  onPressed: _cycleAspect,
-                                  icon: const Icon(Icons.aspect_ratio_rounded,
-                                      color: Colors.white, size: 20),
-                                ),
-                              ],
-                            ),
-                            const Spacer(),
-                            Row(
-                              children: [
-                                IconButton(
-                                  tooltip: 'Previous Channel',
-                                  onPressed: () => _zapChannel(-1),
-                                  icon: const Icon(Icons.skip_previous_rounded,
-                                      color: Colors.white),
-                                ),
-                                IconButton(
-                                  tooltip: 'Next Channel',
-                                  onPressed: () => _zapChannel(1),
-                                  icon: const Icon(Icons.skip_next_rounded,
-                                      color: Colors.white),
-                                ),
-                                const Text(
-                                  'LIVE',
-                                  style: TextStyle(
-                                    color: AppColors.accent,
-                                    fontSize: 11,
-                                    fontWeight: FontWeight.w700,
-                                    letterSpacing: 0.7,
-                                  ),
-                                ),
-                                const SizedBox(width: 8),
-                                Expanded(
-                                  child: Text(
-                                    _playableSources.isNotEmpty
-                                        ? _playableSources[_sourceIndex].name
-                                        : '',
-                                    maxLines: 1,
-                                    overflow: TextOverflow.ellipsis,
-                                    style: const TextStyle(
-                                        color: Colors.white70, fontSize: 11.5),
-                                  ),
-                                ),
-                                IconButton(
-                                  onPressed: _toggleMute,
-                                  icon: Icon(
-                                    _isMuted
-                                        ? Icons.volume_off_rounded
-                                        : Icons.volume_up_rounded,
-                                    color: Colors.white,
-                                  ),
-                                ),
-                                IconButton(
-                                  onPressed: _toggleFullscreen,
-                                  icon: Icon(
-                                    _isLandscape
-                                        ? Icons.fullscreen_exit_rounded
-                                        : Icons.fullscreen_rounded,
-                                    color: Colors.white,
-                                  ),
-                                ),
-                              ],
-                            ),
-                          ],
-                        ),
-                      ),
+                ),
               ),
-            ),
-          ],
+            ],
+          ),
         ),
       ),
-    ),
-  );
-}
+    );
+  }
 }
 
 class _ActionChipButton extends StatelessWidget {
