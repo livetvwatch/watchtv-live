@@ -67,26 +67,50 @@ jobs:
       - name: Install dependencies
         run: flutter pub get
 
-      # 6. Determine Release Version (Auto-increment unique tag)
+      # 6. Increment app version and determine the release version
       - name: Determine Release Version
         id: version
         shell: bash
         run: |
-          PUBSPEC_VERSION="$(grep -E '^version:' pubspec.yaml | head -n 1 | sed -E 's/^version:[[:space:]]*([^+[:space:]]+).*/\1/')"
-          BUILD_NUMBER="${GITHUB_RUN_NUMBER}"
+          VERSION_NAME="$(python3 - <<'PY'
+          import re
+          from pathlib import Path
 
-          VERSION_NAME="${PUBSPEC_VERSION:-1.0.0}"
-          RELEASE_TAG="v${VERSION_NAME}-b${BUILD_NUMBER}"
-          RELEASE_NAME="WatchTV v${VERSION_NAME} (Build ${BUILD_NUMBER})"
+          path = Path("pubspec.yaml")
+          text = path.read_text()
+          match = re.search(
+              r"^version:\s*(\d+)\.(\d+)\.(\d+)(?:\+(\d+))?\s*$",
+              text,
+              re.MULTILINE,
+          )
+          if match is None:
+              raise SystemExit("pubspec.yaml must have a numeric major.minor.patch version")
+
+          major, minor, patch, _ = match.groups()
+          version_name = f"{major}.{minor}.{int(patch) + 1}"
+          text = text[:match.start()] + f"version: {version_name}" + text[match.end():]
+          path.write_text(text)
+          print(version_name)
+          PY
+          )"
+          ANDROID_VERSION_CODE="${GITHUB_RUN_NUMBER}"
+          RELEASE_TAG="v${VERSION_NAME}"
+          RELEASE_NAME="WatchTV v${VERSION_NAME}"
 
           echo "version_name=$VERSION_NAME" >> "$GITHUB_OUTPUT"
           echo "release_tag=$RELEASE_TAG" >> "$GITHUB_OUTPUT"
           echo "release_name=$RELEASE_NAME" >> "$GITHUB_OUTPUT"
-          echo "build_number=$BUILD_NUMBER" >> "$GITHUB_OUTPUT"
+          echo "android_version_code=$ANDROID_VERSION_CODE" >> "$GITHUB_OUTPUT"
 
           echo "Version Name: $VERSION_NAME"
           echo "Release Tag: $RELEASE_TAG"
           echo "Release Name: $RELEASE_NAME"
+
+          git config user.name "github-actions[bot]"
+          git config user.email "41898282+github-actions[bot]@users.noreply.github.com"
+          git add pubspec.yaml
+          git commit -m "chore: bump app version to ${VERSION_NAME}"
+          git push origin HEAD:main
 
       # 7. Auto-create & Push Git Tag
       - name: Create and Push Git Tag
@@ -112,7 +136,7 @@ jobs:
         run: |
           flutter build apk --release \
             --build-name=${{ steps.version.outputs.version_name }} \
-            --build-number=${{ steps.version.outputs.build_number }}
+            --build-number=${{ steps.version.outputs.android_version_code }}
 
       # 9. Rename Android APK
       - name: Rename Android APK
@@ -125,7 +149,7 @@ jobs:
         run: |
           flutter build web --release \
             --build-name=${{ steps.version.outputs.version_name }} \
-            --build-number=${{ steps.version.outputs.build_number }}
+            --build-number=${{ steps.version.outputs.android_version_code }}
 
       # 11. Package Web Release
       - name: Package Web Release
