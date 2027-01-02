@@ -391,7 +391,7 @@ class _HomeScreenState extends State<HomeScreen> with WidgetsBindingObserver {
   }
 
   Future<void> _tryInitHomeStream(StreamSource source, int token) async {
-    final url = source.url?.trim();
+    var url = source.url?.trim();
     if (url == null || url.isEmpty) {
       if (mounted && _homeInitToken == token) {
         setState(() {
@@ -404,11 +404,21 @@ class _HomeScreenState extends State<HomeScreen> with WidgetsBindingObserver {
       return;
     }
 
+    if (url.contains('tv.roserhari.com')) {
+      final freshUrl = await widget.controller.repo.fetchFreshRoserhariUrl(url);
+      if (freshUrl != null && freshUrl.isNotEmpty) {
+        url = freshUrl;
+      }
+    }
+
     final uri = Uri.parse(url);
+    final isRoserhari = url.contains('tv.roserhari.com');
     final headers = <String, String>{
       'User-Agent':
           'Mozilla/5.0 (Linux; Android 14) AppleWebKit/537.36 (KHTML, like Gecko) Chrome/126.0.0.0 Mobile Safari/537.36',
       'Accept': '*/*',
+      'Referer': isRoserhari ? 'https://tv.roserhari.com/' : '${uri.scheme}://${uri.host}/',
+      'Origin': isRoserhari ? 'https://tv.roserhari.com' : '${uri.scheme}://${uri.host}',
     };
     final video = VideoPlayerController.networkUrl(uri, httpHeaders: headers);
     _homeVideo = video;

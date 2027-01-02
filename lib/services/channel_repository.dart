@@ -136,6 +136,35 @@ class ChannelRepository {
     return [];
   }
 
+  /// Fetches a fresh live signed session URL for a Roserhari stream source.
+  Future<String?> fetchFreshRoserhariUrl(String sourceUrl) async {
+    if (!sourceUrl.contains('tv.roserhari.com')) return null;
+    try {
+      final response = await http
+          .get(
+            Uri.parse(roserhariApiUrl),
+            headers: {'User-Agent': 'Mozilla/5.0'},
+          )
+          .timeout(const Duration(seconds: 5));
+      if (response.statusCode == 200 && response.body.isNotEmpty) {
+        final List<dynamic> list = jsonDecode(response.body);
+        final parts = sourceUrl.split('/');
+        if (parts.length >= 4) {
+          final rawId = parts[3];
+          for (final item in list) {
+            if (item is Map<String, dynamic> && item['id'] == rawId) {
+              final freshUrl = (item['url'] ?? '').toString().trim();
+              if (freshUrl.isNotEmpty && freshUrl.startsWith('http')) {
+                return freshUrl;
+              }
+            }
+          }
+        }
+      }
+    } catch (_) {}
+    return null;
+  }
+
   /// Syncs online playlist sources from BDIX GitHub M3U, Roserhari TV API, and SCNBD M3U.
   Future<List<Channel>> syncWithGitHubPlaylist(
     List<Channel> curated, {

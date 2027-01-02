@@ -38,6 +38,8 @@ class AppController extends ChangeNotifier {
   final ChannelRepository _repo = ChannelRepository();
   final PrefsService _prefs = PrefsService();
 
+  ChannelRepository get repo => _repo;
+
   List<Channel> _channels = [];
   List<Channel> _customChannels = [];
   Set<String> _favorites = {};

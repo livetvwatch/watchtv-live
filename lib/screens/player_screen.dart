@@ -406,15 +406,24 @@ class _PlayerScreenState extends State<PlayerScreen>
 
     await _disposeVideo();
     final source = _playableSources[index];
-    final uri = Uri.parse(source.url!.trim());
+    var streamUrl = source.url?.trim() ?? '';
 
+    if (streamUrl.contains('tv.roserhari.com')) {
+      final freshUrl = await widget.controller.repo.fetchFreshRoserhariUrl(streamUrl);
+      if (freshUrl != null && freshUrl.isNotEmpty) {
+        streamUrl = freshUrl;
+      }
+    }
+
+    final uri = Uri.parse(streamUrl);
+    final isRoserhari = streamUrl.contains('tv.roserhari.com');
     final headers = <String, String>{
       'User-Agent':
           'Mozilla/5.0 (Linux; Android 14) AppleWebKit/537.36 (KHTML, like Gecko) Chrome/126.0.0.0 Mobile Safari/537.36',
       'Accept': '*/*',
       'Accept-Language': 'en-US,en;q=0.9,bn;q=0.8',
-      'Referer': '${uri.scheme}://${uri.host}/',
-      'Origin': '${uri.scheme}://${uri.host}',
+      'Referer': isRoserhari ? 'https://tv.roserhari.com/' : '${uri.scheme}://${uri.host}/',
+      'Origin': isRoserhari ? 'https://tv.roserhari.com' : '${uri.scheme}://${uri.host}',
     };
 
     final video = VideoPlayerController.networkUrl(
@@ -645,66 +654,7 @@ class _PlayerScreenState extends State<PlayerScreen>
     );
   }
 
-  void _showSourceSheet() {
-    _showStyledSheet(
-      title: _isBangla ? 'স্ট্রিম সোর্স বেছে নিন' : 'Select Stream Source',
-      children: [
-        ...List.generate(_playableSources.length, (i) {
-          final s = _playableSources[i];
-          final active = i == _sourceIndex;
-          return ListTile(
-            contentPadding: EdgeInsets.zero,
-            leading: Icon(
-              active ? Icons.check_circle_rounded : Icons.live_tv_rounded,
-              color: active ? AppColors.accent : Colors.white54,
-            ),
-            title: Text(
-              s.name,
-              style: TextStyle(
-                color: active ? Colors.white : Colors.white70,
-                fontWeight: active ? FontWeight.w600 : FontWeight.w400,
-              ),
-            ),
-            subtitle: s.quality != null
-                ? Text(s.quality!,
-                    style: const TextStyle(color: Colors.white38, fontSize: 12))
-                : null,
-            onTap: () {
-              Navigator.of(context).pop();
-              _initStream(i, autoFailover: false);
-            },
-          );
-        }),
-        ..._youtubeSources.map(
-          (yt) {
-            final active = _isYouTubeMode && _activeYouTubeSource?.id == yt.id;
-            return ListTile(
-              contentPadding: EdgeInsets.zero,
-              leading: Icon(
-                active
-                    ? Icons.check_circle_rounded
-                    : Icons.smart_display_rounded,
-                color: active ? AppColors.accent : Colors.redAccent,
-              ),
-              title: Text(
-                yt.name,
-                style: TextStyle(
-                  color: active ? Colors.white : Colors.white70,
-                  fontWeight: active ? FontWeight.w600 : FontWeight.w400,
-                ),
-              ),
-              subtitle: const Text('Inline YouTube Live',
-                  style: TextStyle(color: Colors.white38, fontSize: 12)),
-              onTap: () {
-                Navigator.of(context).pop();
-                _startYouTubeSource(yt);
-              },
-            );
-          },
-        ),
-      ],
-    );
-  }
+
 
   void _showQuickZapSheet() {
     showModalBottomSheet<void>(
@@ -1064,7 +1014,7 @@ class _PlayerScreenState extends State<PlayerScreen>
               ),
               const SizedBox(height: 2),
               Text(
-                '${_channel.country} · ${_channel.category.label(_isBangla)} · ${_playableSources.length} HLS',
+                '${_channel.country} · ${_channel.category.label(_isBangla)} · ${_isBangla ? 'এইচডি লাইভ' : 'HD Live'}',
                 style: TextStyle(
                   color: Colors.white.withValues(alpha: 0.58),
                   fontSize: 12.5,
@@ -1141,11 +1091,6 @@ class _PlayerScreenState extends State<PlayerScreen>
       spacing: 10,
       runSpacing: 10,
       children: [
-        _ActionChipButton(
-          icon: Icons.tune_rounded,
-          label: _isBangla ? 'সোর্স' : 'Sources',
-          onTap: _showSourceSheet,
-        ),
         _ActionChipButton(
           icon: Icons.schedule_rounded,
           label: _isBangla ? 'সূচি' : 'TV Guide',
@@ -1494,9 +1439,7 @@ class _PlayerScreenState extends State<PlayerScreen>
                                   const SizedBox(width: 8),
                                   Expanded(
                                     child: Text(
-                                      _playableSources.isNotEmpty
-                                          ? _playableSources[_sourceIndex].name
-                                          : '',
+                                      _isBangla ? 'এইচডি লাইভ' : 'HD Live',
                                       maxLines: 1,
                                       overflow: TextOverflow.ellipsis,
                                       style: const TextStyle(
